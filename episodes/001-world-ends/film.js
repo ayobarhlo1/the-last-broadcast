@@ -21,9 +21,16 @@ const chapter = n => ({ from: 'H' + n, transType: 'zoom', sfx: [[0, 'swell', 0.5
   draw: c => cardChapter({ lt: c.lt, hour: n, title: CH[n][0], clock: CH[n][1] }) + lightSweep(c.lt - 0.2, 0.9), hud: c => hudBug(NO, 1), noCaptions: true });
 const vig = `<rect width="1920" height="1080" fill="url(#vig)"/>`;
 const phoneInHand = (x, y, s) => `<g transform="translate(${x + 72 * s},${y - 300 * s}) rotate(18)"><rect x="-26" y="-50" width="52" height="100" rx="10" fill="${PAL.ink}"/><rect x="-20" y="-42" width="40" height="80" rx="5" fill="${PAL.teal}" opacity="0.8"/></g>`;
+/* FB(): keep characters head-to-toe — softens zoom and keeps the floor (feet) and head-top in frame */
+const FB = (k, floor = 1085, top = 280) => {
+  let z = 1 + ((k.z ?? 1) - 1) * 0.6; z = Math.max(1, Math.min(z, 1080 / (floor - top)));
+  const hh = 540 / z; let y = k.y ?? 540; y = Math.max(y, floor - hh); y = Math.min(y, Math.max(top + hh, floor - hh));
+  return { ...k, z, y };
+};
+const SK = (keys, lt, extra) => FB(camK(keys, lt, extra), 905, 225);      // studio framing (Vale full-length)
 /* scene helpers: parallax street / roof / park, plain studio */
-const street = (c, k, o, chars) => layers(sky({ t: c.t, crack: 1, ...o }), streetNear({ t: c.t, crack: 1, ...o }) + chars, { ...k, t: c.t }, 0.3) + vig;
-const roof = (c, k, o, chars) => layers(sky({ t: c.t, crack: 1, dawn: 0.15, ...o }), rooftopNear({ t: c.t, ...o }) + chars, { ...k, t: c.t }, 0.25) + vig;
+const street = (c, k, o, chars) => layers(sky({ t: c.t, crack: 1, ...o }), streetNear({ t: c.t, crack: 1, ...o }) + chars, FB({ ...k, t: c.t }), 0.3) + vig;
+const roof = (c, k, o, chars) => layers(sky({ t: c.t, crack: 1, dawn: 0.15, ...o }), rooftopNear({ t: c.t, ...o }) + chars, FB({ ...k, t: c.t }, 935, 330), 0.25) + vig;
 const valeAt = (c, o) => place(1250, 900, 1.55, VALE({ t: c.t, blink: blinkAt(c.t), marker: false, ...o }));
 const gustAt = (c, o) => place(1830, 790, 1.35, GUST({ t: c.t, blink: blinkAt(c.t, 2), ...o }));
 const E = (c, keys) => emotion(keys, c.lt);                 // {expression, blink}
@@ -148,28 +155,33 @@ const FLASH = [
 ];
 
 const SHOTS = [
-  /* ======================= HOOK ======================= */
-  { from: 'L04', cutSfx: false, noIntro: true, sfx: [[0.1, 'tick', 0.7]],                 // "At six thirteen this morning"
-    draw: c => { let s = sky({ t: c.t, crack: 0, dawn: 0.05 }); const k = ease.back(seg(c.lt, 0.05, 0.5));
-      return cam(s, camK([{ t: 0, y: 380, z: 1.3 }, { t: c.d, y: 330, z: 1.45 }], c.lt)) + `<g transform="translate(960,520) scale(${lerp(0.6, 1, k)})" opacity="${seg(c.lt, 0, 0.15)}">${T(0, 60, '06:13', 230, PAL.coral, { mono: true, weight: 700, glow: true, stroke: PAL.ink, sw: 12 })}${T(0, 140, 'AM', 50, PAL.cream, { ls: 20, weight: 800 })}</g>`; },
-    hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
-  { from: 'L04', w: 5, transType: 'cut', sfx: [[0.12, 'slam', 1.0]],                    // "the sky cracked open."
-    draw: c => { const cr = ease.inOut(seg(c.lt, 0.1, 0.9));
-      return cam(sky({ t: c.t, crack: cr, dawn: 0.05 }) + houses(900, '#13113A', 0.6), camK([{ t: 0, y: 200, z: 1.5 }, { t: c.d, y: 420, z: 1.08 }], c.lt, { shake: cr > 0 && cr < 1 ? 10 : 2 })) + flash(c.lt - 0.12, 0.35); },
-    hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
-  { from: 'L04', w: 9, transType: 'whipUp', sfx: [[0.6, 'heartbeat', 0.6]],              // "Nobody knows why."
+  /* ======================= HOOK (hybrid) ======================= */
+  { from: 'L04', cutSfx: false, noIntro: true, get sfx() { const L = TIMELINE.lines.find(l => l.id === 'L04'); const w = (L.words || [])[7] ?? (L.start + 2.2); return [[w - L.start, 'slam', 1.0], [w - L.start + 1.0, 'heartbeat', 0.6]]; },
+    draw: c => {                                                                   // frame 1: the street, everyone already there — the sky splits on "cracked"
+      const tc = c.w('L04', 7), cr = ease.inOut(seg(c.lt, tc - 0.05, tc + 0.7)), hit = c.lt > tc;
+      const ex = hit ? (c.lt > tc + 0.5 ? 'terrified' : 'shocked') : 'neutral', up = hit ? [0, -0.95] : [0, -0.6];
+      const chars = crowd([[230, 900, 1.05, 0, { expression: ex, pose: hit ? 'handsOnHead' : 'idle', look: up, t: c.t }], [700, 880, 0.95, 1, { expression: ex, look: up, t: c.t }], [1230, 885, 0.95, 2, { expression: ex, pose: hit ? 'pointing' : 'idle', look: up, t: c.t }], [1700, 895, 1.0, 4, { expression: ex, look: up, t: c.t }]], { far: true })
+        + place(470, 1000, 1.5, HALE({ expression: ex, pose: hit ? 'handsOnHead' : 'idle', look: [0.3, up[1]], t: c.t, squash: take(c.lt, tc + 0.05), rimLightColor: hit ? RIM : null, marker: { state: hit ? 'panic' : 'calm', icon: 'crack', t: c.t } }))
+        + place(1480, 1000, 1.35, PIP({ expression: hit ? 'crying' : 'neutral', pose: hit ? 'handsOnHead' : 'wave', look: [-0.3, up[1]], bounce: 0, t: c.t, squash: take(c.lt, tc + 0.1), rimLightColor: hit ? RIM : null, marker: { state: hit ? 'panic' : 'calm', icon: 'crack', t: c.t } }))
+        + place(960, 1060, 1.95, YOU({ expression: ex, pose: hit ? 'handsOnHead' : 'idle', look: [-0.1, up[1]], t: c.t, squash: take(c.lt, tc, 1.3), rimLightColor: hit ? PAL.rimRed : null, marker: { state: hit ? 'panic' : 'alert', icon: 'crack', t: c.t } }));
+      let s = street(c, camK([{ t: 0, y: 560, z: 1.0 }, { t: tc, y: 540, z: 1.08 }, { t: tc + 0.25, y: 520, z: 1.3, e: 'snap' }, { t: c.d, y: 520, z: 1.35 }], c.lt, { shake: hit ? Math.max(1.2, 12 - (c.lt - tc) * 10) : 0 }), { crack: cr, dawn: 0.05, lit: 0.6 }, chars) + flash(c.lt - tc, 0.3);
+      s += `<g opacity="${seg(c.lt, 0.1, 0.4) * (1 - seg(c.lt, tc, tc + 0.3))}">${T(1480, 330, '06:13 AM', 64, PAL.coral, { mono: true, weight: 700, ls: 8, stroke: PAL.ink, sw: 8, glow: true })}</g>`;
+      return s;
+    }, hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
+  { from: 'L04', w: 9, transType: 'cut',                                            // "Nobody knows why." — the neighbours react
     draw: c => { const chars = crowd([[230, 900, 1.05, 0, { expression: 'terrified', pose: 'handsOnHead', look: [0.2, -0.95], t: c.t }], [700, 880, 0.95, 1, { expression: 'shocked', look: [0, -0.9], t: c.t, nod: nod(c.t, 3) }], [1230, 885, 0.95, 2, { expression: 'terrified', pose: 'pointing', look: [-0.2, -0.95], t: c.t }], [1700, 895, 1.0, 4, { expression: 'shocked', pose: 'explain', look: [-0.3, -0.9], t: c.t }], [1880, 880, 0.9, 6, { expression: 'shocked', pose: 'shrug', look: [-0.4, -0.9], t: c.t }]], { far: true })
-        + place(470, 1000, 1.5, HALE({ expression: 'terrified', pose: 'handsOnHead', look: [0.3, -0.9], t: c.t, squash: take(c.lt, 0.1), rimLightColor: RIM, marker: { state: 'panic', icon: 'crack', t: c.t } }))
+        + place(470, 1000, 1.5, HALE({ expression: 'terrified', pose: 'handsOnHead', look: [0.3, -0.9], t: c.t, rimLightColor: RIM, marker: { state: 'panic', icon: 'crack', t: c.t } }))
         + place(1480, 1000, 1.35, PIP({ expression: 'crying', pose: 'handsOnHead', look: [-0.3, -0.9], bounce: 0, t: c.t, rimLightColor: RIM, marker: { state: 'panic', icon: 'crack', t: c.t } }))
-        + place(960, 1060, 1.95, YOU({ expression: 'terrified', pose: 'handsOnHead', look: [-0.1, -0.95], t: c.t, squash: take(c.lt, 0.05, 1.3), rimLightColor: PAL.rimRed, marker: { state: 'panic', icon: 'crack', t: c.t } }));
-      return street(c, camK([{ t: 0, y: 560, z: 1.0 }, { t: c.d, y: 520, z: 1.15 }], c.lt, { shake: 1.5 }), { dawn: 0.05, lit: 0.6 }, chars); },
+        + place(960, 1060, 1.95, YOU({ expression: 'terrified', pose: 'handsOnHead', look: [-0.1, -0.95], t: c.t, rimLightColor: PAL.rimRed, marker: { state: 'panic', icon: 'crack', t: c.t } }));
+      return street(c, camK([{ t: 0, x: 760, y: 560, z: 1.25 }, { t: c.d, x: 1150, y: 560, z: 1.25 }], c.lt, { shake: 1.5 }), { dawn: 0.05, lit: 0.6 }, chars); },
     hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
-  { from: 'L05', transType: 'zoom',                                                     // "What we do know is this:"
-    draw: c => street(c, camK([{ t: 0, y: 430, z: 1.9 }, { t: c.d, y: 400, z: 2.2 }], c.lt), { dawn: 0.08, lit: 0.6 }, place(960, 1080, 2.25, YOU({ expression: 'terrified', pose: 'idle', look: [0, -0.4], t: c.t, rimLightColor: PAL.rimRed, marker: false }))),
+  { from: 'L05', transType: 'zoom',                                                 // "What we do know is this:" — push in on YOU
+    draw: c => street(c, camK([{ t: 0, y: 600, z: 1.1 }, { t: c.d, y: 560, z: 1.6 }], c.lt), { dawn: 0.08, lit: 0.6 }, place(960, 1080, 2.1, YOU({ expression: 'terrified', pose: 'idle', look: [0, -0.4], nod: nod(c.t, 2), t: c.t, rimLightColor: PAL.rimRed, marker: false }))),
     hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
-  { from: 'L05', w: 6, transType: 'cut', get sfx() { return [...Array(5).keys()].map(i => [0.2 + i, 'tick', 0.8]); },   // "you have about nine hours."
+  { from: 'L05', w: 6, transType: 'cut', get sfx() { return [...Array(5).keys()].map(i => [0.2 + i, 'tick', 0.8]); },   // "you have about nine hours." — the countdown over YOU's face
     draw: c => { const left = 9 * 3600 - Math.floor(c.lt), hh = String(Math.floor(left / 3600)).padStart(2, '0'), mm = String(Math.floor(left / 60) % 60).padStart(2, '0'), ss = String(left % 60).padStart(2, '0'), pulse = 1 + 0.06 * Math.exp(-(c.lt % 1) * 8);
-      return `<rect x="-600" y="-400" width="3120" height="1880" fill="${PAL.deep}"/>` + contoursBg(c.t, 960, 540, PAL.coral) + `<g transform="translate(960,560) scale(${pulse * lerp(1.15, 1, ease.out(seg(c.lt, 0, 0.4)))})">${T(0, 60, `${hh}:${mm}:${ss}`, 210, PAL.coral, { mono: true, weight: 700, glow: true, stroke: PAL.ink, sw: 12, ls: 4 })}</g>${T(960, 720, 'UNTIL THE END OF THE WORLD', 34, PAL.cream, { ls: 12, weight: 800, op: seg(c.lt, 0.3, 0.6) })}`; },
+      let s = street(c, camK([{ t: 0, y: 560, z: 1.3 }, { t: c.d, y: 540, z: 1.45 }], c.lt, { shake: 1.5 }), { dawn: 0.08, lit: 0.6 }, place(960, 1080, 2.1, YOU({ expression: 'terrified', pose: 'handsOnHead', look: [0, -0.3], t: c.t, squash: take(c.lt, 0.05, 1.0), rimLightColor: PAL.rimRed, marker: false })));
+      return s + `<rect x="0" y="0" width="1920" height="310" fill="${PAL.deep}" opacity="0.55"/><g transform="translate(960,205) scale(${pulse * lerp(1.25, 1, ease.out(seg(c.lt, 0, 0.35)))})">${T(0, 0, `${hh}:${mm}:${ss}`, 160, PAL.coral, { mono: true, weight: 700, glow: true, stroke: PAL.ink, sw: 10, ls: 4 })}</g>${T(960, 268, 'UNTIL THE END OF THE WORLD', 28, PAL.cream, { ls: 10, weight: 900, op: 0.9 })}`; },
     hud: c => hudBug(NO, 1) },
   { from: 'M1', cutSfx: false, noCaptions: true, noIntro: true,
     get sfx() { return [[0, 'impact', 0.6], [0.6, 'whoosh', 0.5], [1.22, 'whoosh', 0.5], [1.84, 'whoosh', 0.5], [2.46, 'whoosh', 0.6], [3.1, 'tape', 0.9]]; },
@@ -186,23 +198,23 @@ const SHOTS = [
 
   /* ======================= THE FORECAST ======================= */
   { from: 'L01', transType: 'flash', noBars: true, captionY: 862,                         // "Good morning. It's six twelve,"
-    draw: c => cam(setStudio({ storm: 0, t: c.t, screen: 'sunny' }) + valeAt(c, { expression: 'joyful', pose: gesture(VALE_POSES, [[0, 'present'], [0.9, 'explain']], c.lt), nod: nod(c.t), squash: take(c.lt, 0.05, 0.6) }) + gustAt(c, { expression: 'happy', angle: 70 + Math.sin(c.t * 1.3) * 10, flutter: 0.2 }), camK([{ t: 0, x: 1220, y: 460, z: 1.8 }, { t: c.d, x: 1150, y: 500, z: 1.35 }], c.lt))
+    draw: c => cam(setStudio({ storm: 0, t: c.t, screen: 'sunny' }) + valeAt(c, { expression: 'joyful', pose: gesture(VALE_POSES, [[0, 'present'], [0.9, 'explain']], c.lt), nod: nod(c.t), squash: take(c.lt, 0.05, 0.6) }) + gustAt(c, { expression: 'happy', angle: 70 + Math.sin(c.t * 1.3) * 10, flutter: 0.2 }), SK([{ t: 0, x: 1220, y: 460, z: 1.8 }, { t: c.d, x: 1150, y: 500, z: 1.35 }], c.lt))
       + strip({ lt: c.lt, enter: true, label: 'FORECAST:', from: 'SUNNY', to: 'SUNNY', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0 })
       + `<g opacity="${1 - seg(c.lt, 2.0, 2.4)}"><rect x="700" y="108" width="520" height="48" rx="24" fill="${PAL.coral}" stroke="${PAL.ink}" stroke-width="4"/>${T(960, 141, '06:12 AM · ONE MINUTE EARLIER', 24, PAL.ink, { ls: 4, weight: 900 })}</g>`,
     hud: studioHud('06:12', 0) },
   { from: 'L01', w: 5, transType: 'whip', noBars: true, captionY: 862,                    // "and today's forecast is sunny,"
     draw: c => { let w = setStudio({ storm: 0, t: c.t, screen: 'sunny' }); w += valeAt(c, { expression: 'happy', pose: 'pointing', look: [-0.6, -0.1], nod: nod(c.t, 2) });
-      return cam(w, camK([{ t: 0, x: 700, y: 400, z: 1.7 }, { t: c.d, x: 820, y: 420, z: 1.5 }], c.lt)) + strip({ lt: 9, label: 'FORECAST:', from: 'SUNNY', to: 'SUNNY', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0 }); },
+      return cam(w, SK([{ t: 0, x: 700, y: 400, z: 1.7 }, { t: c.d, x: 820, y: 420, z: 1.5 }], c.lt)) + strip({ lt: 9, label: 'FORECAST:', from: 'SUNNY', to: 'SUNNY', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0 }); },
     hud: studioHud('06:12', 0) },
   { from: 'L01', w: 10, transType: 'whipL', noBars: true, captionY: 862, sfx: [[1.4, 'glitch', 0.6]],   // "with a light breeze from the—"
     draw: c => { const g = c.lt > c.d - 0.4; let w = setStudio({ storm: 0, t: c.t, screen: g ? 'static' : 'sunny' }) + gustAt(c, { expression: 'joyful', angle: 10 + Math.sin(c.t * 4) * 18, flutter: 0.9 });
-      return cam(w, camK([{ t: 0, x: 1740, y: 520, z: 1.9 }, { t: c.d, x: 1760, y: 520, z: 2.1 }], c.lt, { shake: g ? 8 : 0 })); },
+      return cam(w, SK([{ t: 0, x: 1740, y: 520, z: 1.9 }, { t: c.d, x: 1760, y: 520, z: 2.1 }], c.lt, { shake: g ? 8 : 0 })); },
     hud: studioHud('06:12', 0) },
   { from: 'L02', transType: 'glitch', noBars: true,                                       // "…hold on."
-    draw: c => cam(setStudio({ storm: 0.15, t: c.t, screen: 'static' }) + valeAt(c, { ...E(c, [[0, 'happy'], [0.2, 'shocked']]), pose: gesture(VALE_POSES, [[0, 'explain'], [0.2, 'idle']], c.lt), look: [-0.9, -0.3], squash: take(c.lt, 0.2, 1.2) }), camK([{ t: 0, x: 1250, y: 450, z: 1.9 }, { t: c.d, x: 1240, y: 430, z: 2.3 }], c.lt, { shake: 1.5 })) + `<rect width="1920" height="1080" fill="#000" opacity="${0.15 * (Math.sin(c.t * 47) > 0.6 ? 1 : 0)}"/>`,
+    draw: c => cam(setStudio({ storm: 0.15, t: c.t, screen: 'static' }) + valeAt(c, { ...E(c, [[0, 'happy'], [0.2, 'shocked']]), pose: gesture(VALE_POSES, [[0, 'explain'], [0.2, 'idle']], c.lt), look: [-0.9, -0.3], squash: take(c.lt, 0.2, 1.2) }), SK([{ t: 0, x: 1250, y: 450, z: 1.9 }, { t: c.d, x: 1240, y: 430, z: 2.3 }], c.lt, { shake: 1.5 })) + `<rect width="1920" height="1080" fill="#000" opacity="${0.15 * (Math.sin(c.t * 47) > 0.6 ? 1 : 0)}"/>`,
     hud: studioHud('06:13', 0.2) },
   { from: 'L03', transType: 'cut', noBars: true, captionY: 862,                           // "Okay. Today's forecast has been updated."
-    draw: c => cam(setStudio({ storm: 0.3, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'determined', pose: talkV(c, 1), nod: nod(c.t, 3), look: [0, 0] }), camK([{ t: 0, x: 1250, y: 470, z: 1.6 }, { t: c.d, x: 1180, y: 500, z: 1.35 }], c.lt))
+    draw: c => cam(setStudio({ storm: 0.3, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'determined', pose: talkV(c, 1), nod: nod(c.t, 3), look: [0, 0] }), SK([{ t: 0, x: 1250, y: 470, z: 1.6 }, { t: c.d, x: 1180, y: 500, z: 1.35 }], c.lt))
       + strip({ lt: 9, label: 'FORECAST:', from: 'SUNNY', to: 'SUNNY', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0.3 }),
     hud: studioHud('06:13', 0.3) },
   { from: 'L03', w: 6, transType: 'zoom', noBars: true, captionY: 840, sfx: [[0.2, 'riser', 0.5]],   // "There is a one hundred percent chance of…" — the strip, huge
@@ -215,7 +227,7 @@ const SHOTS = [
       w += valeAt(c, { ...E(c, [[0, 'shocked'], [1.2, 'determined']]), pose: 'idle', squash: take(c.lt, 0.1), rimLightColor: RIM }) + gustAt(c, { expression: 'smug', angle: lerp(82, 180, ease.back(seg(c.lt, 0, 0.6))), flutter: 0.8, look: [-0.8, 0] });
       return cam(w, camK([{ t: 0, x: 1100, y: 520, z: 1.2 }, { t: c.d, x: 1040, y: 540, z: 1.0 }], c.lt)) + strip({ lt: c.lt, label: '100% CHANCE OF:', from: 'SUNNY', to: 'ENDING', flipAt: fl, days: ['sun', 'sun', 'cloud', 'sun', 'sun'], daysTo: ['crack', 'blank', 'blank', 'blank', 'q'], storm: st }); },
     hud: studioHud('06:13', 1) },
-  { from: 'L06', transType: 'iris', sfx: [[0.65, 'braam', 0.7]], captionY: 1036,
+  { from: 'L06', transType: 'iris', sfx: [[0.65, 'braam', 0.7]], captionY: 1000,
     draw: c => cardTitle({ lt: c.lt, lines: ['WHAT IF THE WORLD', 'ENDED TODAY?'], no: NO }) + lightSweep(c.lt - 1.0, 1.0), hud: c => '' },
 
   /* ======================= HOUR 1 — THE ALERT ======================= */
@@ -258,7 +270,7 @@ const SHOTS = [
   { from: 'L12', w: 9, transType: 'cut',                                                    // "…the last ones still on the air."
     draw: c => cam(setStation({ t: c.t }), camK([{ t: 0, x: 1030, y: 300, z: 2.4 }, { t: c.d, x: 1030, y: 280, z: 2.8 }], c.lt)) + vig, hud: Hd(clk(1, 31), 1) },
   { from: 'L12', w: 15, transType: 'dip', noBars: true, captionY: 862,                      // "So… stay with me."
-    draw: c => cam(setStudio({ storm: 0.85, t: c.t, screen: 'signal' }) + valeAt(c, { ...E(c, [[0, 'determined'], [0.7, 'tearsHappy']]), pose: 'present', nod: nod(c.t, 2), look: [0, 0], rimLightColor: RIM }), camK([{ t: 0, x: 1250, y: 470, z: 1.7 }, { t: c.d, x: 1250, y: 440, z: 2.0 }], c.lt)) + stripStorm(c),
+    draw: c => cam(setStudio({ storm: 0.85, t: c.t, screen: 'signal' }) + valeAt(c, { ...E(c, [[0, 'determined'], [0.7, 'tearsHappy']]), pose: 'present', nod: nod(c.t, 2), look: [0, 0], rimLightColor: RIM }), SK([{ t: 0, x: 1250, y: 470, z: 1.7 }, { t: c.d, x: 1250, y: 440, z: 2.0 }], c.lt)) + stripStorm(c),
     hud: studioHud(clk(1, 40), 0.85) },
 
   /* ======================= HOUR 2 — THE STREETS ======================= */
@@ -281,7 +293,7 @@ const SHOTS = [
       const frozen = crowd([[600, 900, 0.9, 0, { expression: 'terrified', pose: 'handsOnHead', t: tt }], [1350, 910, 0.95, 2, { expression: 'terrified', t: tt }]], { far: true }) + place(960, 1080, 2.0, YOU({ expression: c.lt > 0.8 ? 'neutral' : 'terrified', pose: c.lt > 0.8 ? 'idle' : 'handsOnHead', look: [Math.sin(c.lt * 1.6) * 0.9, 0], t: c.lt > 0.8 ? c.t : tt, marker: { state: 'calm', color: PAL.coral, icon: 'q', t: c.t } }));
       return `<g style="filter:grayscale(${1 - k * 0.0 - 0.0 + (c.lt < 0.8 ? 1 : 1 - seg(c.lt, 0.8, 1.4))})">` + street(c, camK([{ t: 0, y: 520, z: 1.3 }, { t: c.d, y: 470, z: 1.55 }], c.lt), { dawn: 0.35, lit: 0.8 }, frozen) + `</g>` + (c.lt < 0.8 ? T(960, 220, 'WAIT.', 90, PAL.cream, { stroke: PAL.ink, sw: 10, ls: 10 }) : ''); },
     hud: Hd(clk(2, 14), 2) },
-  { from: 'L15', transType: 'zoom', sfx: [[0.3, 'swell', 0.5]], captionY: 1036,              // "…mass panic is rare."
+  { from: 'L15', transType: 'zoom', sfx: [[0.3, 'swell', 0.5]], captionY: 1000,              // "…mass panic is rare."
     draw: c => cardFact({ lt: c.lt, big: 'RARE', bigY: 380, bigSize: 230, bigColor: PAL.mustard, lines: ['MASS PANIC IN REAL DISASTERS'], lineSize: 40, source: 'Disaster Research Center, University of Delaware (Quarantelli)', sourceY: 520 }) + underline(960, 412, 420, c.lt - 0.6, PAL.coral) + lightSweep(c.lt - 0.3, 0.9),
     hud: Hd(clk(2, 20), 2) },
   { from: 'L15', w: 10, transType: 'whipL',                                                  // "In real emergencies, most people stay calm, and help each other."
@@ -314,13 +326,13 @@ const SHOTS = [
       return street(c, camK([{ t: 0, x: 1000, y: 540, z: 1.25, e: 'snap' }, { t: c.d, x: 1000, y: 540, z: 1.1 }], c.lt), { dawn: 0.6, lit: 0.9 }, ch); },
     hud: Hd(clk(2, 53), 2) },
   { from: 'L20', transType: 'spin', noBars: true, captionY: 862,                               // "Back at the studio, Gust, our weather sock,"
-    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + place(1150, 900, 1.55, VALE({ expression: 'neutral', pose: talkV(c, 3), nod: nod(c.t, 2), look: [0.9, 0], t: c.t, marker: false })) + gustAt(c, { expression: 'joyful', angle: 182 + Math.sin(c.t * 3) * 6, flutter: 0.6, look: [-0.9, 0] }), camK([{ t: 0, x: 1100, y: 540, z: 1.0 }, { t: c.d, x: 1500, y: 520, z: 1.35 }], c.lt)),
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + place(1150, 900, 1.55, VALE({ expression: 'neutral', pose: talkV(c, 3), nod: nod(c.t, 2), look: [0.9, 0], t: c.t, marker: false })) + gustAt(c, { expression: 'joyful', angle: 182 + Math.sin(c.t * 3) * 6, flutter: 0.6, look: [-0.9, 0] }), SK([{ t: 0, x: 1100, y: 540, z: 1.0 }, { t: c.d, x: 1500, y: 520, z: 1.35 }], c.lt)),
     hud: studioHud(clk(2, 58), 1) },
   { from: 'L20', w: 8, transType: 'cut', noBars: true, captionY: 862,                          // "is pointing at the coffee machine."
-    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + gustAt(c, { expression: 'smug', angle: 182 + Math.sin(c.t * 3) * 6, flutter: 0.6, look: [-0.9, 0], squash: take(c.lt, 0.1) }) + `<path d="M1600 420 C 1620 360, 1700 360, 1720 420" stroke="${PAL.mustard}" stroke-width="8" fill="none" opacity="${seg(c.lt, 0.3, 0.5)}"/>` + bubble(1640, 300, 'COFFEE = DANGER', { lt: c.lt - 0.4, size: 30, tail: 40 }), camK([{ t: 0, x: 1700, y: 500, z: 1.9 }, { t: c.d, x: 1720, y: 500, z: 2.1 }], c.lt)),
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + gustAt(c, { expression: 'smug', angle: 182 + Math.sin(c.t * 3) * 6, flutter: 0.6, look: [-0.9, 0], squash: take(c.lt, 0.1) }) + `<path d="M1600 420 C 1620 360, 1700 360, 1720 420" stroke="${PAL.mustard}" stroke-width="8" fill="none" opacity="${seg(c.lt, 0.3, 0.5)}"/>` + bubble(1640, 300, 'COFFEE = DANGER', { lt: c.lt - 0.4, size: 30, tail: 40 }), SK([{ t: 0, x: 1700, y: 500, z: 1.9 }, { t: c.d, x: 1720, y: 500, z: 2.1 }], c.lt)),
     hud: studioHud(clk(2, 58), 1) },
   { from: 'L20', w: 14, transType: 'cut', noBars: true, captionY: 862,                          // "Gust is not helping." — Vale deadpan to camera
-    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'smug', pose: 'idle', look: [0, 0], nod: 0 }), camK([{ t: 0, x: 1250, y: 440, z: 2.2 }, { t: c.d, x: 1250, y: 430, z: 2.35 }], c.lt)),
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'smug', pose: 'idle', look: [0, 0], nod: 0 }), SK([{ t: 0, x: 1250, y: 440, z: 2.2 }, { t: c.d, x: 1250, y: 430, z: 2.35 }], c.lt)),
     hud: studioHud(clk(2, 59), 1) },
 
   /* ======================= HOUR 3 — THE SCIENCE ======================= */
@@ -332,7 +344,7 @@ const SHOTS = [
     draw: c => `<rect width="1920" height="1080" fill="#000"/><defs><clipPath id="scope"><circle cx="960" cy="540" r="430"/></clipPath></defs><g clip-path="url(#scope)">${cam(sky({ t: c.t, crack: 1, dawn: 0 }), camK([{ t: 0, x: 900, y: 330, z: 3.0 }, { t: c.d, x: 980, y: 360, z: 3.4 }], c.lt))}</g><circle cx="960" cy="540" r="430" fill="none" stroke="${PAL.ink}" stroke-width="24"/><path d="M960 120 v80 M960 880 v80 M540 540 h80 M1300 540 h80" stroke="${PAL.teal}" stroke-width="4" opacity="0.7"/>`,
     hud: Hd(clk(3, 15), 3) },
   { from: 'L22', transType: 'whip', noBars: true, captionY: 862,                                  // "And here's the thing: the sky has fallen before."
-    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'determined', pose: gesture(VALE_POSES, [[0, 'idle'], [0.4, 'explain']], c.lt), nod: nod(c.t, 3), look: [0, 0], rimLightColor: RIM }), camK([{ t: 0, x: 1250, y: 470, z: 1.5 }, { t: c.d, x: 1250, y: 440, z: 1.95 }], c.lt)) + stripStorm(c),
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'determined', pose: gesture(VALE_POSES, [[0, 'idle'], [0.4, 'explain']], c.lt), nod: nod(c.t, 3), look: [0, 0], rimLightColor: RIM }), SK([{ t: 0, x: 1250, y: 470, z: 1.5 }, { t: c.d, x: 1250, y: 440, z: 1.95 }], c.lt)) + stripStorm(c),
     hud: studioHud(clk(3, 18), 1) },
   { from: 'L23', transType: 'dip', sfx: [[0.3, 'swell', 0.5]],                                    // "Sixty-six million years ago,"
     draw: c => cam(setDinos({ t: c.t }), camK([{ t: 0, x: 700, y: 560, z: 1.3 }, { t: c.d, x: 1000, y: 560, z: 1.12 }], c.lt)) + `<g opacity="${seg(c.lt, 0.2, 0.5)}">${T(960, 200, '66,000,000 YEARS AGO', 70, PAL.ink, { stroke: '#F6D7A0', sw: 10, ls: 6 })}</g>`,
@@ -345,19 +357,19 @@ const SHOTS = [
     draw: c => cam(setDinos({ t: 0.5, look: 1 }) + `<rect x="-600" y="-400" width="3120" height="1880" fill="#FFE3C9" opacity="${1 - ease.out(seg(c.lt, 0, 0.5))}"/><rect x="-600" y="-400" width="3120" height="1880" fill="#2A1E1A" opacity="${0.5 * seg(c.lt, 0.6, c.d)}"/>`, camK([{ t: 0, z: 1.25 }, { t: c.d, z: 1.0 }], c.lt, { shake: Math.max(0, 14 - c.lt * 10) })),
     hud: Hd(clk(3, 22), 3) },
   { from: 'L24', transType: 'zoomOut', noBars: true, captionY: 862,                               // "Since then, we've actually practised for this."
-    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'smug', pose: gesture(VALE_POSES, [[0, 'idle'], [0.3, 'present']], c.lt), nod: nod(c.t, 2) }), camK([{ t: 0, x: 1150, y: 500, z: 1.4 }, { t: c.d, x: 1200, y: 480, z: 1.6 }], c.lt)) + stripStorm(c),
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'smug', pose: gesture(VALE_POSES, [[0, 'idle'], [0.3, 'present']], c.lt), nod: nod(c.t, 2) }), SK([{ t: 0, x: 1150, y: 500, z: 1.4 }, { t: c.d, x: 1200, y: 480, z: 1.6 }], c.lt)) + stripStorm(c),
     hud: studioHud(clk(3, 30), 1) },
-  { from: 'L24', w: 7, transType: 'whipUp', captionY: 1036, sfx: [[1.4, 'whoosh', 0.5]],          // "In 2022, NASA flew a spacecraft into an asteroid…"
+  { from: 'L24', w: 7, transType: 'whipUp', captionY: 1000, sfx: [[1.4, 'whoosh', 0.5]],          // "In 2022, NASA flew a spacecraft into an asteroid…"
     draw: c => `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(c.t) + cam(diagramDART(c.lt + 0.4, false), camK([{ t: 0, z: 1.3, x: 1150 }, { t: c.d, z: 1.0, x: 960 }], c.lt)) + T(960, 190, 'NASA · DART · 2022', 70, PAL.mustard, { stroke: PAL.deep, sw: 12 }),
     hud: Hd(clk(3, 32), 3) },
   { from: 'L24', w: 16, transType: 'cut', sfx: [[0.2, 'impact', 0.6]],                            // "on purpose, just to see if we could push one."
     draw: c => `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(c.t) + cam(diagramDART(3.45 + c.lt * 0.15, false), camK([{ t: 0, z: 2.0, x: 1300, y: 520 }, { t: c.d, z: 2.3, x: 1340, y: 540 }], c.lt, { shake: Math.max(0, 8 - c.lt * 10) })) + flash(c.lt - 0.2, 0.3, '#FFE3C9') + T(960, 190, 'ON PURPOSE.', 80, PAL.coral, { stroke: PAL.deep, sw: 12, op: seg(c.lt, 0.3, 0.5) }),
     hud: Hd(clk(3, 33), 3) },
-  { from: 'L25', transType: 'cut', sfx: [[0.1, 'impact', 0.7]], captionY: 1036,                  // "We could. It shortened the asteroid's orbit by about thirty-two minutes."
+  { from: 'L25', transType: 'cut', sfx: [[0.1, 'impact', 0.7]], captionY: 1000,                  // "We could. It shortened the asteroid's orbit by about thirty-two minutes."
     draw: c => { const la = c.lt; let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(c.t) + cam(diagramDART(la, true), camK([{ t: 0, z: 1.15 }, { t: c.d, z: 1.0 }], c.lt));
       return s + `<g transform="translate(960,190) scale(${lerp(1.4, 1, ease.back(seg(la, 0, 0.3)))})">${T(0, 0, '−32 MINUTES', 120, PAL.teal, { stroke: PAL.deep, sw: 12 })}</g>` + T(960, 250, 'CHANGE IN THE MOONLET’S ORBIT AFTER IMPACT', 30, PAL.cream, { ls: 4, weight: 800, op: seg(la, 0.4, 0.8) }) + underline(960, 266, 760, la - 0.5, PAL.teal) + T(960, 900, 'SOURCE · NASA DOUBLE ASTEROID REDIRECTION TEST, 2022', 20, PAL.cream, { ls: 3, weight: 600, op: 0.55 }); },
     hud: Hd(clk(3, 34), 3) },
-  { from: 'L25', w: 7, transType: 'cut', captionY: 1036,                                          // "by about thirty-two minutes." — closer
+  { from: 'L25', w: 7, transType: 'cut', captionY: 1000,                                          // "by about thirty-two minutes." — closer
     draw: c => `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + cam(diagramDART(2 + c.lt, true), camK([{ t: 0, z: 1.6, x: 960, y: 520 }, { t: c.d, z: 1.8, x: 960, y: 520 }], c.lt)) + `<g transform="translate(960,190) scale(${lerp(1.5, 1, ease.back(seg(c.lt, 0, 0.3)))})">${T(0, 0, '−32 MIN', 140, PAL.teal, { stroke: PAL.deep, sw: 12, glow: true })}</g>`,
     hud: Hd(clk(3, 35), 3) },
   { from: 'L26', transType: 'cut',                                                                 // "But this isn't an asteroid."
@@ -377,7 +389,7 @@ const SHOTS = [
         place(560, 1060, 1.9, YOU({ expression: 'smug', pose: gesture(YOU_POSES, [[0, 'idle'], [0.4, 'pointing']], c.lt), look: [0.9, -0.2], t: c.t, squash: take(c.lt, 0.4, 0.6), marker: { state: 'calm', color: PAL.coral, label: 'YOU', labelColor: PAL.coral, t: c.t } })))
       + listCard(c, ['DANCE IN PUBLIC', 'DESSERT FIRST', 'PHONE DOWN'], [9e9, 9e9, 9e9]),
     hud: Hd(clk(4, 14), 4) },
-  { from: 'L28', w: 6, transType: 'zoom', captionY: 1036,                                          // "…one day." — close on the list
+  { from: 'L28', w: 6, transType: 'zoom', captionY: 1000,                                          // "…one day." — close on the list
     draw: c => street(c, { z: 1.0 }, { dawn: 0.65, lit: 0.9 }, '') + `<g transform="translate(960,540) scale(${lerp(1.5, 1.7, c.p)}) translate(-1340,-520)">${listCard({ lt: 9 }, ['DANCE IN PUBLIC', 'DESSERT FIRST', 'PHONE DOWN'], [9e9, 9e9, 9e9])}</g>` + `<g transform="translate(${lerp(760, 1220, seg(c.lt, 0.1, c.d))},${590 + Math.sin(c.t * 18) * 6}) rotate(35)"><rect x="-10" y="-120" width="20" height="160" rx="6" fill="${PAL.mustard}" stroke="${PAL.ink}" stroke-width="5"/><path d="M-10 40 L0 70 L10 40Z" fill="${PAL.ink}"/></g>`,
     hud: Hd(clk(4, 15), 4) },
   { from: 'L29', transType: 'whip',                                                                 // "Mr. Hale dances in the street."
@@ -417,7 +429,7 @@ const SHOTS = [
     hud: Hd(clk(5, 13), 5) },
   { from: 'L32', w: 5, transType: 'whip',                                                            // "but nobody is paying."
     draw: c => cam(registerScene({ t: c.t, glitch: seg(c.lt, 0.3, 0.9) }), camK([{ t: 0, x: 960, y: 450, z: 1.5 }, { t: c.d, x: 960, y: 450, z: 1.7 }], c.lt)) + vig, hud: Hd(clk(5, 15), 5) },
-  { from: 'L33', transType: 'zoom', captionY: 1036,                                                  // 97% card
+  { from: 'L33', transType: 'zoom', captionY: 1000,                                                  // 97% card
     draw: c => cardFact({ lt: c.lt, big: c2 => '~' + Math.round(97 * ease.out(seg(c2, 0.2, 1.4))) + '%', bigY: 330, bigSize: 200, bigColor: PAL.teal, lines: ['OF UK MONEY ISN’T CASH', 'IT’S NUMBERS IN BANK COMPUTERS'], lineSize: 38, source: 'Bank of England, Money creation in the modern economy (2014)', bgInner: '' }) + moneyGrid(c.lt) + lightSweep(c.lt - 1.6, 0.9),
     hud: Hd(clk(5, 30), 5) },
   { from: 'L33', w: 16, transType: 'glitch',                                                      // "It's just numbers inside bank computers."
@@ -469,16 +481,16 @@ const SHOTS = [
   { from: 'L39', transType: 'iris',                                                                  // "A palliative carer who sat with dying patients for years…"
     draw: c => cam(hospitalRoom({ t: c.t }) + place(1180, 1000, 1.45, person(1, { expression: 'sad', pose: 'present', look: [-0.8, 0.3], t: c.t, nod: nod(c.t, 1.5) })), camK([{ t: 0, x: 760, y: 560, z: 1.3 }, { t: c.d, x: 900, y: 600, z: 1.1 }], c.lt)) + vig,
     hud: Hd(clk(7, 17), 7) },
-  { from: 'L39', w: 10, transType: 'cut', captionY: 1036,                                            // "…wrote down the regret she heard most."
+  { from: 'L39', w: 10, transType: 'cut', captionY: 1000,                                            // "…wrote down the regret she heard most."
     draw: c => cardFact({ lt: c.lt, lines: ['THE MOST COMMON REGRET', 'OF THE DYING'], lineSize: 56, bigY: 420, big: '', source: 'Bronnie Ware, The Top Five Regrets of the Dying' }),
     hud: Hd(clk(7, 19), 7) },
-  { from: 'L40', transType: 'cut', captionY: 1036,                                                   // "It wasn't money. It wasn't work."
+  { from: 'L40', transType: 'cut', captionY: 1000,                                                   // "It wasn't money. It wasn't work."
     draw: c => { const w5 = c.w('L40', 3); let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(c.t);
       s += `<g transform="translate(560,520)" opacity="${1 - seg(c.lt, w5 + 1.4, w5 + 1.8) * 0.6}">${T(0, 40, '$', 260, PAL.mustard, { stroke: PAL.ink, sw: 12 })}</g>` + (c.lt > 0.8 ? xMark(560, 470, c.lt - 0.8) : '');
       if (c.lt > w5) s += `<g transform="translate(1360,520)">${T(0, 40, 'WORK', 120, PAL.cream, { stroke: PAL.ink, sw: 12 })}</g>` + (c.lt > w5 + 0.6 ? xMark(1360, 480, c.lt - w5 - 0.6) : '');
       return s; },
     hud: Hd(clk(7, 20), 7) },
-  { from: 'L40', w: 6, transType: 'dip', captionY: 1036,                                              // "It was: I wish I'd had the courage."
+  { from: 'L40', w: 6, transType: 'dip', captionY: 1000,                                              // "It was: I wish I'd had the courage."
     draw: c => cardFact({ lt: c.lt + 0.5, lines: ['THE MOST COMMON REGRET OF THE DYING'], lineSize: 36, bigY: 380, big: c.lt > c.w('L40', 8) ? '“I WISH I’D HAD THE COURAGE.”' : '', bigSize: 96, bigColor: PAL.cream, source: 'Bronnie Ware, The Top Five Regrets of the Dying' }) + (c.lt > c.w('L40', 8) ? underline(960, 410, 900, c.lt - c.w('L40', 8), PAL.mustard, 0.8) : ''),
     hud: Hd(clk(7, 21), 7) },
   { from: 'L41', cutSfx: false, transType: 'cut',                                                    // "So you say it."
@@ -513,10 +525,10 @@ const SHOTS = [
   { from: 'L45', transType: 'cut',                                                                     // "He's not just being sentimental."
     draw: c => street(c, camK([{ t: 0, x: 760, y: 610, z: 1.9 }, { t: c.d, x: 760, y: 600, z: 2.1 }], c.lt), { dawn: 0.88, lit: 1 }, place(760, 1000, 1.7, HALE({ expression: 'smug', pose: 'pointing', nod: nod(c.t, 3), look: [0, 0], t: c.t, rimLightColor: RIM, marker: false }))),
     hud: Hd(clk(8, 34), 8) },
-  { from: 'L45', w: 5, transType: 'zoom', captionY: 1036,                                                   // Harvard since 1938
+  { from: 'L45', w: 5, transType: 'zoom', captionY: 1000,                                                   // Harvard since 1938
     draw: c => cardFact({ lt: c.lt, big: 'SINCE 1938', bigY: 330, bigSize: 170, bigColor: PAL.mustard, lines: ['HARVARD HAS FOLLOWED THE SAME LIVES', 'FOR MORE THAN 85 YEARS'], lineSize: 38, source: 'Harvard Study of Adult Development', sourceY: 540 }),
     hud: Hd(clk(8, 35), 8) },
-  { from: 'L46', transType: 'whipUp', captionY: 1036,                                                 // biggest finding
+  { from: 'L46', transType: 'whipUp', captionY: 1000,                                                 // biggest finding
     draw: c => cardFact({ lt: c.lt, big: 'RELATIONSHIPS > MONEY', bigY: 330, bigSize: 110, bigColor: PAL.mustard, lines: ['THE BIGGEST PREDICTOR OF A HAPPY, HEALTHY LIFE'], lineSize: 38, source: 'Harvard Study of Adult Development', sourceY: 520,
       bgInner: (() => { let s = ''; for (let i = 0; i < 7; i++) s += place(420 + i * 180, 990, 0.62, person(i * 2, { expression: 'joyful', pose: i % 3 ? 'idle' : 'wave', t: c.t + i, hop: Math.abs(Math.sin(c.t * 5 + i)) * 8 })); return s; })() }) + lightSweep(c.lt - 0.4, 0.9),
     hud: Hd(clk(8, 40), 8) },
@@ -555,16 +567,16 @@ const SHOTS = [
 
   /* ======================= SIGN-OFF & TEASE ======================= */
   { from: 'L50', transType: 'flash', noBars: true, captionY: 862,                                     // "This has been The Last Broadcast."
-    draw: c => cam(setStudio({ storm: 0.9, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'tearsHappy', pose: talkV(c, 2), nod: nod(c.t, 2) }) + gustAt(c, { expression: 'neutral', angle: 180, flutter: 0.15 }), camK([{ t: 0, x: 1000, y: 540, z: 1.0 }, { t: c.d, x: 1100, y: 520, z: 1.2 }], c.lt))
+    draw: c => cam(setStudio({ storm: 0.9, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'tearsHappy', pose: talkV(c, 2), nod: nod(c.t, 2) }) + gustAt(c, { expression: 'neutral', angle: 180, flutter: 0.15 }), SK([{ t: 0, x: 1000, y: 540, z: 1.0 }, { t: c.d, x: 1100, y: 520, z: 1.2 }], c.lt))
       + strip({ lt: 9, label: 'STATUS:', from: 'ENDING', to: 'ENDING', days: ['crack', 'blank', 'blank', 'blank', 'q'], storm: 1, fromColor: PAL.coral }),
     hud: studioHud('15:12', 0.9) },
   { from: 'L50', w: 6, transType: 'cut', noBars: true, captionY: 862, sfx: [[0.6, 'swell', 0.5]],   // "And if you're watching this… the world didn't end today."
     draw: c => { const fl = Math.max(0.4, c.w('L50', 11) - 0.2);
       let w = setStudio({ storm: lerp(0.9, 0.3, seg(c.lt, fl, fl + 1.2)), t: c.t, screen: 'sunny' }) + valeAt(c, { ...E(c, [[0, 'neutral'], [fl, 'joyful']]), pose: gesture(VALE_POSES, [[0, 'idle'], [fl, 'explain']], c.lt), nod: nod(c.t, 2) }) + gustAt(c, { expression: c.lt > fl ? 'joyful' : 'neutral', angle: lerp(180, 82, ease.out(seg(c.lt, fl, fl + 1))), flutter: 0.2 });
-      return cam(w, camK([{ t: 0, x: 1050, y: 520, z: 1.1 }, { t: c.d, x: 1000, y: 540, z: 1.0 }], c.lt)) + strip({ lt: c.lt, label: 'STATUS:', from: 'ENDING', to: 'STILL HERE', flipAt: fl, fromColor: PAL.coral, toColor: PAL.mustard, days: ['crack', 'blank', 'blank', 'blank', 'q'], daysTo: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: lerp(1, 0.3, seg(c.lt, fl, fl + 1)) }); },
+      return cam(w, SK([{ t: 0, x: 1050, y: 520, z: 1.1 }, { t: c.d, x: 1000, y: 540, z: 1.0 }], c.lt)) + strip({ lt: c.lt, label: 'STATUS:', from: 'ENDING', to: 'STILL HERE', flipAt: fl, fromColor: PAL.coral, toColor: PAL.mustard, days: ['crack', 'blank', 'blank', 'blank', 'q'], daysTo: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: lerp(1, 0.3, seg(c.lt, fl, fl + 1)) }); },
     hud: studioHud('15:12', 0.4) },
   { from: 'L51', transType: 'zoom', noBars: true, captionY: 862,                                      // "So. Who are you calling first?" — to camera
-    draw: c => cam(setStudio({ storm: 0.3, t: c.t, screen: 'sunny' }) + valeAt(c, { expression: 'happy', pose: 'present', look: [0, 0], nod: nod(c.t, 2) }), camK([{ t: 0, x: 1250, y: 450, z: 1.7 }, { t: c.d, x: 1250, y: 440, z: 2.1 }], c.lt))
+    draw: c => cam(setStudio({ storm: 0.3, t: c.t, screen: 'sunny' }) + valeAt(c, { expression: 'happy', pose: 'present', look: [0, 0], nod: nod(c.t, 2) }), SK([{ t: 0, x: 1250, y: 450, z: 1.7 }, { t: c.d, x: 1250, y: 440, z: 2.1 }], c.lt))
       + strip({ lt: 9, label: 'STATUS:', from: 'STILL HERE', to: 'STILL HERE', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0.3, fromColor: PAL.mustard }),
     hud: studioHud('15:12', 0.3) },
   { from: 'L52', pad: 3.2, noBars: true, captionY: 862, transType: 'glitch', sfx: [[0.3, 'tick', 0.6]],

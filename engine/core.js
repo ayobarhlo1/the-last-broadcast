@@ -45,6 +45,10 @@ const DEFS = `
 <filter id="blur14"><feGaussianBlur stdDeviation="14"/></filter>
 <filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
 <filter id="textGlow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="cardBgG" cx="0.5" cy="0.42" r="0.8"><stop offset="0" stop-color="#2E2878"/><stop offset="0.55" stop-color="#16123F"/><stop offset="1" stop-color="#06051A"/></radialGradient>
+<linearGradient id="titleGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF0"/><stop offset="1" stop-color="#FFD27A"/></linearGradient>
+<linearGradient id="coralGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA07A"/><stop offset="1" stop-color="#FF3D5E"/></linearGradient>
+<linearGradient id="mustGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A0"/><stop offset="1" stop-color="#F2A305"/></linearGradient>
 <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
 <radialGradient id="glowCoral" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A4F" stop-opacity="0.6"/><stop offset="1" stop-color="#FF5A4F" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowMustard" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F2B705" stop-opacity="0.55"/><stop offset="1" stop-color="#F2B705" stop-opacity="0"/></radialGradient>
@@ -220,9 +224,9 @@ function rippleIn(lt, o = {}) {           // draw on top of a shot's first ~0.7s
   }
   return s;
 }
-const flash = (lt, d = 0.25, col = '#fff') => lt < d ? `<rect width="1920" height="1080" fill="${col}" opacity="${0.85 * (1 - lt / d)}"/>` : '';
+const flash = (lt, d = 0.25, col = '#fff') => lt >= 0 && lt < d ? `<rect width="1920" height="1080" fill="${col}" opacity="${0.85 * (1 - lt / d)}"/>` : '';
 const dip = (lt, d, from, to) => { const a = Math.max(1 - seg(lt, 0, from), seg(lt, d - to, d)); return a > 0 ? `<rect width="1920" height="1080" fill="#05040F" opacity="${a}"/>` : ''; };
 
 /* generic text helpers */
-const T = (x, y, s, size, col, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}" font-size="${size}" font-weight="${o.weight || 900}" fill="${col}" letter-spacing="${o.ls ?? 2}"${o.mono ? ' font-family="DejaVu Sans Mono"' : ''}${o.glow ? ' filter="url(#textGlow)"' : ''}${o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.sw || 10}" paint-order="stroke" stroke-linejoin="round"` : ''} opacity="${o.op ?? 1}">${esc(s)}</text>`;
+const T = (x, y, s, size, col, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.anchor || 'middle'}"${o.mono ? '' : ` font-family="${o.font || 'Nunito'}"`}${o.grad ? ` fill-opacity="1"` : ''} font-size="${size}" font-weight="${o.weight || 900}" fill="${col}" letter-spacing="${o.ls ?? 2}"${o.mono ? ' font-family="DejaVu Sans Mono"' : ''}${o.glow ? ' filter="url(#textGlow)"' : ''}${o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.sw || 10}" paint-order="stroke" stroke-linejoin="round"` : ''} opacity="${o.op ?? 1}">${esc(s)}</text>`;
 const counter = (v, k) => Math.round(v * ease.out(clamp(k))).toLocaleString('en-US');

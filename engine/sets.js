@@ -58,14 +58,28 @@ function setStudio(o = {}) {
   return g2;
 }
 
+/* ---------- STARS, MOON ---------- */
+/* fine, twinkling star dust + a few 4-point sparkle stars + a faint glow band */
+function starfield(t, vis = 1, density = 1, w = 2400, h = 700) {
+  if (vis <= 0.02) return '';
+  const r = rng(21); let s = `<ellipse cx="900" cy="230" rx="1300" ry="150" fill="#8A7CFF" opacity="${0.07 * vis}" filter="url(#blur30)" transform="rotate(-8,900,230)"/><ellipse cx="1100" cy="260" rx="900" ry="80" fill="#FF9FD0" opacity="${0.05 * vis}" filter="url(#blur30)" transform="rotate(-8,1100,260)"/>`;
+  for (let i = 0; i < 260 * density; i++) { const x = r() * w - 240, y = r() * h - 60, rr = 0.5 + r() * r() * 1.8, ph = r() * 6.28, sp = 0.6 + r() * 2.4;
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" fill="${r() < 0.15 ? '#FFE9C9' : r() < 0.15 ? '#BFF6FF' : '#FFFFFF'}" opacity="${((0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * sp + ph))) * (0.4 + r() * 0.6) * vis).toFixed(2)}"/>`; }
+  for (let i = 0; i < 9 * density; i++) { const x = r() * 1920, y = r() * 520, k = (6 + r() * 7) * (0.7 + 0.3 * Math.sin(t * (1 + r() * 2) + i)) ;
+    s += `<g opacity="${(0.85 * vis).toFixed(2)}"><path d="M${x} ${y - k} L${x + k * 0.18} ${y - k * 0.18} L${x + k} ${y} L${x + k * 0.18} ${y + k * 0.18} L${x} ${y + k} L${x - k * 0.18} ${y + k * 0.18} L${x - k} ${y} L${x - k * 0.18} ${y - k * 0.18}Z" fill="#FFF6E0"/><circle cx="${x}" cy="${y}" r="${k * 0.9}" fill="#FFF6E0" opacity="0.18"/></g>`; }
+  return s;
+}
+function moon(x, y, r, t, vis = 1) {
+  return `<g opacity="${vis}"><circle cx="${x}" cy="${y}" r="${r * 3.2}" fill="#FFF1D6" opacity="0.08"/><circle cx="${x}" cy="${y}" r="${r * 1.8}" fill="#FFF1D6" opacity="0.1"/><circle cx="${x}" cy="${y}" r="${r}" fill="#FFF1D6"/><circle cx="${x + r * 0.42}" cy="${y - r * 0.18}" r="${r * 0.92}" fill="#2A2560" opacity="0.88"/><circle cx="${x - r * 0.35}" cy="${y + r * 0.2}" r="${r * 0.12}" fill="#E8D8B8"/></g>`;
+}
 /* ---------- SKY + STREET ---------- */
 const CRACK = 'M300 0 L520 170 L470 230 L760 330 L720 390 L1100 420 L1080 470 L1500 500 L1720 470';
 function sky(o = {}) {
   const dawn = o.dawn ?? 0, t = o.t ?? 0, crack = o.crack ?? 1;
   const a = lerpColor('#0E0C2B', '#2B2A6B', dawn), b = lerpColor('#3A2F6B', '#C77A7A', dawn), c = lerpColor('#7A3A5A', '#F2B78A', dawn);
   let s = `<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="0.6" stop-color="${b}"/><stop offset="0.85" stop-color="${c}"/></linearGradient></defs><rect x="-400" y="-400" width="2720" height="1880" fill="url(#skyG)"/>`;
-  const r = rng(7);
-  for (let i = 0; i < 90; i++) { const x = r() * 1920, y = r() * 600, tw = 0.5 + 0.5 * Math.sin(t * (1 + r() * 3) + i); s += `<circle cx="${x}" cy="${y}" r="${1 + r() * 2}" fill="#fff" opacity="${(0.15 + r() * 0.5) * tw * (1 - dawn * 0.7)}"/>`; }
+  s += starfield(t, 1 - dawn * 0.75, o.stars ?? 1);
+  if (!o.noMoon) s += moon(1640, 170, 46, t, 1 - dawn * 0.5);
   if (crack > 0) {
     const L = 2200, dash = `stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - crack)}"`, pulse = 0.8 + 0.2 * Math.sin(t * 4);
     s += `<path d="${CRACK}" stroke="${PAL.coral}" stroke-width="60" fill="none" opacity="${0.3 * pulse}" filter="url(#blur30)" ${dash}/>
@@ -87,10 +101,18 @@ function setStreet(o = {}) { return sky(o) + streetNear(o); }
 function streetNear(o = {}) {
   const t = o.t ?? 0;
   let s = '';
+  // distant ridge with tree line (depth layer behind the houses)
+  s += `<path d="M-600 620 C -200 560, 200 600, 600 570 C 1000 540, 1400 590, 1800 560 C 2100 540, 2400 580, 2520 570 L2520 760 L-600 760Z" fill="#231F57"/>`;
+  { const r = rng(13); for (let i = 0; i < 34; i++) { const x = -500 + i * 90 + r() * 40, y = 590 + Math.sin(i * 0.7) * 20, h = 40 + r() * 50; s += `<path d="M${x} ${y} L${x + 18} ${y - h} L${x + 36} ${y}Z" fill="#1C1848"/><circle cx="${x + 18}" cy="${y - h * 0.6}" r="${14 + r() * 10}" fill="#1E1A4E"/>`; } }
   s += `<path d="M-200 650 C300 600 600 640 900 610 C1200 580 1500 630 2120 600 L2120 1300 L-200 1300Z" fill="#1B1845"/>`;
   s += houses(660, '#13113A', o.lit ?? 0.5, o.seed ?? 3);
   s += `<path d="M760 1300 L900 650 L1020 650 L1160 1300Z" fill="#221F52"/>`;
   for (let i = 0; i < 6; i++) { const k = i / 6; s += `<rect x="${957 - k * 6}" y="${670 + k * k * 400 + i * 14}" width="${6 + i * 3}" height="${14 + i * 12}" fill="${PAL.mustard}" opacity="0.6"/>`; }
+  // pavement kerb + picket fences
+  s += `<path d="M-600 760 L760 760 L700 1480 L-600 1480Z" fill="#2B2766" opacity="0.55"/><path d="M1160 760 L2520 760 L2520 1480 L1220 1480Z" fill="#2B2766" opacity="0.55"/><path d="M-600 762 H760 M1160 762 H2520" stroke="#3E3A88" stroke-width="6"/>`;
+  for (let i = 0; i < 26; i++) { const x = -560 + i * 30; s += `<rect x="${x}" y="700" width="16" height="58" rx="3" fill="#2E2A70"/>`; }
+  for (let i = 0; i < 26; i++) { const x = 1700 + i * 30; s += `<rect x="${x}" y="700" width="16" height="58" rx="3" fill="#2E2A70"/>`; }
+  s += `<rect x="-560" y="716" width="790" height="8" fill="#2E2A70"/><rect x="1700" y="716" width="790" height="8" fill="#2E2A70"/>`;
   // streetlight
   s += `<rect x="1290" y="420" width="10" height="260" fill="${PAL.ink}"/><path d="M1295 420 q0 -30 40 -30 h20" stroke="${PAL.ink}" stroke-width="10" fill="none"/><ellipse cx="1360" cy="398" rx="18" ry="8" fill="${PAL.mustard}"/><ellipse cx="1360" cy="600" rx="160" ry="60" fill="url(#glowMustard)"/>`;
   if (o.chairs) s += o.chairs;
@@ -144,31 +166,50 @@ function setPinMap(o = {}) {
 }
 
 /* ---------- CARDS ---------- */
+function cardBg(t, stars = 1) {
+  return `<rect x="-600" y="-400" width="3120" height="1880" fill="url(#cardBgG)"/>` + starfield(t, stars, 1.1, 2400, 1200);
+}
+function popWords(text, x, y, size, fill, lt, t0, o = {}) {   // each word scales in, left to right
+  const words = text.split(' '), cw = size * 0.72, widths = words.map(w => w.length * cw), gap = size * 0.34;
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1); let cx = x - total / 2, out = '';
+  words.forEach((w, i) => { const k = ease.back(seg(lt, t0 + i * 0.09, t0 + i * 0.09 + 0.32)), mid = cx + widths[i] / 2;
+    out += `<g transform="translate(${mid},${y}) scale(${lerp(0.4, 1, k)})" opacity="${seg(lt, t0 + i * 0.09, t0 + i * 0.09 + 0.1)}">${T(0, size * 0.35, w, size, fill, { stroke: PAL.ink, sw: o.sw ?? 14, ls: 3, glow: o.glow })}</g>`; cx += widths[i] + gap; });
+  return out;
+}
 function cardChapter(o) {   // "HOUR 02" chapter card with the 9-hour progress row
-  const lt = o.lt, k = ease.back(seg(lt, 0.05, 0.45));
-  let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(lt);
-  s += `<g transform="translate(960,430) scale(${lerp(0.6, 1, k)})" opacity="${seg(lt, 0, 0.15)}"><rect x="-190" y="-70" width="380" height="120" rx="60" fill="${PAL.coral}" stroke="${PAL.ink}" stroke-width="6"/>${T(0, 18, 'HOUR ' + String(o.hour).padStart(2, '0'), 72, PAL.ink, { ls: 6 })}</g>`;
-  s += T(960, 590, o.title.toUpperCase(), 54, PAL.cream, { ls: 8, op: seg(lt, 0.3, 0.6) });
-  for (let i = 0; i < 9; i++) { const done = i < o.hour - 1, cur = i === o.hour - 1, x = 960 + (i - 4) * 64; s += `<circle cx="${x}" cy="690" r="${cur ? 18 : 13}" fill="${done ? PAL.coral : cur ? PAL.mustard : 'none'}" stroke="${done || cur ? PAL.ink : PAL.cream}" stroke-width="${done || cur ? 4 : 3}" opacity="${done || cur ? 1 : 0.4}"/>${cur ? `<circle cx="${x}" cy="690" r="${24 + 10 * Math.sin(lt * 6)}" fill="none" stroke="${PAL.mustard}" stroke-width="3" opacity="0.6"/>` : ''}`; }
-  s += T(960, 770, o.clock, 34, PAL.cream, { mono: true, op: 0.7 * seg(lt, 0.4, 0.7), weight: 700 });
-  return s;
+  const lt = o.lt, k = ease.back(seg(lt, 0.05, 0.45)), z = lerp(1.0, 1.05, seg(lt, 0, 3));
+  let s = cardBg(lt) + contoursBg(lt, 960, 540, PAL.teal).replace(/opacity="/g, 'opacity="0.5*');
+  s = s.replace(/opacity="0\.5\*([0-9.e-]+)"/g, (m, v) => `opacity="${(0.5 * parseFloat(v)).toFixed(3)}"`);
+  s += `<g transform="translate(960,540) scale(${z}) translate(-960,-540)">`;
+  s += `<g opacity="${0.09 * seg(lt, 0, 0.3)}">${T(960, 700, String(o.hour).padStart(2, '0'), 620, '#FFFFFF', { ls: 10 })}</g>`;
+  s += `<g transform="translate(960,420) scale(${lerp(0.6, 1, k)})" opacity="${seg(lt, 0, 0.15)}"><rect x="-210" y="-74" width="420" height="128" rx="64" fill="url(#coralGrad)" stroke="${PAL.ink}" stroke-width="7"/>${T(0, 20, 'HOUR ' + String(o.hour).padStart(2, '0'), 76, PAL.ink, { ls: 6 })}</g>`;
+  s += popWords(o.title.toUpperCase(), 960, 590, 64, 'url(#titleGrad)', lt, 0.25, { sw: 10 });
+  for (let i = 0; i < 9; i++) { const done = i < o.hour - 1, cur = i === o.hour - 1, x = 960 + (i - 4) * 64; s += `<circle cx="${x}" cy="700" r="${cur ? 18 : 13}" fill="${done ? PAL.coral : cur ? PAL.mustard : 'none'}" stroke="${done || cur ? PAL.ink : PAL.cream}" stroke-width="${done || cur ? 4 : 3}" opacity="${done || cur ? 1 : 0.4}"/>${cur ? `<circle cx="${x}" cy="700" r="${24 + 10 * Math.sin(lt * 6)}" fill="none" stroke="${PAL.mustard}" stroke-width="3" opacity="0.6"/>` : ''}`; }
+  s += T(960, 780, o.clock, 34, PAL.cream, { mono: true, op: 0.75 * seg(lt, 0.4, 0.7), weight: 700 });
+  return s + '</g>';
 }
 function contoursBg(t, cx = 960, cy = 540, col = PAL.teal) { let s = ''; for (let i = 0; i < 10; i++) { const r = ((t * 0.15 + i / 10) % 1) * 1300; s += `<ellipse cx="${cx}" cy="${cy}" rx="${r * 1.25}" ry="${r}" fill="none" stroke="${col}" stroke-width="1.6" opacity="${0.35 * (1 - r / 1300)}"/>`; } return s; }
 function cardTitle(o) {
-  const lt = o.lt;
-  let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(lt, 960, 540, PAL.coral);
-  s += `<g opacity="${seg(lt, 0, 0.2)}" transform="translate(960,330)">${T(0, 0, 'THE LAST BROADCAST', 40, PAL.cream, { ls: 14, op: 0.8 })}<rect x="-80" y="22" width="160" height="6" fill="${PAL.coral}"/></g>`;
-  o.lines.forEach((ln, i) => { const k = ease.back(seg(lt, 0.35 + i * 0.3, 0.75 + i * 0.3)); s += `<g transform="translate(960,${500 + i * 130}) scale(${lerp(0.5, 1, k)})" opacity="${seg(lt, 0.35 + i * 0.3, 0.5 + i * 0.3)}">${T(0, 0, ln, 120, i === o.lines.length - 1 ? PAL.coral : PAL.cream, { glow: i === o.lines.length - 1, stroke: PAL.ink, sw: 14, ls: 4 })}</g>`; });
-  s += `<g opacity="${seg(lt, 1.2, 1.6)}">${T(960, 850, 'FORECAST No. ' + o.no, 30, PAL.mustard, { ls: 10, mono: true, weight: 700 })}</g>`;
-  return s;
+  const lt = o.lt, z = lerp(1.0, 1.06, seg(lt, 0, 6));
+  let s = cardBg(lt) + `<g transform="translate(960,540) scale(${z}) translate(-960,-540)">`;
+  // glowing crack accent across the top of the card
+  const L = 2200, cr = ease.inOut(seg(lt, 0, 0.9));
+  s += `<g transform="translate(0,-120) scale(1,0.7)"><path d="${CRACK}" stroke="${PAL.coral}" stroke-width="44" fill="none" opacity="0.22" filter="url(#blur30)" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - cr)}"/><path d="${CRACK}" stroke="${PAL.coral}" stroke-width="7" fill="none" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - cr)}"/><path d="${CRACK}" stroke="#FFE3C9" stroke-width="2.5" fill="none" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - cr)}"/></g>`;
+  s += `<g opacity="${seg(lt, 0.1, 0.4)}"><path d="M520 330 H640 M1280 330 H1400" stroke="${PAL.mustard}" stroke-width="3"/><circle cx="960" cy="290" r="9" fill="${PAL.coral}"/>${T(960, 341, 'THE LAST BROADCAST', 34, PAL.cream, { ls: 12, weight: 800, sw: 0 })}</g>`;
+  s += popWords(o.lines[0], 960, 480, 118, 'url(#titleGrad)', lt, 0.35);
+  s += popWords(o.lines[1], 960, 640, 168, 'url(#coralGrad)', lt, 0.75, { glow: true, sw: 16 });
+  s += `<rect x="${960 - 300 * ease.out(seg(lt, 1.2, 1.7))}" y="712" width="${600 * ease.out(seg(lt, 1.2, 1.7))}" height="10" rx="5" fill="url(#mustGrad)"/>`;
+  s += `<g opacity="${seg(lt, 1.4, 1.8)}"><rect x="790" y="770" width="340" height="56" rx="28" fill="#0B0A22" stroke="${PAL.mustard}" stroke-width="3"/>${T(960, 808, 'FORECAST No. ' + o.no, 26, PAL.mustard, { mono: true, weight: 700, ls: 6 })}</g>`;
+  return s + '</g>';
 }
 function cardFact(o) {    // FIELD REPORT stat / quote card
   const lt = o.lt, k = ease.back(seg(lt, 0.1, 0.5));
-  let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(lt) + (o.bgInner || '');
-  s += `<g opacity="${seg(lt, 0, 0.2)}"><rect x="60" y="126" width="250" height="46" rx="8" fill="${PAL.teal}"/>${T(185, 158, 'FIELD REPORT', 22, PAL.ink, { ls: 3, weight: 800 })}</g>`;
-  if (o.big) s += `<rect x="460" y="${o.bigY - 170}" width="1000" height="260" fill="url(#glowMustard)"/><g transform="translate(960,${o.bigY}) scale(${lerp(0.7, 1, k)})">${T(0, 0, typeof o.big === 'function' ? o.big(lt) : o.big, o.bigSize || 170, o.bigColor || PAL.mustard, { ls: 2 })}</g>`;
-  (o.lines || []).forEach((ln, i) => { s += T(960, (o.bigY || 300) + 80 + i * 60, ln, o.lineSize || 40, i === 0 ? PAL.cream : PAL.cream, { ls: 5, weight: 800, op: seg(lt, 0.4 + i * 0.25, 0.7 + i * 0.25) }); });
-  if (o.source) s += T(960, o.sourceY ?? 870, 'SOURCE · ' + o.source.toUpperCase(), 20, PAL.cream, { ls: 3, weight: 600, op: 0.55 * seg(lt, 0.6, 1) });
+  let s = cardBg(lt, 0.7) + `<g opacity="0.55">${contoursBg(lt)}</g>` + (o.bgInner || '');
+  s += `<g opacity="${seg(lt, 0, 0.2)}"><rect x="60" y="126" width="250" height="46" rx="23" fill="${PAL.teal}" stroke="${PAL.ink}" stroke-width="3"/>${T(185, 158, 'FIELD REPORT', 22, PAL.ink, { ls: 3, weight: 900 })}</g>`;
+  const gfill = o.bigColor === PAL.mustard ? 'url(#mustGrad)' : o.bigColor === PAL.cream ? 'url(#titleGrad)' : (o.bigColor || 'url(#mustGrad)');
+  if (o.big) s += `<rect x="460" y="${o.bigY - 170}" width="1000" height="260" fill="url(#glowMustard)"/><g transform="translate(960,${o.bigY}) scale(${lerp(0.7, 1, k)})">${T(0, 0, typeof o.big === 'function' ? o.big(lt) : o.big, o.bigSize || 170, gfill, { ls: 2, stroke: PAL.ink, sw: 12 })}</g>`;
+  (o.lines || []).forEach((ln, i) => { s += T(960, (o.bigY || 300) + 80 + i * 60, ln, o.lineSize || 40, PAL.cream, { ls: 5, weight: 900, op: seg(lt, 0.4 + i * 0.25, 0.7 + i * 0.25) }); });
+  if (o.source) s += T(960, o.sourceY ?? 870, 'SOURCE · ' + o.source.toUpperCase(), 20, PAL.cream, { ls: 3, weight: 800, op: 0.6 * seg(lt, 0.6, 1) });
   return s;
 }
 

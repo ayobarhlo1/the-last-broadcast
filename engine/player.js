@@ -26,7 +26,7 @@ function wordTime(l, n) {
   let acc = 0; for (let i = 0; i < Math.min(n, ws.length); i++) acc += wt[i];
   return l.start + (l.end - l.start - (l.gap || 0)) * acc / tot;
 }
-function shotAt(t) { const S = layout(); for (const s of S) if (t >= s.start && t < s.end) return s; return S[S.length - 1]; }
+function shotAt(t) { const S = layout(); if (t < S[0].start) return S[0]; for (const s of S) if (t >= s.start && t < s.end) return s; return S[S.length - 1]; }   // before the first line: hold shot 1 (no flash of the last shot)
 function ctxFor(s, t) {
   const L = {}; TIMELINE.lines.forEach(l => L[l.id] = l);
   return { t, lt: t - s.start, d: s.end - s.start, p: (t - s.start) / (s.end - s.start), shot: s,
@@ -73,7 +73,7 @@ function frameSVG(f) {
   body = autoTrans(s, c, body);
   // cinematic grade: warm highlights / teal shadows (soft-light), gentle bloom
   body += `<rect width="1920" height="1080" fill="url(#grade)" style="mix-blend-mode:soft-light" opacity="0.32"/><rect width="1920" height="1080" fill="url(#bloom)" style="mix-blend-mode:screen"/>`;
-  const bars = !s.noBars;                       // 2.35:1 letterbox on story scenes; the studio stays TV-framed
+  const bars = false;                          // full-frame 16:9 (letterbox removed by request)                       // 2.35:1 letterbox on story scenes; the studio stays TV-framed
   if (bars) body += `<rect width="1920" height="${BAR}" fill="#050409"/><rect y="${1080 - BAR}" width="1920" height="${BAR}" fill="#050409"/>`;
   if (s.hud) body += bars ? `<g transform="translate(0,${BAR - 26})">${s.hud(c)}</g>` : s.hud(c);
   if (!s.noCaptions) body += captionLayer(_chunks, t, { y: s.captionY ?? (bars ? 1036 : 1000) });

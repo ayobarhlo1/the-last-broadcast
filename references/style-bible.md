@@ -114,10 +114,22 @@ A `{"id":"M1","silent":4.2}` line in `script.json` makes a music- and SFX-only b
 
 ## Cinematic finish
 
-- **Widescreen bars** (`BAR` in `player.js`) on every story scene. Studio shots set `noBars: true` and stay TV-framed, which separates the broadcast from the world.
+- **Full 16:9 frame, no letterbox bars.** The `bars` switch in `player.js` is off by request.
 - **Grade:** warm highlights and teal shadows (soft-light), gentle bloom, film grain, vignette.
 - **Depth:** the far layer of `layers()` is softly blurred, and background extras use `crowd(..., {far:true})`.
 - **No emoji-style tears, sweat drops or floating sparkles.** Sadness is glossy eyes plus brows plus posture. Joy is closed eyes and a grin.
+
+## Framing: full bodies
+
+The audience wants to see characters head to toe. `FB()` in the film (applied by `street()`, `roof()` and `SK()` for the studio) softens every zoom to 60% and keeps feet and head-top in frame. Push-ins still happen, just never closer than a full-length or near-full-length shot. Use a true face close-up only for a deliberate beat, and rarely.
+
+## Skies, titles and cards
+
+- **Skies:** `starfield()` (fine twinkling star dust, a few 4-point sparkle stars, a faint glow band) plus `moon()`. Streets add a tree-lined ridge, picket fences and a pavement for depth.
+- **Display text** uses Nunito 900 (`T()` defaults to it), with gradient fills `url(#titleGrad)` (cream to gold), `url(#coralGrad)` and `url(#mustGrad)`.
+- **Title card:** a starry deep-space background, a glowing crack accent, words popping in one by one (`popWords`), a gold underline and a "FORECAST No." pill.
+- **Chapter cards:** a big ghosted hour number behind a coral gradient pill and a gradient title.
+- **Hook rule:** frame 1 must already show the cast. Never open on text or empty sky.
 
 ## People
 
