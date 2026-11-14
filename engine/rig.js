@@ -135,7 +135,7 @@ function alive(svg, p, F){
   const sway=Math.sin(t*1.05+sd)*1.4*e, br=1+Math.sin(t*2.1+sd)*0.012*e;
   const sh=(F&&F.shake? Math.sin(t*61)*F.shake*1.6 + Math.sin(t*37)*F.shake : 0);
   const [sx,sy]=p.squash||[1,1];
-  return `<g transform="translate(${sh},0) rotate(${sway}) scale(${sx},${sy*br})">${svg}</g>`;
+  return `<g transform="translate(${sh},${-(p.hop||0)}) rotate(${sway+(p.lean||0)}) scale(${sx},${sy*br})">${svg}</g>`;
 }
 /* blend two poses (numbers lerp, names switch at the midpoint) */
 function poseMix(a, b, k){
@@ -151,6 +151,17 @@ function gesture(set, keys, t, d=0.35){
   for(let i=1;i<keys.length;i++){ const [tk,nm]=keys[i]; if(t<tk) break; const k=Math.min(1,(t-tk)/d); const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2; cur=poseMix(P(keys[i-1][1]),P(nm),e); }
   return cur;
 }
+/* running arms: blend runA↔runB with the stride */
+function run(set, phase){ return poseMix(set.runA, set.runB, 0.5 + 0.5 * Math.sin(phase)); }
+/* conversational body language: cycles through `names` every ~1.4 s (seeded) */
+function fidget(set, t, seed = 0, names = ['idle', 'explain', 'present', 'shrug', 'wave', 'pointing']){
+  const ok = names.filter(n => set[n]); const per = 1.3 + (seed % 3) * 0.25, k = Math.floor((t + seed) / per);
+  const a = ok[(k * 7 + Math.floor(seed)) % ok.length], b = ok[((k + 1) * 7 + Math.floor(seed)) % ok.length];
+  const u = ((t + seed) % per) / per, e = u < 0.75 ? 0 : (u - 0.75) / 0.25;
+  return poseMix(set[a], set[b], e * e * (3 - 2 * e));
+}
+/* talking: a small head nod in rhythm with speech */
+const nod = (t, amt = 4) => Math.sin(t * 7.3) * amt * (0.6 + 0.4 * Math.sin(t * 1.9));
 /* keyframed expression with an automatic blink across each change */
 function emotion(keys, t){
   let ex=keys[0][1], blink=0;
@@ -259,6 +270,8 @@ const YOU_POSES = {
   // each arm: [shoulder, elbow, wrist, handType, handAngleOffset]
   idle:       { head:[4,0,-5],  L:[[-58,-188],[-70,-140],[-34,-128],'pocket'], R:[[58,-188],[70,-140],[34,-128],'pocket'], legs:'slouch' },
   pointing:   { head:[-4,-2,4], L:[[-58,-188],[-74,-138],[-62,-100],'open',0], R:[[58,-188],[118,-206],[176,-236],'point',0], legs:'stance' },
+  runA:       { head:[6,4,6],   L:[[-58,-188],[-40,-150],[-6,-176],'fist',0], R:[[58,-188],[96,-160],[118,-128],'fist',0], legs:'stance' },
+  runB:       { head:[6,4,6],   L:[[-58,-188],[-96,-160],[-118,-128],'fist',0], R:[[58,-188],[40,-150],[6,-176],'fist',0], legs:'stance' },
   phone:      { head:[6,0,8],   L:[[-58,-188],[-70,-140],[-34,-128],'pocket'], R:[[58,-188],[108,-200],[76,-262],'fist',-150], legs:'slouch' },
   shrug:      { head:[0,0,-6],  L:[[-58,-188],[-108,-160],[-128,-196],'open',-60], R:[[58,-188],[108,-160],[128,-196],'open',-120], legs:'slouch' },
   handsOnHead:{ head:[0,4,0],   L:[[-58,-188],[-142,-238],[-102,-324],'clutch',69], R:[[58,-188],[142,-238],[102,-324],'clutch',-69], legs:'knock' },
@@ -324,7 +337,7 @@ function YOU(p={}){
       <circle cx="12" cy="-96" r="14" fill="${S.beanie}" stroke="${K}" stroke-width="5"/>`, `translate(0,-22) rotate(-9,0,-40)`);
   }
   h+=brow(-22,-26,-1,{...F.brow,len:36,w:11})+brow(24,-26,1,{...F.brow,len:36,w:11});
-  const head=g(h, `translate(${HX},${HY}) rotate(${hr})`);
+  const head=g(h, `translate(${HX},${HY}) rotate(${hr+(p.nod||0)})`);
   // --- front arm (right)
   front+=arm(P.R);
   if((p.pose||'idle')==='idle') front+=`<path d="M-46 -150 C -46 -110, 46 -110, 46 -150 Z" fill="${shadeColor(S.hoodie,0.94)}" stroke="${K}" stroke-width="5"/>`+castShadow(`M-46 -150 C -46 -140, 46 -140, 46 -150Z`,0.25);
@@ -344,6 +357,8 @@ const VALE_STYLE = { skin:SKIN.d, blazer:PAL.coral, shirt:PAL.white, trousers:PA
 const VALE_POSES = {
   idle:       { head:[0,0,3],   L:[[-60,-262],[-92,-200],[-54,-170],'hip',150], R:[[60,-262],[74,-196],[70,-140],'rest',0], legs:'contra' },
   pointing:   { head:[-6,-2,-6],L:[[-60,-262],[-130,-268],[-196,-292],'point',0], R:[[60,-262],[74,-196],[70,-140],'rest',0], legs:'contra' },
+  runA:       { head:[0,2,5],   L:[[-60,-262],[-42,-222],[-8,-248],'fist',0], R:[[60,-262],[100,-232],[120,-200],'fist',0], legs:'wide' },
+  runB:       { head:[0,2,5],   L:[[-60,-262],[-100,-232],[-120,-200],'fist',0], R:[[60,-262],[42,-222],[8,-248],'fist',0], legs:'wide' },
   present:    { head:[-4,0,-5], L:[[-60,-262],[-92,-200],[-54,-170],'hip',150], R:[[60,-262],[118,-232],[150,-268],'open',-40], legs:'contra' },
   explain:    { head:[0,0,4],   L:[[-60,-262],[-104,-214],[-128,-246],'open',-150], R:[[60,-262],[104,-214],[128,-246],'open',-30], legs:'contra' },
   handsOnHead:{ head:[0,4,0],   L:[[-60,-262],[-140,-318],[-86,-392],'clutch',61], R:[[60,-262],[140,-318],[86,-392],'clutch',-61], legs:'wide' },
@@ -397,7 +412,7 @@ function VALE(p={}){
   h+=`<path d="M-56 -10 C -60 -60, -20 -74, 6 -72 C 40 -70, 60 -56, 56 -24 L 30 -40 L 10 -26 L -20 -40 Z" fill="${S.hair}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`;
   h+=`<path d="M-30 -58 C -10 -66, 20 -66, 36 -56" stroke="#fff" stroke-width="4" opacity="0.18" fill="none" stroke-linecap="round"/>`;
   h+=brow(-19,-22,-1,{...F.brow,len:28,w:9,curve:(F.brow.curve??-6)-4})+brow(21,-22,1,{...F.brow,len:28,w:9,curve:(F.brow.curve??-6)-4});
-  const head=g(h, `translate(${HX},${HY}) rotate(${hr})`);
+  const head=g(h, `translate(${HX},${HY}) rotate(${hr+(p.nod||0)})`);
   const front=arm(P.R);
   let art = p.pose==='handsOnHead' ? body+head+front+arm(P.L) : body+head+front;
   let out = alive(withRim(art, p.rimLightColor, p.rimSide||1), p, F);

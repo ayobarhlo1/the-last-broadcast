@@ -42,6 +42,23 @@ Chapters are named after hours, days or stages that fit the topic:
 
 The chapter card shows the progress dots (up to 9).
 
+## Editing: cut on the words (v4)
+
+- **Measure word timing first.** Run `python3 tools/word_times.py episodes/<ep>` after the voice clips are in. It writes `voice/words.json`; build.py adds `words` to every timeline line, captions highlight on the real word, and shots can start on a word.
+- **A shot can start on a word:** `{ from: 'L44', w: 3, … }` starts on word 3 of L44 ("Not the house. **Not** the money."). Count words in the script text, starting from 0. Inside a shot, `c.w('L40', 8)` gives a word's local time for timing a reveal.
+- **Picture what's said, as it's said:** "the sky cracked open" shows the crack; "Not the house. Not the money. The people." is three cuts; "Neighbours. Strangers. You." is three close-ups.
+- **Pacing:** shots average about 3 s and rarely run past 4.5 s. A 6-minute episode has about 110–120 shots, so split any line longer than about 4 s at a natural phrase.
+- **Variety:** rotate wide, medium and close-up, studio and world, people and graphics. Don't run two transitions of the same type back to back. The default rotation in `player.js` mixes straight cuts with whip, zoom, iris, vertical whip, glitch, spin, zoom-out, dip and flash.
+- **Movement:** every person on screen should be doing something:
+  - `run(set, phase)` with `walk`, `lean` and `hop` for running;
+  - `fidget(set, t, seed)` for conversation;
+  - `nod(t)` while talking;
+  - `take()` on reactions.
+
+## Music (v4)
+
+The melancholy **piano** is the main score. It enters on the first calm beat (the "one minute earlier" forecast), drops out for shocks (the forecast breaking, the title hit, imagined panic) and comes back to carry the rest of the film. `tense` is only for short shock beats, and `silence` is for a single held breath.
+
 ## Retention rules
 
 - A new picture every 3–6 s. A new idea every 10–15 s.

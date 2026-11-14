@@ -30,6 +30,7 @@ def estimate(text):
 def timeline(ep):
     S = json.load(open(os.path.join(ep, 'script.json')))
     t = S.get('lead_in', 0.4); lines = []; voiced = 0
+    wj = os.path.join(ep, 'voice', 'words.json'); WT = json.load(open(wj)) if os.path.exists(wj) else {}
     for ln in S['lines']:
         d = None
         if 'silent' in ln:                      # music/SFX-only beat: no voice, no captions
@@ -39,7 +40,9 @@ def timeline(ep):
             if os.path.exists(f): d = dur_of(f); voiced += 1; break
         if d is None: d = estimate(ln['text'])
         gap = ln.get('pause', 0.3)
-        lines.append({'id': ln['id'], 'text': ln['text'], 'start': round(t, 3), 'end': round(t + d + gap, 3), 'gap': gap})
+        rec = {'id': ln['id'], 'text': ln['text'], 'start': round(t, 3), 'end': round(t + d + gap, 3), 'gap': gap}
+        if ln['id'] in WT and d is not None: rec['words'] = [round(t + w, 3) for w in WT[ln['id']]]
+        lines.append(rec)
         t += d + gap
     return {'fps': S.get('fps', 30), 'title': S['title'], 'no': S['no'], 'lines': lines, 'voiced': voiced}, S
 

@@ -113,362 +113,468 @@ function moneyGrid(lt) {
 }
 
 
+
+/* ===================== v4: word-cut edit, piano score ===================== */
 const MOODS = [
-  { at: 'L04', mood: 'tense', gain: 0.8 }, { at: 'L01', mood: 'sunny', gain: 0.6 }, { at: 'L02', mood: 'silence' }, { at: 'L03', mood: 'tense', gain: 0.7 },
-  { at: 'L14', mood: 'silence' }, { at: 'L15', mood: 'hopeful', gain: 0.6 }, { at: 'H3', mood: 'tense', gain: 0.5 },
-  { at: 'L26', mood: 'piano', gain: 0.8 },                                   // "nobody has practised for this"
-  { at: 'H4', mood: 'sunny', gain: 0.5 }, { at: 'H6', mood: 'hopeful', gain: 0.55 },
-  { at: 'H7', mood: 'piano', gain: 1.0 },                                    // the call → the tea: one long piano piece
-  { at: 'H9', mood: 'piano', gain: 1.15 },                                   // the roof
+  { at: 'L04', mood: 'tense', gain: 0.7 },
+  { at: 'L01', mood: 'piano', gain: 1.25 },          // 0:17 — the piano enters under "one minute earlier"
+  { at: 'L02', mood: 'silence' },                    // drops out when the forecast breaks
+  { at: 'L03', mood: 'tense', gain: 0.5 },
+  { at: 'H1', mood: 'piano', gain: 1.2 },            // back as the main score
+  { at: 'L13', mood: 'tense', gain: 0.6 },           // imagined panic
+  { at: 'L14', mood: 'silence' },
+  { at: 'L15', mood: 'piano', gain: 1.2 },           // and carries the rest of the film
   { at: 'L52', mood: 'tense', gain: 0.6 },
 ];
+const Hd = (clock, n) => c => hud(c, { clock, ...(n ? HR(n) : {}) });
+const studioHud = (clock, st) => c => hudBug(NO, st) + hudLive(clock, c.t, st);
+const stripStorm = c => strip({ lt: 9, label: '100% CHANCE OF:', from: 'ENDING', to: 'ENDING', days: ['crack', 'blank', 'blank', 'blank', 'q'], storm: 1, fromColor: PAL.coral });
+const lookUp = [0, -0.95];
+const runner = (x, y, s, i, c, speed = 1, expr = 'terrified') => [x, y, s, i, { expression: expr, pose: i % 4 === 3 ? 'idle' : run({ YOU: YOU_POSES, VALE: VALE_POSES, HALE: HALE_POSES, PIP: PIP_POSES }[PEOPLE[i % PEOPLE.length][0]], c.t * 14 * speed), walk: c.t * 14 * speed, lean: 8, hop: Math.abs(Math.sin(c.t * 14 * speed)) * 10, t: c.t }];
+const youRun = (c, sp = 1) => run(YOU_POSES, c.t * 14 * sp);
+const talkV = (c, seed = 0) => fidget(VALE_POSES, c.t, seed, ['idle', 'explain', 'present']);
+const bigText = (txt, lt, y = 540, size = 120, col = PAL.cream) => `<g transform="translate(960,${y}) scale(${lerp(1.3, 1, ease.back(seg(lt, 0, 0.3)))})" opacity="${seg(lt, 0, 0.1)}">${T(0, size * 0.35, txt, size, col, { stroke: PAL.ink, sw: 14, ls: 4 })}</g>`;
+const xMark = (x, y, lt) => { const k = ease.out(seg(lt, 0, 0.25)); return `<g opacity="${k}"><path d="M${x - 120} ${y - 120} L${x - 120 + 240 * k} ${y - 120 + 240 * k} M${x + 120} ${y - 120} L${x + 120 - 240 * k} ${y - 120 + 240 * k}" stroke="${PAL.coral}" stroke-width="26" stroke-linecap="round"/></g>`; };
+const cityRoof = (c, name, col, x0) => roof(c, camK([{ t: 0, z: 1.3, y: 520, x: x0 }, { t: c.d, z: 1.1, y: 470, x: 960 }], c.lt), { dawn: 0.2 },
+  `<rect x="-600" y="-400" width="3120" height="1880" fill="${col}" opacity="0.18"/>` + crowd([[560, 900, 1.1, 1 + x0 % 5, { expression: 'awe', look: lookUp, t: c.t }], [820, 905, 1.2, 4 + x0 % 3, { expression: 'awe', look: lookUp, t: c.t }], [1100, 900, 1.15, 8 + x0 % 4, { expression: 'tearsHappy', look: lookUp, t: c.t }], [1380, 905, 1.1, 12, { expression: 'awe', look: lookUp, t: c.t }]]))
+  + `<g transform="translate(960,180)">${T(0, 0, name, 56, PAL.cream, { ls: 14, stroke: PAL.ink, sw: 8 })}</g>`;
 
-/* ---------- the flash-forward montage frames (used by the hook) ---------- */
 const FLASH = [
   ['HOUR 01', c => `<rect x="-600" y="-400" width="3120" height="1880" fill="${PAL.deep}"/>` + phoneProp(960 + Math.sin(c.t * 90) * 8, 560, 1.25, { lt: 0.5, state: 'alert', count: 47, rot: -6 })],
-  ['HOUR 02', c => street(c, { z: 1.4, y: 520 }, { dawn: 0.3, lit: 0.9 }, crowd([[((200 + c.t * 520) % 2300) - 150, 900, 0.9, 0, { expression: 'terrified', pose: 'handsOnHead', walk: c.t * 14, t: c.t }], [2150 - ((c.t * 470) % 2300), 910, 0.95, 2, { expression: 'terrified', walk: c.t * 14, t: c.t }], [((900 + c.t * 400) % 2300) - 150, 885, 0.85, 7, { expression: 'crying', walk: c.t * 12, t: c.t }], [2150 - ((700 + c.t * 560) % 2300), 895, 0.85, 11, { expression: 'terrified', pose: 'handsOnHead', walk: c.t * 15, t: c.t }]], { far: true }) + place(960, 1080, 2.1, YOU({ expression: 'terrified', pose: 'handsOnHead', t: c.t, rimLightColor: PAL.rimRed, marker: { state: 'panic', t: c.t } }))) + `<rect width="1920" height="1080" fill="${PAL.rimRed}" opacity="0.18"/>`],
+  ['HOUR 02', c => street(c, { z: 1.4, y: 520 }, { dawn: 0.3, lit: 0.9 }, crowd([runner(((200 + c.t * 520) % 2300) - 150, 900, 0.9, 0, c), runner(2150 - ((c.t * 470) % 2300), 910, 0.95, 2, c)], { far: true }) + place(960, 1080, 2.1, YOU({ expression: 'terrified', pose: 'handsOnHead', t: c.t, rimLightColor: PAL.rimRed, marker: { state: 'panic', t: c.t } }))) + `<rect width="1920" height="1080" fill="${PAL.rimRed}" opacity="0.18"/>`],
   ['HOUR 04', c => street(c, { z: 1.25, y: 560 }, { dawn: 0.7, lit: 0.9 }, place(960, 1010 - Math.abs(Math.sin(c.t * 8)) * 26, 1.8, HALE({ expression: 'joyful', pose: ['wave', 'pointing', 'handsOnHead'][Math.floor(c.t * 5) % 3], t: c.t, marker: false })) + notes(c.t, 1120, 520))],
   ['HOUR 07', c => street(c, { z: 1.7, y: 420, x: 990 }, { dawn: 0.8, lit: 0.4 }, place(960, 1080, 2.1, YOU({ expression: 'crying', pose: 'phone', t: c.t, rimLightColor: RIM, marker: { state: 'calm', icon: 'heart', color: PAL.coral, t: c.t } })) + phoneInHand(960, 1080, 2.1))],
-  ['HOUR 09', c => roof(c, { z: 1.0, y: 500 }, {}, [330, 600, 960, 1300, 1560].map((x, i) => place(x, 905, i === 2 ? 1.5 : 1.25, i === 1 ? HALE({ expression: 'awe', look: [0, -0.95], t: c.t, rimLightColor: RIM, marker: false }) : i === 3 ? PIP({ expression: 'awe', look: [0, -0.95], bounce: 0, t: c.t, rimLightColor: RIM, marker: false }) : i === 2 ? YOU({ expression: 'awe', look: [0, -0.95], t: c.t, rimLightColor: RIM, marker: false }) : extra(EXTRAS[i % 3], { expression: 'awe', look: [0, -0.95], t: c.t + i, rimLightColor: RIM, marker: false }))).join(''))],
+  ['HOUR 09', c => roof(c, { z: 1.0, y: 500 }, {}, crowd([[330, 905, 1.25, 1, { expression: 'awe', look: lookUp, t: c.t }], [600, 905, 1.3, 3, { expression: 'awe', look: lookUp, t: c.t }], [1300, 905, 1.2, 5, { expression: 'awe', look: lookUp, t: c.t }], [1560, 905, 1.25, 7, { expression: 'awe', look: lookUp, t: c.t }]]) + place(960, 905, 1.5, YOU({ expression: 'awe', look: lookUp, t: c.t, rimLightColor: RIM, marker: false })))],
 ];
 
 const SHOTS = [
-  /* =================== HOOK: the sky splits =================== */
-  { from: 'L04', cutSfx: false, noIntro: true, sfx: [[0.18, 'slam', 1.0], [1.4, 'heartbeat', 0.6]],
-    draw: c => {
-      const cr = ease.inOut(seg(c.lt, 0.15, 1.2));
-      const ex = E(c, [[0, 'shocked'], [1.3, 'terrified']]), sq = take(c.lt, 0.2, 1.4);
-      const chars = crowd([[230, 900, 1.05, 0, { ...E(c, [[0, 'shocked'], [1.6, 'terrified']]), pose: 'handsOnHead', look: [0.2, -0.95], t: c.t }], [700, 880, 0.95, 1, { expression: 'shocked', look: [0, -0.9], t: c.t }], [1230, 885, 0.95, 2, { ...E(c, [[0, 'shocked'], [1.4, 'terrified']]), pose: 'pointing', look: [-0.2, -0.95], t: c.t }], [1700, 895, 1.0, 4, { expression: 'terrified', look: [-0.3, -0.9], t: c.t }], [1880, 880, 0.9, 6, { expression: 'shocked', look: [-0.4, -0.9], t: c.t }]], { far: true }) + place(470, 1000, 1.5, HALE({ ...E(c, [[0, 'shocked'], [1.5, 'terrified']]), pose: gesture(HALE_POSES, [[0, 'idle'], [1.5, 'handsOnHead']], c.lt), look: [0.3, -0.9], t: c.t, squash: take(c.lt, 0.25), rimLightColor: RIM, marker: { state: c.lt > 1.2 ? 'panic' : 'calm', icon: 'crack', t: c.t } }))
-        + place(1480, 1000, 1.35, PIP({ ...E(c, [[0, 'shocked'], [1.7, 'crying']]), pose: gesture(PIP_POSES, [[0, 'wave'], [1.7, 'handsOnHead']], c.lt), look: [-0.3, -0.9], bounce: 0, t: c.t, squash: take(c.lt, 0.3), rimLightColor: RIM, marker: { state: c.lt > 1.4 ? 'panic' : 'calm', icon: 'crack', t: c.t } }))
-        + place(960, 1060, 1.95, YOU({ ...ex, pose: gesture(YOU_POSES, [[0, 'idle'], [1.3, 'handsOnHead']], c.lt), look: [-0.1, -0.95], t: c.t, squash: sq, rimLightColor: PAL.rimRed, marker: { state: c.lt > 1.0 ? 'panic' : 'alert', icon: 'crack', t: c.t } }));
-      let s = street(c, camK([{ t: 0, y: 170, z: 1.7 }, { t: 0.9, y: 220, z: 1.55 }, { t: 2.6, y: 560, z: 1.02 }, { t: c.d, y: 500, z: 1.18 }], c.lt, { shake: cr > 0 && cr < 1 ? 7 : 1.2 }), { crack: cr, dawn: 0.05, lit: 0.6 }, chars);
-      s += flash(c.lt - 0.15, 0.35);
-      s += `<g opacity="${seg(c.lt, 0.6, 0.9) * (1 - seg(c.lt, 1.6, 2.0))}">${T(960, 175, '06:13 AM', 40, PAL.coral, { mono: true, weight: 700, ls: 8, stroke: PAL.ink, sw: 8 })}</g>`;
-      return s;
-    }, hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
-  { from: 'L05', transType: 'zoom', get sfx() { return [...Array(7).keys()].map(i => [0.3 + i, 'tick', 0.9]).concat([[0.1, 'heartbeat', 0.8]]); },
-    draw: c => {
-      const left = 9 * 3600 - Math.floor(c.lt), hh = String(Math.floor(left / 3600)).padStart(2, '0'), mm = String(Math.floor(left / 60) % 60).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
-      const pulse = 1 + 0.06 * Math.exp(-(c.lt % 1) * 8);
-      const chars = place(960, 1080, 2.25, YOU({ expression: 'terrified', pose: 'idle', look: [0, -0.4], t: c.t, rimLightColor: PAL.rimRed, marker: false }));
-      let s = street(c, camK([{ t: 0, y: 470, z: 1.25 }, { t: c.d, y: 430, z: 1.5 }], c.lt, { shake: 1.5 }), { dawn: 0.08, lit: 0.6 }, chars);
-      s += `<rect x="0" y="0" width="1920" height="300" fill="${PAL.deep}" opacity="0.55"/><g transform="translate(960,215) scale(${pulse})">${T(0, 0, `${hh}:${mm}:${ss}`, 150, PAL.coral, { mono: true, weight: 700, glow: true, stroke: PAL.ink, sw: 10, ls: 4 })}</g>${T(960, 270, 'UNTIL THE END OF THE WORLD', 26, PAL.cream, { ls: 10, weight: 800, op: 0.85 })}`;
-      return s;
-    }, hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
+  /* ======================= HOOK ======================= */
+  { from: 'L04', cutSfx: false, noIntro: true, sfx: [[0.1, 'tick', 0.7]],                 // "At six thirteen this morning"
+    draw: c => { let s = sky({ t: c.t, crack: 0, dawn: 0.05 }); const k = ease.back(seg(c.lt, 0.05, 0.5));
+      return cam(s, camK([{ t: 0, y: 380, z: 1.3 }, { t: c.d, y: 330, z: 1.45 }], c.lt)) + `<g transform="translate(960,520) scale(${lerp(0.6, 1, k)})" opacity="${seg(c.lt, 0, 0.15)}">${T(0, 60, '06:13', 230, PAL.coral, { mono: true, weight: 700, glow: true, stroke: PAL.ink, sw: 12 })}${T(0, 140, 'AM', 50, PAL.cream, { ls: 20, weight: 800 })}</g>`; },
+    hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
+  { from: 'L04', w: 5, transType: 'cut', sfx: [[0.12, 'slam', 1.0]],                    // "the sky cracked open."
+    draw: c => { const cr = ease.inOut(seg(c.lt, 0.1, 0.9));
+      return cam(sky({ t: c.t, crack: cr, dawn: 0.05 }) + houses(900, '#13113A', 0.6), camK([{ t: 0, y: 200, z: 1.5 }, { t: c.d, y: 420, z: 1.08 }], c.lt, { shake: cr > 0 && cr < 1 ? 10 : 2 })) + flash(c.lt - 0.12, 0.35); },
+    hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
+  { from: 'L04', w: 9, transType: 'whipUp', sfx: [[0.6, 'heartbeat', 0.6]],              // "Nobody knows why."
+    draw: c => { const chars = crowd([[230, 900, 1.05, 0, { expression: 'terrified', pose: 'handsOnHead', look: [0.2, -0.95], t: c.t }], [700, 880, 0.95, 1, { expression: 'shocked', look: [0, -0.9], t: c.t, nod: nod(c.t, 3) }], [1230, 885, 0.95, 2, { expression: 'terrified', pose: 'pointing', look: [-0.2, -0.95], t: c.t }], [1700, 895, 1.0, 4, { expression: 'shocked', pose: 'explain', look: [-0.3, -0.9], t: c.t }], [1880, 880, 0.9, 6, { expression: 'shocked', pose: 'shrug', look: [-0.4, -0.9], t: c.t }]], { far: true })
+        + place(470, 1000, 1.5, HALE({ expression: 'terrified', pose: 'handsOnHead', look: [0.3, -0.9], t: c.t, squash: take(c.lt, 0.1), rimLightColor: RIM, marker: { state: 'panic', icon: 'crack', t: c.t } }))
+        + place(1480, 1000, 1.35, PIP({ expression: 'crying', pose: 'handsOnHead', look: [-0.3, -0.9], bounce: 0, t: c.t, rimLightColor: RIM, marker: { state: 'panic', icon: 'crack', t: c.t } }))
+        + place(960, 1060, 1.95, YOU({ expression: 'terrified', pose: 'handsOnHead', look: [-0.1, -0.95], t: c.t, squash: take(c.lt, 0.05, 1.3), rimLightColor: PAL.rimRed, marker: { state: 'panic', icon: 'crack', t: c.t } }));
+      return street(c, camK([{ t: 0, y: 560, z: 1.0 }, { t: c.d, y: 520, z: 1.15 }], c.lt, { shake: 1.5 }), { dawn: 0.05, lit: 0.6 }, chars); },
+    hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
+  { from: 'L05', transType: 'zoom',                                                     // "What we do know is this:"
+    draw: c => street(c, camK([{ t: 0, y: 430, z: 1.9 }, { t: c.d, y: 400, z: 2.2 }], c.lt), { dawn: 0.08, lit: 0.6 }, place(960, 1080, 2.25, YOU({ expression: 'terrified', pose: 'idle', look: [0, -0.4], t: c.t, rimLightColor: PAL.rimRed, marker: false }))),
+    hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
+  { from: 'L05', w: 6, transType: 'cut', get sfx() { return [...Array(5).keys()].map(i => [0.2 + i, 'tick', 0.8]); },   // "you have about nine hours."
+    draw: c => { const left = 9 * 3600 - Math.floor(c.lt), hh = String(Math.floor(left / 3600)).padStart(2, '0'), mm = String(Math.floor(left / 60) % 60).padStart(2, '0'), ss = String(left % 60).padStart(2, '0'), pulse = 1 + 0.06 * Math.exp(-(c.lt % 1) * 8);
+      return `<rect x="-600" y="-400" width="3120" height="1880" fill="${PAL.deep}"/>` + contoursBg(c.t, 960, 540, PAL.coral) + `<g transform="translate(960,560) scale(${pulse * lerp(1.15, 1, ease.out(seg(c.lt, 0, 0.4)))})">${T(0, 60, `${hh}:${mm}:${ss}`, 210, PAL.coral, { mono: true, weight: 700, glow: true, stroke: PAL.ink, sw: 12, ls: 4 })}</g>${T(960, 720, 'UNTIL THE END OF THE WORLD', 34, PAL.cream, { ls: 12, weight: 800, op: seg(c.lt, 0.3, 0.6) })}`; },
+    hud: c => hudBug(NO, 1) },
   { from: 'M1', cutSfx: false, noCaptions: true, noIntro: true,
     get sfx() { return [[0, 'impact', 0.6], [0.6, 'whoosh', 0.5], [1.22, 'whoosh', 0.5], [1.84, 'whoosh', 0.5], [2.46, 'whoosh', 0.6], [3.1, 'tape', 0.9]]; },
     draw: c => {
-      if (c.lt < 3.1) {
-        const i = Math.min(4, Math.floor(c.lt / 0.62)), u = c.lt - i * 0.62, [lab, fn] = FLASH[i];
-        let s = `<g transform="translate(960,540) scale(${1 + u * 0.35}) rotate(${(i % 2 ? 1 : -1) * u * 3}) translate(-960,-540)">${fn(c)}</g>`;
-        s += stamp(lab, u, 960, 175) + flash(u, 0.12) + `<rect width="1920" height="1080" fill="url(#vig)"/>`;
-        // chromatic glitch bars
+      if (c.lt < 3.1) { const i = Math.min(4, Math.floor(c.lt / 0.62)), u = c.lt - i * 0.62, [lab, fn] = FLASH[i];
+        let s = `<g transform="translate(960,540) scale(${1 + u * 0.35}) rotate(${(i % 2 ? 1 : -1) * u * 3}) translate(-960,-540)">${fn(c)}</g>` + stamp(lab, u, 960, 190) + flash(u, 0.12);
         const r = rng(Math.floor(c.lt * 20)); for (let k = 0; k < 4; k++) s += `<rect x="0" y="${r() * 1080}" width="1920" height="${4 + r() * 18}" fill="${[PAL.coral, PAL.teal][k % 2]}" opacity="${0.25 * (u < 0.15 ? 1 : 0.3)}"/>`;
-        return s;
-      }
-      // rewind: the day runs backwards to 06:12
+        return s; }
       const u = (c.lt - 3.1) / (c.d - 3.1), mins = Math.round(lerp(14 * 60 + 13, 6 * 60 + 12, ease.inOut(u)));
       let s = `<g filter="url(#blur6)">${street(c, { z: 1.1, y: 520 }, { crack: 1 - ease.inOut(u), dawn: lerp(0.8, 0.05, u), lit: 0.6 }, '')}</g><rect width="1920" height="1080" fill="${PAL.deep}" opacity="0.45"/>`;
       for (let k = 0; k < 14; k++) { const y = ((k * 97 + c.lt * 900) % 1180) - 50; s += `<rect x="0" y="${y}" width="1920" height="${3 + (k % 3) * 3}" fill="#fff" opacity="0.18"/>`; }
-      s += T(960, 470, '◀◀ REWIND', 110, PAL.cream, { stroke: PAL.ink, sw: 12, ls: 8 }) + T(960, 600, `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')} AM`, 70, PAL.mustard, { mono: true, weight: 700, stroke: PAL.ink, sw: 8 });
-      s += `<g opacity="${seg(u, 0.55, 0.8)}">${T(960, 700, 'ONE MINUTE EARLIER…', 38, PAL.coral, { ls: 10, weight: 800, stroke: PAL.ink, sw: 6 })}</g>`;
-      return s;
+      return s + T(960, 470, '◀◀ REWIND', 110, PAL.cream, { stroke: PAL.ink, sw: 12, ls: 8 }) + T(960, 600, `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')} AM`, 70, PAL.mustard, { mono: true, weight: 700, stroke: PAL.ink, sw: 8 }) + `<g opacity="${seg(u, 0.55, 0.8)}">${T(960, 700, 'ONE MINUTE EARLIER…', 38, PAL.coral, { ls: 10, weight: 800, stroke: PAL.ink, sw: 6 })}</g>`;
     }, hud: c => hudBug(NO, 1) },
 
-  /* =================== THE FORECAST =================== */
-  { from: 'L01', transType: 'flash', noBars: true, sfx: [], captionY: 862,
-    draw: c => {
-      const glitch = c.lt > c.d - 0.35;
-      let w = setStudio({ storm: 0, t: c.t, screen: glitch ? 'static' : 'sunny' });
-      w += valeAt(c, { expression: c.lt < 1.6 ? 'joyful' : 'happy', pose: gesture(VALE_POSES, [[0, 'present'], [1.8, 'pointing'], [4.2, 'explain']], c.lt), look: c.lt < 1.8 ? [0.2, 0] : [-0.6, -0.1], squash: take(c.lt, 0.05, 0.6) });
-      w += gustAt(c, { expression: 'happy', angle: 70 + Math.sin(c.t * 1.3) * 10, flutter: 0.2 });
-      return cam(w, camK([{ t: 0, x: 1180, y: 480, z: 1.45 }, { t: 1.8, x: 1050, y: 520, z: 1.08 }, { t: c.d, x: 980, y: 540, z: 1.02 }], c.lt, { shake: glitch ? 7 : 0 }))
-        + strip({ lt: c.lt, enter: true, label: 'FORECAST:', from: 'SUNNY', to: 'SUNNY', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0 })
-        + `<g opacity="${1 - seg(c.lt, 2.2, 2.6)}"><rect x="700" y="108" width="520" height="48" rx="24" fill="${PAL.coral}" stroke="${PAL.ink}" stroke-width="4"/>${T(960, 141, '06:12 AM · ONE MINUTE EARLIER', 24, PAL.ink, { ls: 4, weight: 900 })}</g>`;
-    }, hud: c => hudBug(NO, 0) + hudLive('06:12', c.t, 0) },
-  { from: 'L02', transType: 'zoom', noBars: true, sfx: [[0, 'glitch', 0.5]],
-    draw: c => {
-      let w = setStudio({ storm: 0.15, t: c.t, screen: 'static' });
-      w += valeAt(c, { ...E(c, [[0, 'happy'], [0.25, 'shocked']]), pose: gesture(VALE_POSES, [[0, 'explain'], [0.25, 'idle']], c.lt), look: [-0.9, -0.3], squash: take(c.lt, 0.25, 1.2) });
-      return cam(w, camK([{ t: 0, x: 1250, y: 470, z: 1.6 }, { t: c.d, x: 1240, y: 440, z: 2.0 }], c.lt, { shake: 1.5 })) + `<rect width="1920" height="1080" fill="#000" opacity="${0.15 * (Math.sin(c.t * 47) > 0.6 ? 1 : 0)}"/>`;
-    }, hud: c => hudBug(NO, 0.2) + hudLive('06:13', c.t, 0.2) },
-  { from: 'L03', captionY: 862, noBars: true, sfx: [[0.2, 'glitch', 0.8]],
-    draw: c => {
-      const fl = Math.max(0.5, c.line('L03').end - 2.6), st = ease.inOut(seg(c.lt, 0.3, 1.6));
-      let pins = ''; const r = rng(9);
-      for (let i = 0; i < 14; i++) { const x = 380 + r() * 900, y0 = 230 + r() * 380, d0 = 0.6 + r() * (c.d - 1.5), k = seg(c.lt, d0, d0 + 1.1);
-        pins += `<g transform="translate(${x + k * 40},${y0 + ease.in(k) * 700}) rotate(${k * 160}) scale(0.5)"><path d="M0 36 C -9 22, -28 7, -28 -12 A 28 28 0 1 1 28 -12 C 28 7, 9 22, 0 36 Z" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="5"/></g>`; }
-      let w = setStudio({ storm: st, t: c.t, screen: c.lt < 0.6 ? 'static' : 'signal', screenInner: pins });
-      w += `<rect x="1100" y="560" width="700" height="400" fill="url(#glowCoral)" opacity="${st}"/>`;
-      w += valeAt(c, { ...E(c, [[0, 'neutral'], [fl, 'shocked'], [fl + 1.0, 'determined']]), pose: gesture(VALE_POSES, [[0, 'idle'], [0.6, 'explain'], [fl - 0.3, 'idle'], [fl + 1.1, 'present']], c.lt), look: c.lt > fl ? [0.2, 0.2] : [0, 0], squash: take(c.lt, fl), rimLightColor: st > 0.5 ? RIM : null });
-      w += gustAt(c, { expression: c.lt > fl ? 'smug' : 'neutral', angle: lerp(82, 180, ease.back(seg(c.lt, fl - 0.2, fl + 0.6))), flutter: 0.2 + st * 0.6, look: [-0.8, 0] });
-      return cam(w, camK([{ t: 0, x: 1100, y: 520, z: 1.2 }, { t: fl - 0.2, x: 1040, y: 540, z: 1.0 }, { t: fl + 0.25, x: 1250, y: 470, z: 1.55, e: 'snap' }, { t: c.d, x: 1240, y: 460, z: 1.62 }], c.lt))
-        + strip({ lt: c.lt, label: c.lt > fl ? '100% CHANCE OF:' : 'FORECAST:', from: 'SUNNY', to: 'ENDING', flipAt: fl, days: ['sun', 'sun', 'cloud', 'sun', 'sun'], daysTo: ['crack', 'blank', 'blank', 'blank', 'q'], storm: st });
-    }, hud: c => hudBug(NO, ease.inOut(seg(c.lt, 0.3, 1.6))) + hudLive('06:13', c.t, 1) },
-  { from: 'L06', transType: 'zoom', sfx: [[0.65, 'braam', 0.7]], captionY: 1030,
+  /* ======================= THE FORECAST ======================= */
+  { from: 'L01', transType: 'flash', noBars: true, captionY: 862,                         // "Good morning. It's six twelve,"
+    draw: c => cam(setStudio({ storm: 0, t: c.t, screen: 'sunny' }) + valeAt(c, { expression: 'joyful', pose: gesture(VALE_POSES, [[0, 'present'], [0.9, 'explain']], c.lt), nod: nod(c.t), squash: take(c.lt, 0.05, 0.6) }) + gustAt(c, { expression: 'happy', angle: 70 + Math.sin(c.t * 1.3) * 10, flutter: 0.2 }), camK([{ t: 0, x: 1220, y: 460, z: 1.8 }, { t: c.d, x: 1150, y: 500, z: 1.35 }], c.lt))
+      + strip({ lt: c.lt, enter: true, label: 'FORECAST:', from: 'SUNNY', to: 'SUNNY', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0 })
+      + `<g opacity="${1 - seg(c.lt, 2.0, 2.4)}"><rect x="700" y="108" width="520" height="48" rx="24" fill="${PAL.coral}" stroke="${PAL.ink}" stroke-width="4"/>${T(960, 141, '06:12 AM · ONE MINUTE EARLIER', 24, PAL.ink, { ls: 4, weight: 900 })}</g>`,
+    hud: studioHud('06:12', 0) },
+  { from: 'L01', w: 5, transType: 'whip', noBars: true, captionY: 862,                    // "and today's forecast is sunny,"
+    draw: c => { let w = setStudio({ storm: 0, t: c.t, screen: 'sunny' }); w += valeAt(c, { expression: 'happy', pose: 'pointing', look: [-0.6, -0.1], nod: nod(c.t, 2) });
+      return cam(w, camK([{ t: 0, x: 700, y: 400, z: 1.7 }, { t: c.d, x: 820, y: 420, z: 1.5 }], c.lt)) + strip({ lt: 9, label: 'FORECAST:', from: 'SUNNY', to: 'SUNNY', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0 }); },
+    hud: studioHud('06:12', 0) },
+  { from: 'L01', w: 10, transType: 'whipL', noBars: true, captionY: 862, sfx: [[1.4, 'glitch', 0.6]],   // "with a light breeze from the—"
+    draw: c => { const g = c.lt > c.d - 0.4; let w = setStudio({ storm: 0, t: c.t, screen: g ? 'static' : 'sunny' }) + gustAt(c, { expression: 'joyful', angle: 10 + Math.sin(c.t * 4) * 18, flutter: 0.9 });
+      return cam(w, camK([{ t: 0, x: 1740, y: 520, z: 1.9 }, { t: c.d, x: 1760, y: 520, z: 2.1 }], c.lt, { shake: g ? 8 : 0 })); },
+    hud: studioHud('06:12', 0) },
+  { from: 'L02', transType: 'glitch', noBars: true,                                       // "…hold on."
+    draw: c => cam(setStudio({ storm: 0.15, t: c.t, screen: 'static' }) + valeAt(c, { ...E(c, [[0, 'happy'], [0.2, 'shocked']]), pose: gesture(VALE_POSES, [[0, 'explain'], [0.2, 'idle']], c.lt), look: [-0.9, -0.3], squash: take(c.lt, 0.2, 1.2) }), camK([{ t: 0, x: 1250, y: 450, z: 1.9 }, { t: c.d, x: 1240, y: 430, z: 2.3 }], c.lt, { shake: 1.5 })) + `<rect width="1920" height="1080" fill="#000" opacity="${0.15 * (Math.sin(c.t * 47) > 0.6 ? 1 : 0)}"/>`,
+    hud: studioHud('06:13', 0.2) },
+  { from: 'L03', transType: 'cut', noBars: true, captionY: 862,                           // "Okay. Today's forecast has been updated."
+    draw: c => cam(setStudio({ storm: 0.3, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'determined', pose: talkV(c, 1), nod: nod(c.t, 3), look: [0, 0] }), camK([{ t: 0, x: 1250, y: 470, z: 1.6 }, { t: c.d, x: 1180, y: 500, z: 1.35 }], c.lt))
+      + strip({ lt: 9, label: 'FORECAST:', from: 'SUNNY', to: 'SUNNY', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0.3 }),
+    hud: studioHud('06:13', 0.3) },
+  { from: 'L03', w: 6, transType: 'zoom', noBars: true, captionY: 840, sfx: [[0.2, 'riser', 0.5]],   // "There is a one hundred percent chance of…" — the strip, huge
+    draw: c => { const big = `<g transform="translate(960,540) scale(2.1) translate(-560,-990)">${strip({ lt: 9, label: '100% CHANCE OF:', from: 'SUNNY', to: 'SUNNY', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: lerp(0.3, 0.9, c.p) })}</g>`;
+      return `<rect x="-600" y="-400" width="3120" height="1880" fill="${PAL.deep}"/>` + cam(big, camK([{ t: 0, x: 900, z: 1.0 }, { t: c.d, x: 1000, z: 1.15 }], c.lt, { shake: 1 })); },
+    hud: studioHud('06:13', 0.6) },
+  { from: 'L03', w: 14, transType: 'cut', noBars: true, captionY: 862,                     // "ENDING." — the flip + Gust spins
+    draw: c => { const fl = 0.12, st = ease.inOut(seg(c.lt, 0, 0.8));
+      let w = setStudio({ storm: st, t: c.t, screen: 'signal' }) + `<rect x="1100" y="560" width="700" height="400" fill="url(#glowCoral)" opacity="${st}"/>`;
+      w += valeAt(c, { ...E(c, [[0, 'shocked'], [1.2, 'determined']]), pose: 'idle', squash: take(c.lt, 0.1), rimLightColor: RIM }) + gustAt(c, { expression: 'smug', angle: lerp(82, 180, ease.back(seg(c.lt, 0, 0.6))), flutter: 0.8, look: [-0.8, 0] });
+      return cam(w, camK([{ t: 0, x: 1100, y: 520, z: 1.2 }, { t: c.d, x: 1040, y: 540, z: 1.0 }], c.lt)) + strip({ lt: c.lt, label: '100% CHANCE OF:', from: 'SUNNY', to: 'ENDING', flipAt: fl, days: ['sun', 'sun', 'cloud', 'sun', 'sun'], daysTo: ['crack', 'blank', 'blank', 'blank', 'q'], storm: st }); },
+    hud: studioHud('06:13', 1) },
+  { from: 'L06', transType: 'iris', sfx: [[0.65, 'braam', 0.7]], captionY: 1036,
     draw: c => cardTitle({ lt: c.lt, lines: ['WHAT IF THE WORLD', 'ENDED TODAY?'], no: NO }) + lightSweep(c.lt - 1.0, 1.0), hud: c => '' },
 
-  /* =================== HOUR 1 — THE ALERT =================== */
+  /* ======================= HOUR 1 — THE ALERT ======================= */
   chapter(1),
-  { from: 'L07', sfx: [[0.0, 'buzz', 0.9]],
-    draw: c => {
-      const bg = `<g filter="url(#blur14)">${setStreet({ t: c.t, crack: 1, dawn: 0.05 })}</g><rect width="1920" height="1080" fill="${PAL.deep}" opacity="0.45"/>`;
-      const buzz = Math.sin(c.lt * 90) * 7 * (c.lt < 1.8 ? 1 : 0.3);
-      return bg + cam(phoneProp(960 + buzz, 560, 1.2, { lt: c.lt, state: 'alert', clock: '06:13', count: Math.min(47, 1 + Math.floor(c.lt * 26)), rot: -4 + buzz * 0.3 }), camK([{ t: 0, z: 0.9, rot: -6 }, { t: 0.35, z: 1.08, rot: 2, e: 'back' }, { t: c.d, z: 1.18, rot: -1 }], c.lt, { shake: 2 })) + vig;
-    }, hud: c => hud(c, { clock: clk(1, 13), ...HR(1) }) },
-  { from: 'L08', to: 'L09', sfx: [],
-    draw: c => {
-      const nine = c.at('L09'), k = ease.out(seg(c.lt, 0, nine - 0.2)), yx = 1280, yy = 368, zk = ease.inOut(seg(c.lt, nine - 0.1, nine + 1.0));
+  { from: 'L07', transType: 'cut', sfx: [[0.0, 'buzz', 0.9]],                               // "Your phone explodes."
+    draw: c => { const buzz = Math.sin(c.lt * 90) * 8 * (c.lt < 1.6 ? 1 : 0.3);
+      return tableTop({ t: c.t, down: 1 }).replace(/<g transform="translate\(960,[^"]+"[\s\S]*$/, '') + cam(phoneProp(960 + buzz, 560, 1.25, { lt: c.lt, state: 'alert', clock: '06:13', count: Math.min(47, 1 + Math.floor(c.lt * 26)), rot: -4 + buzz * 0.3 }), camK([{ t: 0, z: 0.85, rot: -8 }, { t: 0.3, z: 1.1, rot: 2, e: 'back' }, { t: c.d, z: 1.2, rot: -1 }], c.lt, { shake: 2 })) + vig; },
+    hud: Hd(clk(1, 13), 1) },
+  { from: 'L08', transType: 'whipUp',                                                      // "At the exact same moment,"
+    draw: c => cam(phoneGrid({ t: c.t, lt: c.lt }), camK([{ t: 0, z: 1.08 }, { t: c.d, z: 1.0 }], c.lt)), hud: Hd(clk(1, 13), 1) },
+  { from: 'L08', w: 5, transType: 'zoomOut',                                               // "8.2 billion people get the same alert."
+    draw: c => { const k = ease.out(seg(c.lt, 0, c.d * 0.8));
       let w = setPinMap({ t: c.t, reveal: k, n: 950 });
-      w += place(yx, yy + 30, 0.9, marker({ state: c.lt > nine ? 'alert' : 'calm', color: PAL.coral, label: c.lt > nine ? 'YOU' : null, labelColor: PAL.coral, t: c.t }));
-      const num = c.lt < nine ? `<g opacity="${seg(c.lt, 0.2, 0.6)}"><rect x="0" y="90" width="1920" height="300" fill="${PAL.deep}" opacity="0.82"/><rect x="460" y="110" width="1000" height="260" fill="url(#glowMustard)"/>${T(960, 250, (Math.round(82 * ease.out(seg(c.lt, 0.2, nine - 0.5))) / 10).toFixed(1) + ' BILLION', 150, PAL.mustard, { stroke: PAL.deep, sw: 14 })}${T(960, 320, 'PHONES BUZZ AT ONCE', 34, PAL.cream, { ls: 8, weight: 800 })}${underline(960, 338, 520, c.lt - 0.6)}${T(960, 375, 'SOURCE · UN WORLD POPULATION PROSPECTS 2024', 18, PAL.cream, { ls: 3, weight: 600, op: 0.55 })}</g>` : '';
-      return cam(w, { x: lerp(960, yx, zk), y: lerp(540, yy, zk), z: lerp(1 + c.lt * 0.02, 3.4, zk), rot: lerp(0, -3, zk), t: c.t }) + num + vig;
-    }, hud: c => hud(c, { clock: clk(1, 14), ...HR(1) }) },
-  { from: 'L10', sfx: [],
-    draw: c => cam(screensWall(c), camK([{ t: 0, x: 600, y: 420, z: 1.6 }, { t: c.d * 0.5, x: 1300, y: 600, z: 1.3 }, { t: c.d, x: 960, y: 560, z: 1.0 }], c.lt, { shake: 0.8 })) + lightSweep(c.lt - 0.5, 0.9) + vig,
-    hud: c => hud(c, { clock: clk(1, 16), ...HR(1) }) },
-  { from: 'L11', sfx: [[0.2, 'glitch', 0.45]],
-    draw: c => {
-      const bg = `<g filter="url(#blur14)">${setStreet({ t: c.t, crack: 1, dawn: 0.1 })}</g><rect width="1920" height="1080" fill="${PAL.deep}" opacity="0.5"/>`;
-      let w = phoneProp(700, 560, 1.15, { lt: c.lt, state: 'sending', sent: c.lt < 1 ? 3 : 1, bars: Math.max(0, 4 - Math.floor(c.lt * 1.6)), clock: '06:21', rot: -3 });
-      w += place(1380, 1080, 1.7, YOU({ ...E(c, [[0, 'shocked'], [1.4, 'angry'], [c.d - 1.5, 'terrified']]), pose: gesture(YOU_POSES, [[0, 'phone'], [1.4, 'shrug'], [c.d - 1.5, 'handsOnHead']], c.lt), look: [-0.6, 0.2], t: c.t, squash: take(c.lt, 1.4), marker: { state: 'alert', icon: 'bang', t: c.t } }));
-      return bg + cam(w, camK([{ t: 0, x: 760, z: 1.25 }, { t: c.d, x: 1150, z: 1.1 }], c.lt, { shake: 1 })) + vig;
-    }, hud: c => hud(c, { clock: clk(1, 21), ...HR(1) }) },
-  { from: 'L12', captionY: 862, noBars: true, sfx: [],
-    draw: c => {
-      let w = setStudio({ storm: 0.85, t: c.t, screen: 'signal' });
-      w += valeAt(c, { ...E(c, [[0, 'determined'], [c.d * 0.55, 'tearsHappy']]), pose: gesture(VALE_POSES, [[0, 'explain'], [c.d * 0.5, 'present']], c.lt), look: [0, 0], rimLightColor: RIM });
-      w += gustAt(c, { expression: 'sad', angle: 120, flutter: 0.5 });
-      return cam(w, camK([{ t: 0, x: 1000, y: 540, z: 1.0 }, { t: c.d, x: 1250, y: 450, z: 1.85 }], c.lt))
-        + strip({ lt: 9, label: '100% CHANCE OF:', from: 'ENDING', to: 'ENDING', days: ['crack', 'blank', 'blank', 'blank', 'q'], storm: 1, fromColor: PAL.coral });
-    }, hud: c => hudBug(NO, 0.85) + hudLive(clk(1, 40), c.t, 0.85) },
+      return cam(w, camK([{ t: 0, z: 1.25 }, { t: c.d, z: 1.0 }], c.lt)) + `<rect x="0" y="90" width="1920" height="300" fill="${PAL.deep}" opacity="0.82"/><rect x="460" y="110" width="1000" height="260" fill="url(#glowMustard)"/>${T(960, 250, (Math.round(82 * ease.out(seg(c.lt, 0.1, c.d - 0.4))) / 10).toFixed(1) + ' BILLION', 150, PAL.mustard, { stroke: PAL.deep, sw: 14 })}${T(960, 320, 'PHONES BUZZ AT ONCE', 34, PAL.cream, { ls: 8, weight: 800 })}${underline(960, 338, 520, c.lt - 0.4)}${T(960, 375, 'SOURCE · UN WORLD POPULATION PROSPECTS 2024', 18, PAL.cream, { ls: 3, weight: 600, op: 0.55 })}` + vig; },
+    hud: Hd(clk(1, 14), 1) },
+  { from: 'L09', transType: 'cut',                                                          // "One of them is you."
+    draw: c => { const yx = 1280, yy = 368, zk = ease.inOut(seg(c.lt, 0, 0.9));
+      let w = setPinMap({ t: c.t, reveal: 1, n: 950 }) + place(yx, yy + 30, 0.9, marker({ state: 'alert', color: PAL.coral, label: 'YOU', labelColor: PAL.coral, t: c.t }));
+      return cam(w, { x: lerp(960, yx, zk), y: lerp(540, yy, zk), z: lerp(1, 3.6, zk), rot: lerp(0, -3, zk), t: c.t }) + vig; },
+    hud: Hd(clk(1, 14), 1) },
+  { from: 'L10', transType: 'iris',                                                         // "You check if it's a prank."
+    draw: c => street(c, camK([{ t: 0, y: 420, z: 1.9 }, { t: c.d, y: 400, z: 2.1 }], c.lt), { dawn: 0.1 }, place(960, 1080, 2.2, YOU({ expression: 'smug', pose: 'phone', look: [0.3, 0.4], nod: nod(c.t, 2), t: c.t, marker: false })) + phoneInHand(960, 1080, 2.2)),
+    hud: Hd(clk(1, 15), 1) },
+  { from: 'L10', w: 6, transType: 'cut',                                                    // "It isn't."
+    draw: c => street(c, camK([{ t: 0, y: 400, z: 2.4 }, { t: c.d, y: 390, z: 2.6 }], c.lt), { dawn: 0.1 }, place(960, 1080, 2.2, YOU({ ...E(c, [[0, 'smug'], [0.15, 'shocked']]), pose: 'phone', look: [0, 0], t: c.t, squash: take(c.lt, 0.15, 1.2), marker: false })) + phoneInHand(960, 1080, 2.2)),
+    hud: Hd(clk(1, 15), 1) },
+  { from: 'L10', w: 8, transType: 'whip',                                                   // "Every channel, every app, every screen…"
+    draw: c => cam(screensWall(c), camK([{ t: 0, x: 600, y: 420, z: 1.6 }, { t: c.d * 0.5, x: 1300, y: 600, z: 1.3 }, { t: c.d, x: 960, y: 560, z: 1.0 }], c.lt, { shake: 0.8 })) + lightSweep(c.lt - 0.4, 0.9) + vig,
+    hud: Hd(clk(1, 16), 1) },
+  { from: 'L11', transType: 'whipUp', sfx: [[0.5, 'glitch', 0.4]],                        // "Within minutes, the networks jam."
+    draw: c => cam(cellTower({ t: c.t, fail: ease.inOut(seg(c.lt, 0.3, c.d - 0.3)) }), camK([{ t: 0, y: 600, z: 1.2 }, { t: c.d, y: 380, z: 1.5 }], c.lt)) + vig, hud: Hd(clk(1, 18), 1) },
+  { from: 'L11', w: 5, transType: 'cut',                                                    // "Calls fail."
+    draw: c => street(c, camK([{ t: 0, x: 980, y: 420, z: 2.0 }, { t: c.d, x: 990, y: 410, z: 2.2 }], c.lt), { dawn: 0.1 }, place(960, 1080, 2.2, YOU({ ...E(c, [[0, 'neutral'], [0.5, 'angry']]), pose: 'phone', look: [0.4, 0], t: c.t, squash: take(c.lt, 0.5, 0.8), marker: { state: 'alert', icon: 'bang', t: c.t } })) + phoneInHand(960, 1080, 2.2)),
+    hud: Hd(clk(1, 19), 1) },
+  { from: 'L11', w: 7, transType: 'cut',                                                    // "Messages hang on 'sending'."
+    draw: c => `<g filter="url(#blur14)">${setStreet({ t: c.t, crack: 1, dawn: 0.1 })}</g><rect width="1920" height="1080" fill="${PAL.deep}" opacity="0.5"/>` + cam(phoneProp(960, 560, 1.25, { lt: c.lt, state: 'sending', sent: 1, bars: 0, clock: '06:21', rot: -3 }), camK([{ t: 0, z: 1.0, y: 560 }, { t: c.d, z: 1.25, y: 640 }], c.lt)) + vig,
+    hud: Hd(clk(1, 21), 1) },
+  { from: 'L12', transType: 'zoomOut',                                                      // "And somehow, this little station…"
+    draw: c => cam(setStation({ t: c.t }), camK([{ t: 0, x: 960, y: 540, z: 1.0 }, { t: c.d, x: 1000, y: 470, z: 1.45 }], c.lt)) + vig, hud: Hd(clk(1, 30), 1) },
+  { from: 'L12', w: 9, transType: 'cut',                                                    // "…the last ones still on the air."
+    draw: c => cam(setStation({ t: c.t }), camK([{ t: 0, x: 1030, y: 300, z: 2.4 }, { t: c.d, x: 1030, y: 280, z: 2.8 }], c.lt)) + vig, hud: Hd(clk(1, 31), 1) },
+  { from: 'L12', w: 15, transType: 'dip', noBars: true, captionY: 862,                      // "So… stay with me."
+    draw: c => cam(setStudio({ storm: 0.85, t: c.t, screen: 'signal' }) + valeAt(c, { ...E(c, [[0, 'determined'], [0.7, 'tearsHappy']]), pose: 'present', nod: nod(c.t, 2), look: [0, 0], rimLightColor: RIM }), camK([{ t: 0, x: 1250, y: 470, z: 1.7 }, { t: c.d, x: 1250, y: 440, z: 2.0 }], c.lt)) + stripStorm(c),
+    hud: studioHud(clk(1, 40), 0.85) },
 
-  /* =================== HOUR 2 — THE STREETS =================== */
+  /* ======================= HOUR 2 — THE STREETS ======================= */
   chapter(2),
-  { from: 'L13', sfx: [[0.4, 'heartbeat', 0.8]],
-    draw: c => {
-      const k = seg(c.lt, 0, c.d);
-      let fire = ''; for (let i = 0; i < 4; i++) { const x = [140, 380, 1500, 1730][i], f = 0.6 + 0.4 * Math.sin(c.t * (9 + i * 3)); fire += `<ellipse cx="${x}" cy="520" rx="${180 * f}" ry="${220 * f}" fill="url(#glowCoral)" opacity="${0.9 * k + 0.2}"/>`; }
-      const chars = fire + crowd([[((200 + c.t * 520) % 2300) - 150, 900, 0.9, 0, { expression: 'terrified', pose: 'handsOnHead', walk: c.t * 14, t: c.t }], [2150 - ((c.t * 470) % 2300), 910, 0.95, 2, { expression: 'terrified', walk: c.t * 14, t: c.t }], [((900 + c.t * 400) % 2300) - 150, 885, 0.85, 7, { expression: 'crying', walk: c.t * 12, t: c.t }], [2150 - ((700 + c.t * 560) % 2300), 895, 0.85, 11, { expression: 'terrified', pose: 'handsOnHead', walk: c.t * 15, t: c.t }]], { far: true }) + place(960, 1080, 2.0, YOU({ ...E(c, [[0, 'shocked'], [1.2, 'terrified']]), pose: gesture(YOU_POSES, [[0, 'idle'], [1.2, 'handsOnHead']], c.lt), look: [Math.sin(c.t * 3) * 0.8, -0.2], t: c.t, squash: take(c.lt, 1.2), rimLightColor: PAL.rimRed, marker: { state: 'panic', t: c.t } }));
-      return street(c, camK([{ t: 0, y: 600, z: 1.0 }, { t: c.d, y: 520, z: 1.35, rot: 3 }], c.lt, { shake: 2 + k * 6, rot: Math.sin(c.t * 2) * 1.5 }), { dawn: 0.3, lit: 0.8 }, chars) + `<rect width="1920" height="1080" fill="${PAL.rimRed}" opacity="${0.14 * k}"/>`;
-    }, hud: c => hud(c, { clock: clk(2, 13), ...HR(2) }) },
-  { from: 'L14', transType: 'flash',
-    draw: c => street(c, camK([{ t: 0, y: 520, z: 1.3 }, { t: c.d, y: 470, z: 1.55 }], c.lt), { dawn: 0.35, lit: 0.8 },
-      crowd([[300, 890, 0.9, 1, { expression: 'neutral', look: [0.5, 0], t: c.t }], [470, 895, 0.9, 3, { expression: 'happy', pose: 'wave', t: c.t }], [1450, 890, 0.9, 6, { expression: 'happy', look: [-0.6, 0], t: c.t }], [1620, 900, 0.95, 7, { expression: 'neutral', pose: 'present', t: c.t }]], { far: true }) + place(960, 1080, 2.0, YOU({ ...E(c, [[0, 'shocked'], [0.6, 'neutral']]), pose: 'idle', look: [Math.sin(c.lt * 1.6) * 0.9, 0], blink: blinkAt(c.t), t: c.t, marker: { state: 'calm', color: PAL.coral, icon: 'q', t: c.t } }))),
-    hud: c => hud(c, { clock: clk(2, 14), ...HR(2) }) },
-  { from: 'L15', sfx: [], captionY: 1050,
-    draw: c => cardFact({ lt: c.lt, big: 'RARE', bigY: 380, bigSize: 230, bigColor: PAL.mustard, lines: ['MASS PANIC IN REAL DISASTERS', 'MOST PEOPLE STAY CALM — AND HELP'], lineSize: 40, source: 'Disaster Research Center, University of Delaware (Quarantelli)', sourceY: 580,
-      bgInner: (() => { let s = ''; const show = c.lt > c.d * 0.5; for (let i = 0; i < 9; i++) { const x = 330 + i * 160; s += place(x, 980, 0.55, YOU({ style: { hoodie: [PAL.cream, PAL.mustard, PAL.teal][i % 3], beanie: [PAL.coral, PAL.indigo, '#6B5CA5'][i % 3], skin: [SKIN.a, SKIN.c, SKIN.e, SKIN.b][i % 4] }, expression: show ? 'joyful' : 'shocked', pose: show && i % 2 ? 'shrug' : 'idle', t: c.t + i, seed: i, squash: take(c.lt, c.d * 0.5 + i * 0.05), marker: { state: show ? 'calm' : 'alert', t: c.t + i } })); } return s; })() })
-      + underline(960, 412, 420, c.lt - 0.5, PAL.coral) + lightSweep(c.lt - 0.3, 0.9),
-    hud: c => hud(c, { clock: clk(2, 20), ...HR(2) }) },
-  { from: 'L16', to: 'L17', sfx: [],
-    draw: c => {
-      const kettle = c.at('L17'), walking = c.lt < kettle;
-      const hx = lerp(380, 780, ease.inOut(seg(c.lt, 0, kettle))), bob = walking ? Math.abs(Math.sin(c.lt * 7)) * 8 : 0;
-      let ch = crowd([[1100, 890, 0.85, 5, { expression: 'joyful', t: c.t }], [1790, 900, 0.9, 13, { expression: 'happy', pose: 'present', look: [-0.6, 0], t: c.t }]], { far: true }) + place(250, 960, 1.15, person(8, { expression: 'happy', walk: c.lt * 6, t: c.t, look: [0.6, 0] })) + chairProp(1180, 900, 1.3, PAL.coral) + chairProp(1330, 910, 1.3, PAL.mustard) + chairProp(1480, 905, 1.3, PAL.teal);
-      ch += place(1400, 980, 1.35, extra(EXTRAS[0], { expression: c.lt > kettle ? 'joyful' : 'happy', pose: Math.floor(c.lt * 2.5) % 2 ? 'shrug' : 'idle', look: [-0.6, 0], t: c.t, seed: 2, marker: { state: 'calm', t: c.t } }));
-      ch += place(1650, 990, 1.3, extra(EXTRAS[1], { expression: c.lt > kettle ? 'tearsHappy' : 'smug', pose: 'idle', look: [-0.8, 0], t: c.t + 1, seed: 4, marker: { state: 'calm', t: c.t + 1 } }));
-      ch += place(hx, 1000 - bob, 1.6, HALE({ expression: 'joyful', pose: 'carry', look: [0.6, 0], walk: walking ? c.lt * 7 : null, t: c.t, squash: walking ? [1, 1] : take(c.lt, kettle), marker: { state: 'calm', t: c.t } }));
-      ch += walking ? chairProp(hx + 10, 1000 - bob - 40, 1.25, PAL.cream) : teapot(hx + 20, 1000 - 190, 1.3, c.t * 20);
-      if (!walking) ch += bubble(hx + 160, 560, 'TEA, ANYONE?', { lt: c.lt - kettle, size: 32, tail: -80 });
-      return street(c, camK([{ t: 0, x: 600, y: 600, z: 1.35 }, { t: kettle, x: 900, y: 600, z: 1.2 }, { t: c.d, x: 1050, y: 560, z: 1.05 }], c.lt), { dawn: 0.55, lit: 0.9 }, ch);
-    }, hud: c => hud(c, { clock: clk(2, 40), ...HR(2) }) },
-  { from: 'L18', to: 'L19', sfx: [],
-    draw: c => {
-      const yes = c.at('L19'), y = c.lt > yes;
-      let ch = place(960, 1000, 2.3, PIP({ ...E(c, [[0, 'neutral'], [yes, 'joyful']]), pose: gesture(PIP_POSES, [[0, 'wave'], [yes, 'handsOnHead']], c.lt), look: [0, -0.2], t: c.t, bounce: y ? Math.abs(Math.sin(c.lt * 8)) : 0, squash: take(c.lt, yes, 1.5), marker: { state: 'calm', label: 'PIP', t: c.t } }));
-      ch += y ? bubble(1330, 430, 'YESSSS!', { lt: c.lt - yes, size: 46, tail: -60 }) : bubble(1380, 470, 'IS SCHOOL CANCELLED?', { lt: c.lt - 0.3, size: 34, tail: -120 });
-      if (y) for (let i = 0; i < 18; i++) { const r = rng(i + 3), a = r() * 6.28, u = seg(c.lt, yes, yes + 1.4), d = 200 + r() * 400; ch += `<rect x="${960 + Math.cos(a) * d * u}" y="${560 + Math.sin(a) * d * u + u * u * 300}" width="16" height="10" fill="${[PAL.coral, PAL.mustard, PAL.teal][i % 3]}" transform="rotate(${u * 720 + i * 20},${960 + Math.cos(a) * d * u},${560 + Math.sin(a) * d * u})" opacity="${1 - u}"/>`; }
-      return street(c, camK([{ t: 0, x: 1120, y: 520, z: 1.3 }, { t: yes, x: 1050, y: 560, z: 1.05 }, { t: yes + 0.2, x: 1000, y: 540, z: 1.2, e: 'snap' }, { t: c.d, z: 1.25, x: 1000, y: 540 }], c.lt), { dawn: 0.6, lit: 0.9 }, ch);
-    }, hud: c => hud(c, { clock: clk(2, 52), ...HR(2) }) },
-  { from: 'L20', transType: 'whipL', noBars: true, sfx: [],
-    draw: c => {
-      let w = setStudio({ storm: 1, t: c.t, screen: 'signal' });
-      w += place(1150, 900, 1.55, VALE({ ...E(c, [[0, 'neutral'], [c.d * 0.6, 'smug']]), pose: gesture(VALE_POSES, [[0, 'idle'], [0.8, 'present']], c.lt), look: [0.9, 0], blink: blinkAt(c.t), t: c.t, marker: false }));
-      w += gustAt(c, { expression: 'joyful', angle: 182 + Math.sin(c.t * 3) * 6, flutter: 0.6, look: [-0.9, 0] });
-      w += `<g opacity="${seg(c.lt, 1.5, 1.9)}">${bubble(1640, 300, 'COFFEE = DANGER', { lt: c.lt - 1.5, size: 30, tail: 40 })}</g>`;
-      return cam(w, camK([{ t: 0, x: 1150, y: 540, z: 1.0 }, { t: 2.3, x: 1720, y: 500, z: 1.75 }, { t: c.d - 1.6, x: 1720, y: 500, z: 1.8 }, { t: c.d, x: 1300, y: 480, z: 1.5 }], c.lt));
-    }, hud: c => hud(c, { clock: clk(2, 58) }) },
+  { from: 'L13', transType: 'cut',                                                           // "You step outside,"
+    draw: c => cam(frontDoor({ t: c.t, open: ease.inOut(seg(c.lt, 0, 0.6)) }) + place(960, 1080 + lerp(80, 0, ease.out(seg(c.lt, 0.3, c.d))), lerp(1.6, 2.1, seg(c.lt, 0.3, c.d)), YOU({ expression: 'neutral', pose: 'idle', walk: c.lt * 8, look: [0, 0], t: c.t, marker: false })), camK([{ t: 0, z: 1.0 }, { t: c.d, z: 1.15, y: 520 }], c.lt)),
+    hud: Hd(clk(2, 13), 2) },
+  { from: 'L13', w: 3, transType: 'whip', sfx: [[0.3, 'heartbeat', 0.8]],                  // "expecting chaos. Fires. Screaming."
+    draw: c => { const k = seg(c.lt, 0, c.d);
+      let fire = ''; for (let i = 0; i < 4; i++) { const x = [140, 380, 1500, 1730][i], f = 0.6 + 0.4 * Math.sin(c.t * (9 + i * 3)); fire += `<ellipse cx="${x}" cy="520" rx="${180 * f}" ry="${220 * f}" fill="url(#glowCoral)" opacity="${0.9 * k + 0.3}"/>`; }
+      const chars = fire + crowd([runner(((200 + c.t * 520) % 2300) - 150, 900, 0.9, 0, c), runner(2150 - ((c.t * 470) % 2300), 910, 0.95, 2, c), runner(((900 + c.t * 400) % 2300) - 150, 885, 0.85, 7, c, 0.9, 'crying'), runner(2150 - ((700 + c.t * 560) % 2300), 895, 0.85, 11, c, 1.1)], { far: true })
+        + place(960, 1080, 2.0, YOU({ expression: 'terrified', pose: 'handsOnHead', look: [Math.sin(c.t * 3) * 0.8, -0.2], t: c.t, rimLightColor: PAL.rimRed, marker: { state: 'panic', t: c.t } }));
+      return street(c, camK([{ t: 0, y: 600, z: 1.0 }, { t: c.d, y: 520, z: 1.35, rot: 3 }], c.lt, { shake: 3 + k * 6, rot: Math.sin(c.t * 2) * 1.5 }), { dawn: 0.3, lit: 0.8 }, chars) + `<rect width="1920" height="1080" fill="${PAL.rimRed}" opacity="${0.16 * k}"/>`; },
+    hud: Hd(clk(2, 13), 2) },
+  { from: 'L13', w: 6, transType: 'cut', sfx: [[0.1, 'heartbeat', 0.7]],                   // "Screaming."
+    draw: c => street(c, camK([{ t: 0, x: 960, y: 640, z: 1.35, rot: -4 }, { t: c.d, x: 940, y: 640, z: 1.5, rot: 3 }], c.lt, { shake: 9 }), { dawn: 0.3, lit: 0.8 }, crowd([runner(lerp(300, 1600, c.p), 990, 1.3, 2, c, 1.3), runner(lerp(1650, 450, c.p), 1000, 1.35, 9, c, 1.3, 'crying'), runner(lerp(700, 1300, c.p), 970, 1.2, 11, c, 1.2)])) + `<rect width="1920" height="1080" fill="${PAL.rimRed}" opacity="0.2"/>`,
+    hud: Hd(clk(2, 13), 2) },
+  { from: 'L14', transType: 'cut', sfx: [[0.05, 'tape', 0.5]],                               // "But here's the strange part." — the panic freezes and drains
+    draw: c => { const k = ease.inOut(seg(c.lt, 0, 0.6)), tt = 2.0;
+      const frozen = crowd([[600, 900, 0.9, 0, { expression: 'terrified', pose: 'handsOnHead', t: tt }], [1350, 910, 0.95, 2, { expression: 'terrified', t: tt }]], { far: true }) + place(960, 1080, 2.0, YOU({ expression: c.lt > 0.8 ? 'neutral' : 'terrified', pose: c.lt > 0.8 ? 'idle' : 'handsOnHead', look: [Math.sin(c.lt * 1.6) * 0.9, 0], t: c.lt > 0.8 ? c.t : tt, marker: { state: 'calm', color: PAL.coral, icon: 'q', t: c.t } }));
+      return `<g style="filter:grayscale(${1 - k * 0.0 - 0.0 + (c.lt < 0.8 ? 1 : 1 - seg(c.lt, 0.8, 1.4))})">` + street(c, camK([{ t: 0, y: 520, z: 1.3 }, { t: c.d, y: 470, z: 1.55 }], c.lt), { dawn: 0.35, lit: 0.8 }, frozen) + `</g>` + (c.lt < 0.8 ? T(960, 220, 'WAIT.', 90, PAL.cream, { stroke: PAL.ink, sw: 10, ls: 10 }) : ''); },
+    hud: Hd(clk(2, 14), 2) },
+  { from: 'L15', transType: 'zoom', sfx: [[0.3, 'swell', 0.5]], captionY: 1036,              // "…mass panic is rare."
+    draw: c => cardFact({ lt: c.lt, big: 'RARE', bigY: 380, bigSize: 230, bigColor: PAL.mustard, lines: ['MASS PANIC IN REAL DISASTERS'], lineSize: 40, source: 'Disaster Research Center, University of Delaware (Quarantelli)', sourceY: 520 }) + underline(960, 412, 420, c.lt - 0.6, PAL.coral) + lightSweep(c.lt - 0.3, 0.9),
+    hud: Hd(clk(2, 20), 2) },
+  { from: 'L15', w: 10, transType: 'whipL',                                                  // "In real emergencies, most people stay calm, and help each other."
+    draw: c => { const help = c.lt > c.w('L15', 17);
+      const ch = crowd([[300, 900, 0.95, 1, { expression: 'happy', pose: 'present', t: c.t, nod: nod(c.t, 2) }], [470, 900, 0.95, 13, { expression: 'neutral', pose: 'explain', t: c.t + 1, look: [-0.6, 0] }], [1500, 900, 0.95, 7, { expression: 'happy', pose: fidget(VALE_POSES, c.t, 2), t: c.t }], [1700, 905, 1.0, 9, { expression: 'joyful', pose: 'wave', t: c.t }]], { far: true })
+        + place(820, 1000, 1.5, person(3, { expression: help ? 'tearsHappy' : 'sad', pose: help ? 'carry' : 'idle', look: [0.6, 0], t: c.t, squash: take(c.lt, c.w('L15', 17)) }))
+        + place(1110, 1010, 1.55, person(0, { expression: help ? 'joyful' : 'determined', pose: help ? 'pointing' : 'idle', look: [-0.7, 0], walk: help ? null : c.lt * 7, t: c.t }));
+      return street(c, camK([{ t: 0, x: 900, y: 560, z: 1.3 }, { t: c.d, x: 960, y: 560, z: 1.05 }], c.lt), { dawn: 0.45, lit: 0.9 }, ch); },
+    hud: Hd(clk(2, 25), 2) },
+  { from: 'L16', transType: 'cut', sfx: [],                                                    // "Mr. Hale from next door is already carrying chairs…"
+    draw: c => { const hx = lerp(260, 900, ease.inOut(seg(c.lt, 0, c.d))), bob = Math.abs(Math.sin(c.lt * 7)) * 8;
+      let ch = crowd([[1100, 890, 0.85, 5, { expression: 'joyful', t: c.t, pose: 'wave' }], [1790, 900, 0.9, 13, { expression: 'happy', pose: 'present', look: [-0.6, 0], t: c.t }]], { far: true }) + chairProp(1180, 900, 1.3, PAL.coral) + chairProp(1330, 910, 1.3, PAL.mustard) + chairProp(1480, 905, 1.3, PAL.teal);
+      ch += place(hx, 1000 - bob, 1.6, HALE({ expression: 'joyful', pose: 'carry', look: [0.6, 0], walk: c.lt * 7, t: c.t, nod: nod(c.t, 3), marker: { state: 'calm', t: c.t } })) + chairProp(hx + 10, 1000 - bob - 40, 1.25, PAL.cream);
+      return street(c, camK([{ t: 0, x: 500, y: 600, z: 1.35 }, { t: c.d, x: 950, y: 580, z: 1.2 }], c.lt), { dawn: 0.55, lit: 0.9 }, ch); },
+    hud: Hd(clk(2, 40), 2) },
+  { from: 'L17', transType: 'iris',                                                           // "He's put the kettle on."
+    draw: c => cam(pourScene({ t: c.t, fill: ease.inOut(seg(c.lt, 0.2, c.d)) }), camK([{ t: 0, x: 900, y: 520, z: 1.0 }, { t: c.d, x: 960, y: 580, z: 1.2 }], c.lt)) + vig, hud: Hd(clk(2, 44), 2) },
+  { from: 'L17', w: 5, transType: 'zoomOut',                                                  // "For everyone."
+    draw: c => { let ch = chairProp(1180, 900, 1.3, PAL.coral) + chairProp(1480, 905, 1.3, PAL.teal) + crowd([[300, 930, 1.05, 1, { expression: 'joyful', pose: 'present', t: c.t }], [520, 935, 1.05, 4, { expression: 'happy', t: c.t, nod: nod(c.t, 2) }], [1320, 930, 1.05, 9, { expression: 'joyful', pose: 'wave', t: c.t }], [1560, 935, 1.05, 6, { expression: 'tearsHappy', t: c.t }], [1760, 930, 1.0, 12, { expression: 'happy', pose: 'explain', t: c.t }]]);
+      ch += place(900, 1000, 1.6, HALE({ expression: 'joyful', pose: 'carry', look: [0.3, 0], t: c.t, squash: take(c.lt, 0.1, 0.5), marker: { state: 'calm', t: c.t } })) + teapot(920, 810, 1.3, c.t * 20) + bubble(1080, 560, 'TEA, ANYONE?', { lt: c.lt - 0.2, size: 32, tail: -80 });
+      return street(c, camK([{ t: 0, x: 960, y: 560, z: 1.3 }, { t: c.d, x: 960, y: 560, z: 1.0 }], c.lt), { dawn: 0.58, lit: 0.9 }, ch); },
+    hud: Hd(clk(2, 46), 2) },
+  { from: 'L18', transType: 'whipUp',                                                         // "Pip wants to know if school is cancelled."
+    draw: c => street(c, camK([{ t: 0, x: 1100, y: 500, z: 1.4 }, { t: c.d, x: 1060, y: 520, z: 1.25 }], c.lt), { dawn: 0.6, lit: 0.9 }, place(960, 1000, 2.3, PIP({ expression: 'neutral', pose: 'wave', look: [0, -0.2], nod: nod(c.t, 3), t: c.t, bounce: 0, marker: { state: 'calm', label: 'PIP', t: c.t } })) + bubble(1380, 470, 'IS SCHOOL CANCELLED?', { lt: c.lt - 0.3, size: 34, tail: -120 })),
+    hud: Hd(clk(2, 52), 2) },
+  { from: 'L19', transType: 'cut',                                                             // "It is, Pip." — celebration
+    draw: c => { let ch = crowd([[420, 940, 1.0, 5, { expression: 'joyful', pose: 'handsOnHead', hop: Math.abs(Math.sin(c.t * 9)) * 20, t: c.t }], [1500, 940, 1.0, 10, { expression: 'joyful', pose: 'wave', hop: Math.abs(Math.sin(c.t * 9 + 1)) * 20, t: c.t }]]);
+      ch += place(960, 1000, 2.3, PIP({ expression: 'joyful', pose: 'handsOnHead', look: [0, -0.2], t: c.t, bounce: Math.abs(Math.sin(c.lt * 8)), squash: take(c.lt, 0.05, 1.5), marker: { state: 'calm', label: 'PIP', t: c.t } })) + bubble(1330, 430, 'YESSSS!', { lt: c.lt, size: 46, tail: -60 });
+      for (let i = 0; i < 18; i++) { const r = rng(i + 3), a = r() * 6.28, u = seg(c.lt, 0, 1.4), d = 200 + r() * 400; ch += `<rect x="${960 + Math.cos(a) * d * u}" y="${560 + Math.sin(a) * d * u + u * u * 300}" width="16" height="10" fill="${[PAL.coral, PAL.mustard, PAL.teal][i % 3]}" opacity="${1 - u}"/>`; }
+      return street(c, camK([{ t: 0, x: 1000, y: 540, z: 1.25, e: 'snap' }, { t: c.d, x: 1000, y: 540, z: 1.1 }], c.lt), { dawn: 0.6, lit: 0.9 }, ch); },
+    hud: Hd(clk(2, 53), 2) },
+  { from: 'L20', transType: 'spin', noBars: true, captionY: 862,                               // "Back at the studio, Gust, our weather sock,"
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + place(1150, 900, 1.55, VALE({ expression: 'neutral', pose: talkV(c, 3), nod: nod(c.t, 2), look: [0.9, 0], t: c.t, marker: false })) + gustAt(c, { expression: 'joyful', angle: 182 + Math.sin(c.t * 3) * 6, flutter: 0.6, look: [-0.9, 0] }), camK([{ t: 0, x: 1100, y: 540, z: 1.0 }, { t: c.d, x: 1500, y: 520, z: 1.35 }], c.lt)),
+    hud: studioHud(clk(2, 58), 1) },
+  { from: 'L20', w: 8, transType: 'cut', noBars: true, captionY: 862,                          // "is pointing at the coffee machine."
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + gustAt(c, { expression: 'smug', angle: 182 + Math.sin(c.t * 3) * 6, flutter: 0.6, look: [-0.9, 0], squash: take(c.lt, 0.1) }) + `<path d="M1600 420 C 1620 360, 1700 360, 1720 420" stroke="${PAL.mustard}" stroke-width="8" fill="none" opacity="${seg(c.lt, 0.3, 0.5)}"/>` + bubble(1640, 300, 'COFFEE = DANGER', { lt: c.lt - 0.4, size: 30, tail: 40 }), camK([{ t: 0, x: 1700, y: 500, z: 1.9 }, { t: c.d, x: 1720, y: 500, z: 2.1 }], c.lt)),
+    hud: studioHud(clk(2, 58), 1) },
+  { from: 'L20', w: 14, transType: 'cut', noBars: true, captionY: 862,                          // "Gust is not helping." — Vale deadpan to camera
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'smug', pose: 'idle', look: [0, 0], nod: 0 }), camK([{ t: 0, x: 1250, y: 440, z: 2.2 }, { t: c.d, x: 1250, y: 430, z: 2.35 }], c.lt)),
+    hud: studioHud(clk(2, 59), 1) },
 
-  /* =================== HOUR 3 — THE SCIENCE =================== */
+  /* ======================= HOUR 3 — THE SCIENCE ======================= */
   chapter(3),
-  { from: 'L21', to: 'L22', captionY: 862, noBars: true, sfx: [],
-    draw: c => {
-      let inner = '';
-      for (let i = 0; i < 6; i++) { const x = 420 + (i % 3) * 320, y = 260 + Math.floor(i / 3) * 210, ph = c.t * 2 + i; inner += `<rect x="${x}" y="${y}" width="290" height="180" rx="10" fill="#0B0A22" stroke="${PAL.teal}" stroke-width="3"/><path d="M${x + 20} ${y + 150} L${x + 70} ${y + 40 + Math.sin(ph) * 20} L${x + 120} ${y + 120 + Math.cos(ph) * 15} L${x + 170} ${y + 60 + Math.sin(ph * 1.3) * 25} L${x + 270} ${y + 140}" stroke="${PAL.coral}" stroke-width="5" fill="none"/>${T(x + 145, y + 30, ['NASA', 'ESA', 'JAXA', 'CERN', 'ISRO', 'CNSA'][i] + ' · ???', 20, PAL.cream, { weight: 800, op: 0.8 })}`; }
-      let w = setStudio({ storm: 1, t: c.t, screen: 'signal', screenInner: `<rect x="330" y="180" width="1020" height="500" fill="#0B0A22" opacity="0.85"/>` + inner });
-      w += valeAt(c, { ...E(c, [[0, 'neutral'], [c.at('L22'), 'determined']]), pose: gesture(VALE_POSES, [[0, 'pointing'], [c.at('L22'), 'explain']], c.lt), look: c.lt < c.at('L22') ? [-0.7, -0.2] : [0, 0], rimLightColor: RIM });
-      return cam(w, camK([{ t: 0, x: 820, y: 420, z: 1.5 }, { t: c.at('L22'), x: 980, y: 520, z: 1.05 }, { t: c.d, x: 1220, y: 470, z: 1.6 }], c.lt))
-        + strip({ lt: 9, label: '100% CHANCE OF:', from: 'ENDING', to: 'ENDING', days: ['crack', 'blank', 'blank', 'blank', 'q'], storm: 1, fromColor: PAL.coral });
-    }, hud: c => hudBug(NO, 1) + hudLive(clk(3, 13), c.t, 1) + hudHour('HOUR 03', 'THE SCIENCE', c.lt) },
-  { from: 'L23', sfx: [[0.3, 'riser', 0.6], [2.0, 'impact', 1.0]], captionY: 1050,
-    draw: c => {
-      let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + cam(diagramImpact(c.lt), camK([{ t: 0, x: 1300, y: 400, z: 1.3 }, { t: 2.0, x: 1080, y: 620, z: 1.25 }, { t: 2.1, x: 960, y: 560, z: 1.0, e: 'snap' }, { t: c.d, x: 960, y: 600, z: 1.08 }], c.lt, { shake: c.lt > 2 && c.lt < 2.8 ? 14 : 0 }));
-      s += `<g opacity="${seg(c.lt, 0.2, 0.6)}"><rect x="60" y="126" width="250" height="46" rx="8" fill="${PAL.teal}"/>${T(185, 158, 'FIELD REPORT', 22, PAL.ink, { ls: 3, weight: 800 })}</g>`;
-      s += T(960, 250, '66 MILLION YEARS AGO', 96, PAL.mustard, { stroke: PAL.deep, sw: 14, op: seg(c.lt, 0.2, 0.7) }) + T(960, 320, 'A ~10 KM ROCK HIT WHAT IS NOW MEXICO', 34, PAL.cream, { ls: 5, weight: 800, op: seg(c.lt, 0.8, 1.2) }) + underline(960, 336, 640, c.lt - 1.0);
-      return s + T(960, 380, 'SOURCE · NASA', 20, PAL.cream, { ls: 3, weight: 600, op: 0.55 }) + flash(c.lt - 2.0, 0.3, '#FFE3C9');
-    }, hud: c => hud(c, { clock: clk(3, 20), ...HR(3) }) },
-  { from: 'L24', to: 'L25', captionY: 1050, get sfx() { return [[1.0, 'whoosh', 0.5]]; },
-    draw: c => {
-      const after = c.lt > c.at('L25'), la = after ? c.lt - c.at('L25') : c.lt;
-      let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(c.t) + cam(diagramDART(la, after), camK([{ t: 0, z: 1.25, x: 1100 }, { t: c.at('L25'), z: 1.0, x: 960 }, { t: c.d, z: 1.1, x: 960 }], c.lt));
-      s += `<g><rect x="60" y="126" width="250" height="46" rx="8" fill="${PAL.teal}"/>${T(185, 158, 'FIELD REPORT', 22, PAL.ink, { ls: 3, weight: 800 })}</g>`;
-      s += `<g transform="translate(960,190) scale(${after ? lerp(1.4, 1, ease.back(seg(la, 0, 0.3))) : 1})">${T(0, 0, after ? '−32 MINUTES' : 'NASA · DART · 2022', after ? 120 : 70, after ? PAL.teal : PAL.mustard, { stroke: PAL.deep, sw: 12 })}</g>`;
-      if (after) s += T(960, 250, 'CHANGE IN THE MOONLET’S ORBIT AFTER IMPACT', 30, PAL.cream, { ls: 4, weight: 800, op: seg(la, 0.4, 0.8) }) + underline(960, 266, 760, la - 0.5, PAL.teal);
-      return s + T(960, 900, 'SOURCE · NASA DOUBLE ASTEROID REDIRECTION TEST, 2022', 20, PAL.cream, { ls: 3, weight: 600, op: 0.55 });
-    }, hud: c => hud(c, { clock: clk(3, 34), ...HR(3) }) },
-  { from: 'L26', sfx: [],
-    draw: c => street(c, camK([{ t: 0, y: 600, z: 1.15 }, { t: c.d, y: 260, z: 1.35 }], c.lt), { dawn: 0.4, lit: 0.6 },
-      place(960, 1080, 1.9, YOU({ ...E(c, [[0, 'sad'], [c.d * 0.5, 'heartbroken']]), pose: 'idle', look: [0, -0.9], t: c.t, rimLightColor: RIM, marker: { state: 'alert', icon: 'crack', t: c.t } }))),
-    hud: c => hud(c, { clock: clk(3, 50), ...HR(3) }) },
+  { from: 'L21', transType: 'cut',                                                               // "every scientist on Earth is staring at the same crack."
+    draw: c => cam(setObservatory({ t: c.t }) + crowd([[520, 870, 1.0, 13, { expression: 'awe', look: [0.3, -0.95], t: c.t }], [760, 880, 1.05, 1, { expression: 'shocked', pose: 'pointing', look: [0.2, -0.95], t: c.t }], [1180, 878, 1.05, 4, { expression: 'awe', look: [0, -0.95], t: c.t }], [1420, 872, 1.0, 11, { expression: 'determined', pose: 'explain', look: [-0.3, -0.9], t: c.t, nod: nod(c.t, 3) }]]), camK([{ t: 0, y: 360, z: 1.4 }, { t: c.d, y: 560, z: 1.05 }], c.lt)) + vig,
+    hud: Hd(clk(3, 13), 3) },
+  { from: 'L21', w: 7, transType: 'iris',                                                         // through the telescope: the crack
+    draw: c => `<rect width="1920" height="1080" fill="#000"/><defs><clipPath id="scope"><circle cx="960" cy="540" r="430"/></clipPath></defs><g clip-path="url(#scope)">${cam(sky({ t: c.t, crack: 1, dawn: 0 }), camK([{ t: 0, x: 900, y: 330, z: 3.0 }, { t: c.d, x: 980, y: 360, z: 3.4 }], c.lt))}</g><circle cx="960" cy="540" r="430" fill="none" stroke="${PAL.ink}" stroke-width="24"/><path d="M960 120 v80 M960 880 v80 M540 540 h80 M1300 540 h80" stroke="${PAL.teal}" stroke-width="4" opacity="0.7"/>`,
+    hud: Hd(clk(3, 15), 3) },
+  { from: 'L22', transType: 'whip', noBars: true, captionY: 862,                                  // "And here's the thing: the sky has fallen before."
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'determined', pose: gesture(VALE_POSES, [[0, 'idle'], [0.4, 'explain']], c.lt), nod: nod(c.t, 3), look: [0, 0], rimLightColor: RIM }), camK([{ t: 0, x: 1250, y: 470, z: 1.5 }, { t: c.d, x: 1250, y: 440, z: 1.95 }], c.lt)) + stripStorm(c),
+    hud: studioHud(clk(3, 18), 1) },
+  { from: 'L23', transType: 'dip', sfx: [[0.3, 'swell', 0.5]],                                    // "Sixty-six million years ago,"
+    draw: c => cam(setDinos({ t: c.t }), camK([{ t: 0, x: 700, y: 560, z: 1.3 }, { t: c.d, x: 1000, y: 560, z: 1.12 }], c.lt)) + `<g opacity="${seg(c.lt, 0.2, 0.5)}">${T(960, 200, '66,000,000 YEARS AGO', 70, PAL.ink, { stroke: '#F6D7A0', sw: 10, ls: 6 })}</g>`,
+    hud: Hd(clk(3, 20), 3) },
+  { from: 'L23', w: 4, transType: 'cut', sfx: [[0.3, 'riser', 0.6]],                              // "a rock about ten kilometres wide hit what is now Mexico."
+    draw: c => { let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + cam(diagramImpact(lerp(0.3, 2.0, seg(c.lt, 0, c.d))), camK([{ t: 0, x: 1300, y: 400, z: 1.35 }, { t: c.d, x: 1080, y: 620, z: 1.25 }], c.lt));
+      return s + T(960, 250, '~10 KM WIDE', 96, PAL.mustard, { stroke: PAL.deep, sw: 14, op: seg(c.lt, 0.3, 0.7) }) + underline(960, 280, 520, c.lt - 0.6) + T(960, 330, 'SOURCE · NASA', 20, PAL.cream, { ls: 3, weight: 600, op: 0.55 }); },
+    hud: Hd(clk(3, 21), 3) },
+  { from: 'L23', w: 15, transType: 'cut', sfx: [[0.05, 'impact', 1.0]],                          // "It ended the age of the dinosaurs."
+    draw: c => cam(setDinos({ t: 0.5, look: 1 }) + `<rect x="-600" y="-400" width="3120" height="1880" fill="#FFE3C9" opacity="${1 - ease.out(seg(c.lt, 0, 0.5))}"/><rect x="-600" y="-400" width="3120" height="1880" fill="#2A1E1A" opacity="${0.5 * seg(c.lt, 0.6, c.d)}"/>`, camK([{ t: 0, z: 1.25 }, { t: c.d, z: 1.0 }], c.lt, { shake: Math.max(0, 14 - c.lt * 10) })),
+    hud: Hd(clk(3, 22), 3) },
+  { from: 'L24', transType: 'zoomOut', noBars: true, captionY: 862,                               // "Since then, we've actually practised for this."
+    draw: c => cam(setStudio({ storm: 1, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'smug', pose: gesture(VALE_POSES, [[0, 'idle'], [0.3, 'present']], c.lt), nod: nod(c.t, 2) }), camK([{ t: 0, x: 1150, y: 500, z: 1.4 }, { t: c.d, x: 1200, y: 480, z: 1.6 }], c.lt)) + stripStorm(c),
+    hud: studioHud(clk(3, 30), 1) },
+  { from: 'L24', w: 7, transType: 'whipUp', captionY: 1036, sfx: [[1.4, 'whoosh', 0.5]],          // "In 2022, NASA flew a spacecraft into an asteroid…"
+    draw: c => `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(c.t) + cam(diagramDART(c.lt + 0.4, false), camK([{ t: 0, z: 1.3, x: 1150 }, { t: c.d, z: 1.0, x: 960 }], c.lt)) + T(960, 190, 'NASA · DART · 2022', 70, PAL.mustard, { stroke: PAL.deep, sw: 12 }),
+    hud: Hd(clk(3, 32), 3) },
+  { from: 'L24', w: 16, transType: 'cut', sfx: [[0.2, 'impact', 0.6]],                            // "on purpose, just to see if we could push one."
+    draw: c => `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(c.t) + cam(diagramDART(3.45 + c.lt * 0.15, false), camK([{ t: 0, z: 2.0, x: 1300, y: 520 }, { t: c.d, z: 2.3, x: 1340, y: 540 }], c.lt, { shake: Math.max(0, 8 - c.lt * 10) })) + flash(c.lt - 0.2, 0.3, '#FFE3C9') + T(960, 190, 'ON PURPOSE.', 80, PAL.coral, { stroke: PAL.deep, sw: 12, op: seg(c.lt, 0.3, 0.5) }),
+    hud: Hd(clk(3, 33), 3) },
+  { from: 'L25', transType: 'cut', sfx: [[0.1, 'impact', 0.7]], captionY: 1036,                  // "We could. It shortened the asteroid's orbit by about thirty-two minutes."
+    draw: c => { const la = c.lt; let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(c.t) + cam(diagramDART(la, true), camK([{ t: 0, z: 1.15 }, { t: c.d, z: 1.0 }], c.lt));
+      return s + `<g transform="translate(960,190) scale(${lerp(1.4, 1, ease.back(seg(la, 0, 0.3)))})">${T(0, 0, '−32 MINUTES', 120, PAL.teal, { stroke: PAL.deep, sw: 12 })}</g>` + T(960, 250, 'CHANGE IN THE MOONLET’S ORBIT AFTER IMPACT', 30, PAL.cream, { ls: 4, weight: 800, op: seg(la, 0.4, 0.8) }) + underline(960, 266, 760, la - 0.5, PAL.teal) + T(960, 900, 'SOURCE · NASA DOUBLE ASTEROID REDIRECTION TEST, 2022', 20, PAL.cream, { ls: 3, weight: 600, op: 0.55 }); },
+    hud: Hd(clk(3, 34), 3) },
+  { from: 'L25', w: 7, transType: 'cut', captionY: 1036,                                          // "by about thirty-two minutes." — closer
+    draw: c => `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + cam(diagramDART(2 + c.lt, true), camK([{ t: 0, z: 1.6, x: 960, y: 520 }, { t: c.d, z: 1.8, x: 960, y: 520 }], c.lt)) + `<g transform="translate(960,190) scale(${lerp(1.5, 1, ease.back(seg(c.lt, 0, 0.3)))})">${T(0, 0, '−32 MIN', 140, PAL.teal, { stroke: PAL.deep, sw: 12, glow: true })}</g>`,
+    hud: Hd(clk(3, 35), 3) },
+  { from: 'L26', transType: 'cut',                                                                 // "But this isn't an asteroid."
+    draw: c => cam(sky({ t: c.t, crack: 1, dawn: 0.3 }), camK([{ t: 0, x: 800, y: 250, z: 2.2 }, { t: c.d, x: 900, y: 300, z: 2.5 }], c.lt, { shake: 1.5 })), hud: Hd(clk(3, 48), 3) },
+  { from: 'L26', w: 5, transType: 'dip',                                                           // "And nobody has practised for this."
+    draw: c => street(c, camK([{ t: 0, y: 600, z: 1.15 }, { t: c.d, y: 300, z: 1.35 }], c.lt), { dawn: 0.4, lit: 0.6 }, place(960, 1080, 1.9, YOU({ ...E(c, [[0, 'sad'], [c.d * 0.5, 'heartbroken']]), pose: 'idle', look: lookUp, t: c.t, rimLightColor: RIM, marker: { state: 'alert', icon: 'crack', t: c.t } }))),
+    hud: Hd(clk(3, 50), 3) },
 
-  /* =================== HOUR 4 — THE LIST =================== */
+  /* ======================= HOUR 4 — THE LIST ======================= */
   chapter(4),
-  { from: 'L27', to: 'L28', sfx: [],
+  { from: 'L27', transType: 'cut',                                                                 // "So people do the only thing left."
+    draw: c => street(c, camK([{ t: 0, x: 900, y: 560, z: 1.3 }, { t: c.d, x: 1000, y: 560, z: 1.08 }], c.lt), { dawn: 0.65, lit: 0.9 },
+      crowd([[300, 930, 1.05, 1, { expression: 'determined', pose: fidget(VALE_POSES, c.t, 1), t: c.t }], [620, 935, 1.1, 2, { expression: 'determined', pose: 'pointing', t: c.t }], [1000, 935, 1.1, 4, { expression: 'determined', pose: 'explain', t: c.t, nod: nod(c.t, 2) }], [1350, 930, 1.05, 8, { expression: 'smug', pose: fidget(YOU_POSES, c.t, 3, ['idle', 'shrug', 'pointing']), t: c.t }], [1680, 935, 1.1, 12, { expression: 'determined', pose: 'present', t: c.t }]])),
+    hud: Hd(clk(4, 13), 4) },
+  { from: 'L27', w: 7, transType: 'zoom', sfx: [[0.2, 'swell', 0.4]],                              // "The list. The things they always said they'd do… one day."
     draw: c => street(c, camK([{ t: 0, x: 700, y: 560, z: 1.3 }, { t: c.d, x: 1060, y: 540, z: 1.05 }], c.lt), { dawn: 0.65, lit: 0.9 },
-        crowd([[1200, 900, 0.9, 0, { expression: 'joyful', pose: 'shrug', t: c.t }], [1450, 905, 0.9, 4, { expression: 'happy', pose: 'explain', t: c.t }], [1750, 900, 0.9, 6, { expression: 'joyful', pose: 'pointing', t: c.t }]], { far: true }) + place(560, 1060, 1.9, YOU({ ...E(c, [[0, 'determined'], [c.at('L28'), 'smug']]), pose: gesture(YOU_POSES, [[0, 'idle'], [0.6, 'pointing']], c.lt), look: [0.9, -0.2], blink: blinkAt(c.t), t: c.t, squash: take(c.lt, 0.6, 0.6), marker: { state: 'calm', color: PAL.coral, label: 'YOU', labelColor: PAL.coral, t: c.t } })))
+        place(560, 1060, 1.9, YOU({ expression: 'smug', pose: gesture(YOU_POSES, [[0, 'idle'], [0.4, 'pointing']], c.lt), look: [0.9, -0.2], t: c.t, squash: take(c.lt, 0.4, 0.6), marker: { state: 'calm', color: PAL.coral, label: 'YOU', labelColor: PAL.coral, t: c.t } })))
       + listCard(c, ['DANCE IN PUBLIC', 'DESSERT FIRST', 'PHONE DOWN'], [9e9, 9e9, 9e9]),
-    hud: c => hud(c, { clock: clk(4, 13), ...HR(4) }) },
-  { from: 'L29', sfx: [],
-    draw: c => {
-      const beat = c.lt * 2.6, pi = Math.floor(beat) % 4, hop = Math.abs(Math.sin(beat * Math.PI)) * 26;
-      const poses = ['wave', 'pointing', 'handsOnHead', 'carry'];
-      let ch = crowd([[700, 880, 0.85, 12, { expression: 'joyful', pose: 'present', t: c.t }], [1250, 880, 0.85, 13, { expression: 'joyful', pose: Math.floor(c.lt * 2.6) % 2 ? 'shrug' : 'pointing', t: c.t }], [1720, 925, 1.0, 2, { expression: 'joyful', pose: Math.floor(c.lt * 2.6) % 2 ? 'shrug' : 'idle', t: c.t }], [250, 920, 1.0, 7, { expression: 'joyful', pose: 'explain', t: c.t }]], { far: true }) + place(1450, 990, 1.3, extra(EXTRAS[0], { expression: 'joyful', pose: gesture(YOU_POSES, [[0, 'idle'], [0.8, 'shrug']], c.lt % 1.6), look: [-0.7, 0], t: c.t, seed: 3, marker: { state: 'calm', t: c.t } }));
-      ch += place(480, 990, 1.25, PIP({ expression: 'joyful', pose: 'wave', look: [0.7, 0], t: c.t, marker: { state: 'calm', t: c.t } }));
-      ch += place(960, 1010 - hop, 1.75, HALE({ expression: 'joyful', pose: gesture(HALE_POSES, [[0, poses[(pi + 3) % 4]], [Math.floor(beat) / 2.6, poses[pi]]], c.lt, 0.18), look: [Math.sin(c.lt * 3) * 0.5, -0.2], t: c.t, walk: c.lt * 9, squash: [1 + (hop < 4 ? 0.06 : 0), 1 - (hop < 4 ? 0.06 : 0)], marker: { state: 'calm', t: c.t } }));
-      ch += notes(c.t, 1100, 520);
-      return street(c, camK([{ t: 0, y: 560, z: 1.35 }, { t: c.d, y: 580, z: 1.05 }], c.lt, { rot: Math.sin(c.lt * Math.PI * 1.3) * 2 }), { dawn: 0.7, lit: 0.9 }, ch)
-        + listCard({ lt: 9 }, ['DANCE IN PUBLIC', 'DESSERT FIRST', 'PHONE DOWN'], [0, 9e9, 9e9]).replace('translate(1340,520) rotate(4)', 'translate(1700,250) rotate(6) scale(0.35)');
-    }, hud: c => hud(c, { clock: clk(4, 22), ...HR(4) }) },
-  { from: 'L30', sfx: [],
-    draw: c => {
-      const bites = Math.min(3, Math.floor(c.lt / 1.1));
-      let ch = place(960, 1020, 2.2, PIP({ expression: bites % 2 ? 'joyful' : 'awe', pose: 'idle', look: [0.3, 0.4], bounce: Math.abs(Math.sin(c.lt * 5)) * 0.6, t: c.t, squash: take(c.lt % 1.1, 0.05, 0.8), marker: { state: 'calm', label: ['BREAKFAST', 'LUNCH', '2ND BREAKFAST', '2ND BREAKFAST'][bites], t: c.t } }));
-      ch += cake(1260, 1000, 1.4, bites / 3);
-      return street(c, camK([{ t: 0, x: 1150, y: 640, z: 1.4 }, { t: c.d, x: 1060, y: 580, z: 1.12 }], c.lt), { dawn: 0.72, lit: 0.9 }, ch)
-        + listCard({ lt: 9 }, ['DANCE IN PUBLIC', 'DESSERT FIRST', 'PHONE DOWN'], [0, 0, 9e9]).replace('translate(1340,520) rotate(4)', 'translate(1700,250) rotate(6) scale(0.35)');
-    }, hud: c => hud(c, { clock: clk(4, 40), ...HR(4) }) },
-  { from: 'L31', sfx: [],
-    draw: c => {
-      const down = c.lt > 1.0;
-      let ch = place(960, 1080, 2.1, YOU({ ...E(c, [[0, 'neutral'], [1.0, 'joyful']]), pose: gesture(YOU_POSES, [[0, 'phone'], [1.0, 'idle']], c.lt, 0.5), look: down ? [0, -0.5] : [0.3, 0.3], t: c.t, squash: take(c.lt, 1.0, 0.5), rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, icon: 'heart', t: c.t } }));
-      ch += !down ? phoneInHand(960, 1080, 2.1) : `<g transform="translate(${1240},${lerp(820, 1050, ease.in(seg(c.lt, 1.0, 1.4)))}) rotate(-80)"><rect x="-26" y="-50" width="52" height="100" rx="10" fill="${PAL.ink}"/><rect x="-20" y="-42" width="40" height="80" rx="5" fill="#1B1845"/></g>`;
-      return street(c, camK([{ t: 0, y: 480, z: 1.5 }, { t: c.d, y: 430, z: 1.25 }], c.lt), { dawn: 0.75, lit: 0.6 }, ch)
-        + listCard({ lt: 9 }, ['DANCE IN PUBLIC', 'DESSERT FIRST', 'PHONE DOWN'], [0, 0, down ? 0 : 9e9]).replace('translate(1340,520) rotate(4)', 'translate(1700,250) rotate(6) scale(0.35)');
-    }, hud: c => hud(c, { clock: clk(4, 55), ...HR(4) }) },
+    hud: Hd(clk(4, 14), 4) },
+  { from: 'L28', w: 6, transType: 'zoom', captionY: 1036,                                          // "…one day." — close on the list
+    draw: c => street(c, { z: 1.0 }, { dawn: 0.65, lit: 0.9 }, '') + `<g transform="translate(960,540) scale(${lerp(1.5, 1.7, c.p)}) translate(-1340,-520)">${listCard({ lt: 9 }, ['DANCE IN PUBLIC', 'DESSERT FIRST', 'PHONE DOWN'], [9e9, 9e9, 9e9])}</g>` + `<g transform="translate(${lerp(760, 1220, seg(c.lt, 0.1, c.d))},${590 + Math.sin(c.t * 18) * 6}) rotate(35)"><rect x="-10" y="-120" width="20" height="160" rx="6" fill="${PAL.mustard}" stroke="${PAL.ink}" stroke-width="5"/><path d="M-10 40 L0 70 L10 40Z" fill="${PAL.ink}"/></g>`,
+    hud: Hd(clk(4, 15), 4) },
+  { from: 'L29', transType: 'whip',                                                                 // "Mr. Hale dances in the street."
+    draw: c => { const beat = c.t * 2.6, pi = Math.floor(beat) % 4, hop = Math.abs(Math.sin(beat * Math.PI)) * 26, poses = ['wave', 'pointing', 'handsOnHead', 'carry'];
+      let ch = crowd([[700, 880, 0.85, 12, { expression: 'joyful', pose: 'present', t: c.t, hop: Math.abs(Math.sin(beat * Math.PI + 1)) * 10 }], [1250, 880, 0.85, 13, { expression: 'joyful', pose: Math.floor(beat) % 2 ? 'shrug' : 'pointing', t: c.t }], [1720, 925, 1.0, 2, { expression: 'joyful', pose: Math.floor(beat) % 2 ? 'shrug' : 'idle', t: c.t }], [250, 920, 1.0, 7, { expression: 'joyful', pose: 'explain', t: c.t }]], { far: true });
+      ch += place(960, 1010 - hop, 1.75, HALE({ expression: 'joyful', pose: gesture(HALE_POSES, [[0, poses[(pi + 3) % 4]], [Math.floor(beat) / 2.6 - (c.t - c.lt), poses[pi]]], c.lt, 0.18), walk: c.t * 9, t: c.t, lean: Math.sin(beat * Math.PI) * 6, squash: hop < 4 ? [1.06, 0.94] : [1, 1], marker: { state: 'calm', t: c.t } })) + notes(c.t, 1100, 520);
+      return street(c, camK([{ t: 0, y: 560, z: 1.35 }, { t: c.d, y: 580, z: 1.05 }], c.lt, { rot: Math.sin(c.lt * Math.PI * 1.3) * 2 }), { dawn: 0.7, lit: 0.9 }, ch); },
+    hud: Hd(clk(4, 22), 4) },
+  { from: 'L29', w: 6, transType: 'cut',                                                             // "Badly."
+    draw: c => street(c, camK([{ t: 0, x: 960, y: 560, z: 1.6 }, { t: c.d, x: 960, y: 600, z: 1.7 }], c.lt, { rot: -6 }), { dawn: 0.7, lit: 0.9 }, place(960, 1010, 1.75, HALE({ expression: 'shocked', pose: 'handsOnHead', lean: lerp(0, 18, ease.out(seg(c.lt, 0, 0.4))), t: c.t, squash: take(c.lt, 0.05, 1.4), marker: false })) + bigText('BADLY.', c.lt, 260, 110, PAL.coral)),
+    hud: Hd(clk(4, 23), 4) },
+  { from: 'L29', w: 7, transType: 'cut',                                                             // "On purpose." — Hale winks at camera
+    draw: c => street(c, camK([{ t: 0, x: 980, y: 610, z: 2.1 }, { t: c.d, x: 980, y: 600, z: 2.3 }], c.lt), { dawn: 0.7, lit: 0.9 }, place(960, 1010, 1.75, HALE({ expression: 'smug', pose: 'wave', look: [0, 0], t: c.t, nod: nod(c.t, 2), marker: false }))),
+    hud: Hd(clk(4, 24), 4) },
+  { from: 'L30', transType: 'whipL', sfx: [],                                                        // "Pip eats dessert for breakfast."
+    draw: c => street(c, camK([{ t: 0, x: 1150, y: 640, z: 1.4 }, { t: c.d, x: 1060, y: 580, z: 1.2 }], c.lt), { dawn: 0.72, lit: 0.9 }, place(960, 1020, 2.2, PIP({ expression: 'awe', pose: 'idle', look: [0.3, 0.4], t: c.t, bounce: Math.abs(Math.sin(c.lt * 5)) * 0.5, marker: { state: 'calm', label: 'BREAKFAST', t: c.t } })) + cake(1260, 1000, 1.4, 0)),
+    hud: Hd(clk(4, 30), 4) },
+  { from: 'L30', w: 5, transType: 'cut',                                                             // "Then for lunch."
+    draw: c => street(c, camK([{ t: 0, x: 1100, y: 600, z: 1.6 }, { t: c.d, x: 1060, y: 600, z: 1.5 }], c.lt), { dawn: 0.76, lit: 0.9 }, place(960, 1020, 2.2, PIP({ expression: 'joyful', pose: 'idle', look: [0.3, 0.4], t: c.t, squash: take(c.lt, 0.1, 0.8), bounce: Math.abs(Math.sin(c.lt * 6)) * 0.6, marker: { state: 'calm', label: 'LUNCH', t: c.t } })) + cake(1260, 1000, 1.4, 1 / 3)),
+    hud: Hd(clk(4, 36), 4) },
+  { from: 'L30', w: 8, transType: 'cut',                                                             // "Then for second breakfast."
+    draw: c => street(c, camK([{ t: 0, x: 1060, y: 540, z: 1.3, e: 'snap' }, { t: c.d, x: 1060, y: 560, z: 1.2 }], c.lt), { dawn: 0.8, lit: 0.9 }, place(960, 1020, 2.2, PIP({ expression: 'joyful', pose: 'handsOnHead', look: [0, -0.2], t: c.t, squash: take(c.lt, 0.1, 1.2), bounce: Math.abs(Math.sin(c.lt * 7)), marker: { state: 'calm', label: '2ND BREAKFAST', t: c.t } })) + cake(1260, 1000, 1.4, 1)),
+    hud: Hd(clk(4, 40), 4) },
+  { from: 'L31', transType: 'iris',                                                                  // "And you? You put your phone down."
+    draw: c => cam(tableTop({ t: c.t, down: ease.inOut(seg(c.lt, c.w('L31', 3) - 0.1, c.d - 0.2)) }), camK([{ t: 0, z: 1.15, y: 500 }, { t: c.d, z: 1.0, y: 560 }], c.lt)) + vig,
+    hud: Hd(clk(4, 50), 4) },
+  { from: 'L31', w: 7, transType: 'zoomOut', sfx: [],                                                // "For the first time in years."
+    draw: c => street(c, camK([{ t: 0, y: 480, z: 1.6 }, { t: c.d, y: 430, z: 1.25 }], c.lt), { dawn: 0.75, lit: 0.6 }, place(960, 1080, 2.1, YOU({ expression: 'joyful', pose: gesture(YOU_POSES, [[0, 'idle'], [0.6, 'shrug']], c.lt, 0.5), look: [0, -0.5], t: c.t, lean: -4, rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, icon: 'heart', t: c.t } }))),
+    hud: Hd(clk(4, 55), 4) },
 
-  /* =================== HOUR 5 — THE SHOPS =================== */
+  /* ======================= HOUR 5 — THE SHOPS ======================= */
   chapter(5),
-  { from: 'L32', sfx: [],
-    draw: c => {
-      let w = setShop({ t: c.t, empty: 0.3 });
-      w += crowd([[260, 980, 1.15, 1, { expression: 'joyful', pose: 'present', t: c.t }], [1700, 985, 1.15, 9, { expression: 'smug', pose: 'wave', t: c.t }], [760, 930, 0.95, 5, { expression: 'joyful', t: c.t }], [1200, 930, 0.95, 12, { expression: 'awe', t: c.t }]], { far: true });
-      w += place(560, 1000, 1.35, extra(EXTRAS[2], { expression: 'joyful', pose: gesture(YOU_POSES, [[0, 'idle'], [0.5, 'pointing']], c.lt), look: [0.7, -0.3], t: c.t, seed: 5, marker: { state: 'calm', t: c.t } }));
-      w += place(1400, 1000, 1.4, HALE({ expression: 'smug', pose: 'wave', look: [-0.6, 0], t: c.t, marker: { state: 'calm', t: c.t } }));
-      w += place(960, 1040, 1.75, YOU({ ...E(c, [[0, 'awe'], [1.4, 'smug']]), pose: gesture(YOU_POSES, [[0, 'idle'], [1.4, 'shrug']], c.lt), t: c.t, squash: take(c.lt, 1.4, 0.6), marker: { state: 'calm', color: PAL.coral, label: '$0', labelColor: PAL.coral, t: c.t } }));
-      return cam(w, camK([{ t: 0, x: 700, y: 500, z: 1.3 }, { t: c.d, x: 1050, y: 540, z: 1.05 }], c.lt)) + vig;
-    }, hud: c => hud(c, { clock: clk(5, 13), ...HR(5) }) },
-  { from: 'L33', sfx: [], captionY: 1050,
+  { from: 'L32', transType: 'cut',                                                                   // "The shops are still open,"
+    draw: c => { let w = setShop({ t: c.t, empty: 0.3 }) + crowd([[260, 980, 1.15, 1, { expression: 'joyful', pose: fidget(VALE_POSES, c.t, 1), t: c.t }], [1700, 985, 1.15, 9, { expression: 'smug', pose: 'wave', t: c.t }], [760, 930, 0.95, 5, { expression: 'joyful', t: c.t, hop: Math.abs(Math.sin(c.t * 6)) * 10 }], [1200, 930, 0.95, 12, { expression: 'awe', t: c.t }]], { far: true });
+      w += place(960, 1040, 1.75, YOU({ expression: 'awe', pose: 'idle', walk: c.lt * 6, t: c.t, marker: { state: 'calm', color: PAL.coral, t: c.t } }));
+      return cam(w, camK([{ t: 0, x: 700, y: 500, z: 1.3 }, { t: c.d, x: 1000, y: 540, z: 1.05 }], c.lt)) + vig; },
+    hud: Hd(clk(5, 13), 5) },
+  { from: 'L32', w: 5, transType: 'whip',                                                            // "but nobody is paying."
+    draw: c => cam(registerScene({ t: c.t, glitch: seg(c.lt, 0.3, 0.9) }), camK([{ t: 0, x: 960, y: 450, z: 1.5 }, { t: c.d, x: 960, y: 450, z: 1.7 }], c.lt)) + vig, hud: Hd(clk(5, 15), 5) },
+  { from: 'L33', transType: 'zoom', captionY: 1036,                                                  // 97% card
     draw: c => cardFact({ lt: c.lt, big: c2 => '~' + Math.round(97 * ease.out(seg(c2, 0.2, 1.4))) + '%', bigY: 330, bigSize: 200, bigColor: PAL.teal, lines: ['OF UK MONEY ISN’T CASH', 'IT’S NUMBERS IN BANK COMPUTERS'], lineSize: 38, source: 'Bank of England, Money creation in the modern economy (2014)', bgInner: '' }) + moneyGrid(c.lt) + lightSweep(c.lt - 1.6, 0.9),
-    hud: c => hud(c, { clock: clk(5, 30), ...HR(5) }) },
-  { from: 'L34', sfx: [],
-    draw: c => {
-      let w = setShop({ t: c.t, empty: 0.4 + c.p * 0.4 });
-      const r = rng(3);
-      for (let i = 0; i < 18; i++) { const x = r() * 1920, sp = 60 + r() * 60, y = ((c.t * sp + r() * 1200) % 1300) - 150;
-        w += `<g transform="translate(${x + Math.sin(c.t + i) * 30},${y}) rotate(${Math.sin(c.t * 2 + i) * 40})"><rect x="-40" y="-20" width="80" height="40" rx="4" fill="#9ED8A0" stroke="${PAL.ink}" stroke-width="3"/>${T(0, 10, '$', 26, PAL.ink)}</g>`; }
-      w += crowd([[420, 980, 1.2, 4, { expression: 'joyful', pose: 'explain', t: c.t }], [1500, 985, 1.2, 0, { expression: 'awe', pose: 'shrug', t: c.t }]]);
-      w += place(960, 1040, 1.9, YOU({ ...E(c, [[0, 'smug'], [c.d * 0.55, 'awe']]), pose: gesture(YOU_POSES, [[0, 'shrug'], [c.d * 0.55, 'idle']], c.lt), look: [0, -0.4], t: c.t, marker: { state: 'calm', color: PAL.coral, label: '$0', labelColor: PAL.coral, t: c.t } }));
-      return cam(w, camK([{ t: 0, y: 560, z: 1.0 }, { t: c.d, y: 470, z: 1.4 }], c.lt)) + vig;
-    }, hud: c => hud(c, { clock: clk(5, 45), ...HR(5) }) },
+    hud: Hd(clk(5, 30), 5) },
+  { from: 'L33', w: 16, transType: 'glitch',                                                      // "It's just numbers inside bank computers."
+    draw: c => { let s = `<rect x="-600" y="-400" width="3120" height="1880" fill="#04140C"/>`; const r = rng(9);
+      for (let i = 0; i < 48; i++) { const x = (i % 24) * 82 + 20, sp = 120 + r() * 200, off = r() * 1300; for (let k = 0; k < 14; k++) { const y = ((c.t * sp + off + k * 46) % 1300) - 100; s += T(x, y, r() < 0.5 ? '0' : '1', 34, '#7CFFB0', { mono: true, weight: 700, op: 0.25 + 0.6 * (k / 14), ls: 0 }); } }
+      return cam(s, camK([{ t: 0, z: 1.2 }, { t: c.d, z: 1.0 }], c.lt)) + `<g transform="translate(960,560)">${T(0, 0, '£ = 0101101', 110, PAL.cream, { mono: true, weight: 700, stroke: '#04140C', sw: 14 })}</g>`; },
+    hud: Hd(clk(5, 32), 5) },
+  { from: 'L34', transType: 'glitch',                                                                // "And today, nobody's checking the numbers."
+    draw: c => cam(registerScene({ t: c.t, glitch: 0.4 }) + crowd([[400, 1000, 1.2, 4, { expression: 'joyful', pose: 'explain', t: c.t, walk: c.lt * 6 }], [1550, 1000, 1.2, 0, { expression: 'smug', pose: 'shrug', t: c.t }]]), camK([{ t: 0, z: 1.2 }, { t: c.d, z: 1.0 }], c.lt)) + vig,
+    hud: Hd(clk(5, 40), 5) },
+  { from: 'L34', w: 6, transType: 'cut',                                                             // "Money just… stopped meaning anything."
+    draw: c => { let w = setShop({ t: c.t, empty: 0.6 }); const r = rng(3);
+      for (let i = 0; i < 22; i++) { const x = r() * 1920, sp = 60 + r() * 60, y = ((c.t * sp + r() * 1200) % 1300) - 150; w += `<g transform="translate(${x + Math.sin(c.t + i) * 30},${y}) rotate(${Math.sin(c.t * 2 + i) * 40})"><rect x="-40" y="-20" width="80" height="40" rx="4" fill="#9ED8A0" stroke="${PAL.ink}" stroke-width="3"/>${T(0, 10, '$', 26, PAL.ink)}</g>`; }
+      w += place(960, 1040, 1.9, YOU({ ...E(c, [[0, 'smug'], [c.d * 0.5, 'awe']]), pose: gesture(YOU_POSES, [[0, 'shrug'], [c.d * 0.5, 'idle']], c.lt), look: [0, -0.4], t: c.t, marker: { state: 'calm', color: PAL.coral, label: '$0', labelColor: PAL.coral, t: c.t } }));
+      return cam(w, camK([{ t: 0, y: 560, z: 1.0 }, { t: c.d, y: 470, z: 1.4 }], c.lt)) + vig; },
+    hud: Hd(clk(5, 45), 5) },
 
-  /* =================== HOUR 6 — THE PARK =================== */
+  /* ======================= HOUR 6 — THE PARK ======================= */
   chapter(6),
-  { from: 'L35', to: 'L36', sfx: [],
-    draw: c => {
-      const k = camK([{ t: 0, x: 600, y: 360, z: 1.3 }, { t: c.d, x: 1250, y: 620, z: 1.1 }], c.lt);
-      return layers(sky({ t: c.t, crack: 1, dawn: 0.6 }) + birds(c.t), setPark({ t: c.t, noSky: true }) + crowd([[820, 900, 0.85, 1, { expression: 'happy', look: [0.3, -0.6], t: c.t }], [980, 905, 0.85, 3, { expression: 'joyful', t: c.t }], [((300 + c.t * 45) % 1900), 960, 1.0, 5, { expression: 'joyful', walk: c.t * 7, t: c.t }], [1350, 850, 0.75, 12, { expression: 'awe', look: [0, -0.9], t: c.t }]]) + place(1720, 990, 1.0, GUST({ expression: c.lt > c.at('L36') ? 'joyful' : 'neutral', angle: 20 + Math.sin(c.t) * 10, flutter: 0.4, t: c.t })), k, 0.4);
-    }, hud: c => hud(c, { clock: clk(6, 13), ...HR(6) }) },
-  { from: 'L37', sfx: [],
-    draw: c => {
-      const k = camK([{ t: 0, x: 910, y: 600, z: 1.7 }, { t: c.d, x: 910, y: 360, z: 1.15 }], c.lt);
-      return layers(sky({ t: c.t, crack: 1, dawn: 0.62 }) + birds(c.t), setPark({ t: c.t, noSky: true }) + crowd([[560, 860, 0.8, 6, { expression: 'awe', look: [0, -0.95], t: c.t }], [1300, 850, 0.75, 9, { expression: 'awe', look: [0, -0.95], t: c.t }], [1500, 860, 0.8, 1, { expression: 'neutral', look: [0, -0.95], t: c.t }]], { far: true }) + place(910, 900, 1.5, YOU({ ...E(c, [[0, 'neutral'], [1.5, 'awe']]), pose: 'idle', look: [0.2, -0.95], t: c.t, rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, t: c.t } })), k, 0.4) + vig;
-    }, hud: c => hud(c, { clock: clk(6, 40), ...HR(6) }) },
+  { from: 'L35', transType: 'cut',                                                                   // "Out in the park, the birds are still singing."
+    draw: c => cam(birdsBranch({ t: c.t }), camK([{ t: 0, x: 800, y: 520, z: 1.35 }, { t: c.d, x: 1100, y: 520, z: 1.2 }], c.lt)), hud: Hd(clk(6, 13), 6) },
+  { from: 'L35', w: 9, transType: 'whip',                                                            // "The tide still comes in."
+    draw: c => cam(setBeach({ t: c.t }) + crowd([[700, 960, 0.9, 10, { expression: 'joyful', pose: 'wave', t: c.t, hop: Math.abs(Math.sin(c.t * 4)) * 14 }], [1300, 950, 0.9, 1, { expression: 'awe', look: lookUp, t: c.t }]], { far: true }), camK([{ t: 0, x: 900, y: 600, z: 1.2 }, { t: c.d, x: 1050, y: 600, z: 1.1 }], c.lt)),
+    hud: Hd(clk(6, 18), 6) },
+  { from: 'L35', w: 14, transType: 'cut',                                                            // "The trees don't know."
+    draw: c => layers(sky({ t: c.t, crack: 1, dawn: 0.6 }) + birds(c.t), setPark({ t: c.t, noSky: true }) + crowd([[820, 900, 0.85, 1, { expression: 'happy', look: [0.3, -0.6], t: c.t }], [980, 905, 0.85, 3, { expression: 'joyful', t: c.t, nod: nod(c.t, 2) }], [((300 + c.t * 45) % 1900), 960, 1.0, 5, { expression: 'joyful', walk: c.t * 7, t: c.t }]]), camK([{ t: 0, x: 420, y: 480, z: 1.5 }, { t: c.d, x: 700, y: 560, z: 1.2 }], c.lt), 0.4),
+    hud: Hd(clk(6, 20), 6) },
+  { from: 'L36', transType: 'zoomOut', sfx: [],                                                       // "For the rest of the planet, it's just… a Tuesday."
+    draw: c => cam(earthSpace({ t: c.t }), camK([{ t: 0, z: 1.5 }, { t: c.d, z: 1.0 }], c.lt)) + `<g opacity="${seg(c.lt, c.w('L36', 8), c.w('L36', 8) + 0.3)}">${bigText('TUESDAY.', c.lt - c.w('L36', 8), 950, 80, PAL.mustard)}</g>`,
+    hud: Hd(clk(6, 30), 6) },
+  { from: 'L36', w: 8, transType: 'cut', sfx: [],                                                    // "…a Tuesday." — the calendar page
+    draw: c => `<rect x="-600" y="-400" width="3120" height="1880" fill="#2B2660"/>` + cam(`<g transform="translate(960,560) rotate(${-3 + Math.sin(c.t) * 1.5})"><rect x="-300" y="-330" width="600" height="660" rx="24" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="10"/><rect x="-300" y="-330" width="600" height="150" rx="24" fill="${PAL.coral}" stroke="${PAL.ink}" stroke-width="10"/>${T(0, -232, 'TUESDAY', 70, PAL.cream, { ls: 8 })}${T(0, 120, '14', 300, PAL.ink)}${T(0, 250, 'NOTHING PLANNED', 30, PAL.ink, { ls: 6, op: 0.6 })}</g>`, camK([{ t: 0, z: 1.25 }, { t: c.d, z: 1.0 }], c.lt)),
+    hud: Hd(clk(6, 31), 6) },
+  { from: 'L37', transType: 'dip',                                                                   // "And you realise you've never actually sat and watched the sky…"
+    draw: c => layers(sky({ t: c.t, crack: 1, dawn: 0.62 }) + birds(c.t), setPark({ t: c.t, noSky: true }) + crowd([[560, 860, 0.8, 6, { expression: 'awe', look: lookUp, t: c.t }], [1300, 850, 0.75, 9, { expression: 'awe', look: lookUp, t: c.t }]], { far: true }) + place(910, 900, 1.5, YOU({ ...E(c, [[0, 'neutral'], [1.2, 'awe']]), pose: 'idle', look: lookUp, t: c.t, rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, t: c.t } })), camK([{ t: 0, x: 910, y: 600, z: 1.7 }, { t: c.d, x: 910, y: 360, z: 1.15 }], c.lt), 0.4) + vig,
+    hud: Hd(clk(6, 40), 6) },
 
-  /* =================== HOUR 7 — THE CALL =================== */
+  /* ======================= HOUR 7 — THE CALL ======================= */
   chapter(7),
-  { from: 'L38', sfx: [[1.6, 'ring', 0.7]],
-    draw: c => street(c, camK([{ t: 0, y: 520, z: 1.1 }, { t: c.d, y: 440, z: 1.45 }], c.lt), { dawn: 0.75, lit: 0.4 },
-      place(960, 1080, 2.1, YOU({ ...E(c, [[0, 'sad'], [c.d * 0.6, 'heartbroken']]), pose: gesture(YOU_POSES, [[0, 'idle'], [c.d * 0.5, 'phone']], c.lt, 0.5), look: [-0.3, 0.2], t: c.t, rimLightColor: RIM, marker: { state: 'alert', icon: 'bang', label: '9%', t: c.t } })) + (c.lt > c.d * 0.6 ? phoneInHand(960, 1080, 2.1) : '')),
-    hud: c => hud(c, { clock: clk(7, 13), ...HR(7) }) },
-  { from: 'L39', to: 'L40', sfx: [], captionY: 1050,
-    draw: c => {
-      const q = c.at('L40') + 1.4;
-      return cardFact({ lt: c.lt, lines: c.lt < q ? ['THE MOST COMMON REGRET', 'OF THE DYING'] : ['THE MOST COMMON REGRET OF THE DYING'], lineSize: c.lt < q ? 56 : 36, bigY: c.lt < q ? 420 : 380,
-        big: c.lt < q ? '' : '“I WISH I’D HAD THE COURAGE.”', bigSize: 96, bigColor: PAL.cream, source: 'Bronnie Ware, The Top Five Regrets of the Dying' }) + (c.lt > q ? underline(960, 410, 900, c.lt - q, PAL.mustard, 0.8) : '');
-    }, hud: c => hud(c, { clock: clk(7, 20), ...HR(7) }) },
-  { from: 'L41', cutSfx: false, sfx: [],
-    draw: c => street(c, camK([{ t: 0, x: 990, y: 440, z: 1.6 }, { t: c.d, x: 990, y: 400, z: 2.0 }], c.lt), { dawn: 0.8, lit: 0.4 },
-      place(960, 1080, 2.1, YOU({ ...E(c, [[0, 'crying'], [1.3, 'tearsHappy']]), pose: 'phone', look: [0, 0.1], t: c.t, rimLightColor: RIM, marker: { state: 'calm', icon: 'heart', color: PAL.coral, t: c.t } })) + phoneInHand(960, 1080, 2.1)),
-    hud: c => hud(c, { clock: clk(7, 31), ...HR(7) }), trans: c => dip(c.lt, c.d, 0.4, 0.01) },
+  { from: 'L38', transType: 'cut',                                                                   // "Your battery is at nine percent."
+    draw: c => `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + cam(`<g transform="translate(960,540) scale(${3 + 0.03 * Math.sin(c.t * 5)})"><rect x="-120" y="-50" width="220" height="100" rx="18" fill="none" stroke="${PAL.cream}" stroke-width="10"/><rect x="104" y="-20" width="20" height="40" rx="6" fill="${PAL.cream}"/><rect x="-106" y="-36" width="${192 * 0.09}" height="72" rx="8" fill="${PAL.rimRed}" opacity="${0.5 + 0.5 * (Math.floor(c.t * 2) % 2)}"/>${T(0, 140, '9%', 60, PAL.rimRed, { weight: 900 })}</g>`, camK([{ t: 0, z: 1.1 }, { t: c.d, z: 1.0 }], c.lt)),
+    hud: Hd(clk(7, 13), 7) },
+  { from: 'L38', w: 6, transType: 'cut', sfx: [[0.8, 'ring', 0.6]],                                  // "And you finally make the call."
+    draw: c => `<g filter="url(#blur14)">${setStreet({ t: c.t, crack: 1, dawn: 0.75 })}</g>` + cam(phoneProp(960, 560, 1.2, { lt: c.lt, state: 'call', name: 'MUM', clock: '12:13', battery: 0.09 }), camK([{ t: 0, z: 1.2 }, { t: c.d, z: 1.0 }], c.lt)) + vig,
+    hud: Hd(clk(7, 14), 7) },
+  { from: 'L38', w: 9, transType: 'cut',                                                               // "make the call."
+    draw: c => street(c, camK([{ t: 0, y: 470, z: 1.4 }, { t: c.d, y: 440, z: 1.7 }], c.lt), { dawn: 0.75, lit: 0.4 }, place(960, 1080, 2.1, YOU({ ...E(c, [[0, 'sad'], [c.d * 0.6, 'heartbroken']]), pose: 'phone', look: [-0.3, 0.2], t: c.t, rimLightColor: RIM, marker: { state: 'alert', icon: 'bang', label: '9%', t: c.t } })) + phoneInHand(960, 1080, 2.1)),
+    hud: Hd(clk(7, 15), 7) },
+  { from: 'L39', transType: 'iris',                                                                  // "A palliative carer who sat with dying patients for years…"
+    draw: c => cam(hospitalRoom({ t: c.t }) + place(1180, 1000, 1.45, person(1, { expression: 'sad', pose: 'present', look: [-0.8, 0.3], t: c.t, nod: nod(c.t, 1.5) })), camK([{ t: 0, x: 760, y: 560, z: 1.3 }, { t: c.d, x: 900, y: 600, z: 1.1 }], c.lt)) + vig,
+    hud: Hd(clk(7, 17), 7) },
+  { from: 'L39', w: 10, transType: 'cut', captionY: 1036,                                            // "…wrote down the regret she heard most."
+    draw: c => cardFact({ lt: c.lt, lines: ['THE MOST COMMON REGRET', 'OF THE DYING'], lineSize: 56, bigY: 420, big: '', source: 'Bronnie Ware, The Top Five Regrets of the Dying' }),
+    hud: Hd(clk(7, 19), 7) },
+  { from: 'L40', transType: 'cut', captionY: 1036,                                                   // "It wasn't money. It wasn't work."
+    draw: c => { const w5 = c.w('L40', 3); let s = `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + contoursBg(c.t);
+      s += `<g transform="translate(560,520)" opacity="${1 - seg(c.lt, w5 + 1.4, w5 + 1.8) * 0.6}">${T(0, 40, '$', 260, PAL.mustard, { stroke: PAL.ink, sw: 12 })}</g>` + (c.lt > 0.8 ? xMark(560, 470, c.lt - 0.8) : '');
+      if (c.lt > w5) s += `<g transform="translate(1360,520)">${T(0, 40, 'WORK', 120, PAL.cream, { stroke: PAL.ink, sw: 12 })}</g>` + (c.lt > w5 + 0.6 ? xMark(1360, 480, c.lt - w5 - 0.6) : '');
+      return s; },
+    hud: Hd(clk(7, 20), 7) },
+  { from: 'L40', w: 6, transType: 'dip', captionY: 1036,                                              // "It was: I wish I'd had the courage."
+    draw: c => cardFact({ lt: c.lt + 0.5, lines: ['THE MOST COMMON REGRET OF THE DYING'], lineSize: 36, bigY: 380, big: c.lt > c.w('L40', 8) ? '“I WISH I’D HAD THE COURAGE.”' : '', bigSize: 96, bigColor: PAL.cream, source: 'Bronnie Ware, The Top Five Regrets of the Dying' }) + (c.lt > c.w('L40', 8) ? underline(960, 410, 900, c.lt - c.w('L40', 8), PAL.mustard, 0.8) : ''),
+    hud: Hd(clk(7, 21), 7) },
+  { from: 'L41', cutSfx: false, transType: 'cut',                                                    // "So you say it."
+    draw: c => street(c, camK([{ t: 0, x: 990, y: 440, z: 1.7 }, { t: c.d, x: 990, y: 400, z: 2.1 }], c.lt), { dawn: 0.8, lit: 0.4 }, place(960, 1080, 2.1, YOU({ ...E(c, [[0, 'crying'], [1.3, 'tearsHappy']]), pose: 'phone', look: [0, 0.1], t: c.t, rimLightColor: RIM, marker: { state: 'calm', icon: 'heart', color: PAL.coral, t: c.t } })) + phoneInHand(960, 1080, 2.1)),
+    hud: Hd(clk(7, 31), 7), trans: c => dip(c.lt, c.d, 0.4, 0.01) },
 
-  /* =================== HOUR 8 — THE TEA =================== */
+  /* ======================= HOUR 8 — THE TEA ======================= */
   chapter(8),
-  { from: 'L42', to: 'L44', sfx: [],
-    draw: c => {
-      const keep = c.at('L44');
-      let ch = crowd([[300, 900, 0.9, 4, { expression: 'happy', pose: 'present', t: c.t }], [1600, 905, 0.95, 0, { expression: 'happy', look: [-0.5, 0], t: c.t }], [1800, 900, 0.9, 10, { expression: 'joyful', t: c.t }]], { far: true }) + chairProp(700, 960, 1.4, PAL.coral) + chairProp(1230, 960, 1.4, PAL.mustard);
-      ch += place(720, 1000, 1.7, HALE({ ...E(c, [[0, 'happy'], [c.at('L43'), 'neutral'], [keep, 'tearsHappy']]), pose: gesture(HALE_POSES, [[0, 'carry'], [c.at('L43'), 'wave'], [keep - 0.3, 'carry']], c.lt), look: [0.7, 0], t: c.t, rimLightColor: RIM, marker: { state: 'calm', label: '81', t: c.t } }));
-      if (c.lt < c.at('L43') || c.lt > keep - 0.3) ch += teapot(760, 1000 - 200, 1.3, c.t * 20);
-      ch += place(1220, 1010, 1.75, YOU({ ...E(c, [[0, 'happy'], [c.at('L43'), 'neutral'], [keep, 'tearsHappy']]), pose: 'idle', look: [-0.8, 0], t: c.t, seed: 1, rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, t: c.t } }));
-      ch += cup(1170, 790, 1.6);
-      if (c.lt > keep) ch += bubble(540, 420, 'THE PEOPLE.', { lt: c.lt - keep, size: 40, tail: 60 });
-      return street(c, camK([{ t: 0, x: 960, y: 600, z: 1.05 }, { t: c.at('L43'), x: 820, y: 520, z: 1.45 }, { t: keep, x: 960, y: 560, z: 1.2 }, { t: c.d, x: 960, y: 540, z: 1.32 }], c.lt), { dawn: 0.85, lit: 1 }, ch);
-    }, hud: c => hud(c, { clock: clk(8, 13), ...HR(8) }) },
-  { from: 'L45', to: 'L46', sfx: [], captionY: 1050,
-    draw: c => cardFact({ lt: c.lt, big: c.lt > c.at('L46') ? 'RELATIONSHIPS > MONEY' : 'SINCE 1938', bigY: 330, bigSize: c.lt > c.at('L46') ? 110 : 170, bigColor: PAL.mustard,
-      lines: c.lt > c.at('L46') ? ['THE BIGGEST PREDICTOR OF A HAPPY, HEALTHY LIFE'] : ['HARVARD HAS FOLLOWED THE SAME LIVES', 'FOR MORE THAN 85 YEARS'], lineSize: 38, source: 'Harvard Study of Adult Development', sourceY: 540,
-      bgInner: (() => { let s = ''; for (let i = 0; i < 7; i++) s += place(420 + i * 180, 990, 0.62, YOU({ style: { hoodie: [PAL.cream, PAL.mustard, PAL.teal, '#6B5CA5'][i % 4], beanie: [PAL.indigo, PAL.teal, '#6B5CA5', PAL.mustard][i % 4], skin: [SKIN.a, SKIN.c, SKIN.e, SKIN.b, SKIN.d][i % 5] }, expression: c.lt > c.at('L46') ? 'joyful' : 'happy', pose: i % 3 ? 'idle' : 'shrug', t: c.t + i, seed: i, marker: { state: 'calm', icon: 'heart', color: PAL.coral, t: c.t + i } })); return s; })() }) + lightSweep(c.lt - c.at('L46'), 0.9),
-    hud: c => hud(c, { clock: clk(8, 40), ...HR(8) }) },
+  { from: 'L42', transType: 'cut',                                                                    // "Back on the street, Mr. Hale pours you the last cup of tea."
+    draw: c => cam(pourScene({ t: c.t, fill: ease.inOut(seg(c.lt, 0.5, c.d)) }), camK([{ t: 0, x: 980, y: 600, z: 1.25 }, { t: c.d, x: 920, y: 540, z: 1.05 }], c.lt)) + vig, hud: Hd(clk(8, 13), 8) },
+  { from: 'L43', transType: 'whip',                                                                   // "He's eighty-one. And he tells you what he'd keep…"
+    draw: c => { let ch = crowd([[300, 900, 0.9, 4, { expression: 'happy', pose: 'present', t: c.t }], [1600, 905, 0.95, 0, { expression: 'happy', look: [-0.5, 0], t: c.t }], [1800, 900, 0.9, 10, { expression: 'joyful', t: c.t }]], { far: true }) + chairProp(700, 960, 1.4, PAL.coral) + chairProp(1230, 960, 1.4, PAL.mustard);
+      ch += place(720, 1000, 1.7, HALE({ expression: 'neutral', pose: fidget(HALE_POSES, c.t, 1, ['idle', 'wave', 'pointing']), nod: nod(c.t, 4), look: [0.7, 0], t: c.t, rimLightColor: RIM, marker: { state: 'calm', label: '81', t: c.t } }));
+      ch += place(1220, 1010, 1.75, YOU({ expression: 'neutral', pose: 'idle', look: [-0.8, 0], t: c.t, seed: 1, rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, t: c.t } })) + cup(1170, 790, 1.6);
+      return street(c, camK([{ t: 0, x: 960, y: 600, z: 1.05 }, { t: c.d, x: 800, y: 520, z: 1.45 }], c.lt), { dawn: 0.85, lit: 1 }, ch); },
+    hud: Hd(clk(8, 20), 8) },
+  { from: 'L43', w: 4, transType: 'cut',                                                             // "…he tells you what he'd keep…" — close on Mr. Hale
+    draw: c => street(c, camK([{ t: 0, x: 740, y: 600, z: 2.1 }, { t: c.d, x: 740, y: 590, z: 2.3 }], c.lt), { dawn: 0.85, lit: 1 }, chairProp(700, 960, 1.4, PAL.coral) + place(720, 1000, 1.7, HALE({ expression: 'tearsHappy', pose: fidget(HALE_POSES, c.t, 4, ['idle', 'wave']), nod: nod(c.t, 4), look: [0.5, 0], t: c.t, rimLightColor: RIM, marker: false }))),
+    hud: Hd(clk(8, 22), 8) },
+  { from: 'L44', transType: 'cut',                                                                    // "Not the house."
+    draw: c => `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + cam(`<g transform="translate(960,620)"><rect x="-300" y="-220" width="600" height="420" fill="#3A3577" stroke="${PAL.ink}" stroke-width="10"/><path d="M-360 -220 L0 -470 L360 -220Z" fill="#2A2770" stroke="${PAL.ink}" stroke-width="10" stroke-linejoin="round"/><rect x="-220" y="-140" width="140" height="120" fill="${PAL.mustard}" stroke="${PAL.ink}" stroke-width="8"/><rect x="80" y="-140" width="140" height="120" fill="${PAL.mustard}" stroke="${PAL.ink}" stroke-width="8"/><rect x="-60" y="40" width="120" height="160" fill="#7A2E2A" stroke="${PAL.ink}" stroke-width="8"/></g>`, camK([{ t: 0, z: 1.0 }, { t: c.d, z: 1.12 }], c.lt)) + xMark(960, 540, c.lt - 0.4),
+    hud: Hd(clk(8, 25), 8) },
+  { from: 'L44', w: 3, transType: 'cut',                                                              // "Not the money."
+    draw: c => `<rect width="1920" height="1080" fill="${PAL.deep}"/>` + (() => { let s = ''; for (let i = 0; i < 6; i++) s += `<g transform="translate(${760 + i * 70},${640 - i * 26}) rotate(${-6 + i * 3})"><rect x="-140" y="-60" width="280" height="120" rx="8" fill="#9ED8A0" stroke="${PAL.ink}" stroke-width="5"/>${T(0, 22, '$', 60, PAL.ink)}</g>`; return cam(s, camK([{ t: 0, z: 1.2 }, { t: c.d, z: 1.35 }], c.lt)); })() + xMark(960, 540, c.lt - 0.4),
+    hud: Hd(clk(8, 26), 8) },
+  { from: 'L44', w: 6, transType: 'zoomOut',                                                          // "The people." — the neighbours, warm
+    draw: c => street(c, camK([{ t: 0, y: 560, z: 1.35 }, { t: c.d, y: 560, z: 1.0 }], c.lt), { dawn: 0.88, lit: 1 },
+      crowd([[220, 930, 1.05, 1, { expression: 'joyful', pose: 'wave', t: c.t }], [460, 935, 1.05, 5, { expression: 'joyful', hop: Math.abs(Math.sin(c.t * 7)) * 14, t: c.t }], [1460, 935, 1.05, 9, { expression: 'tearsHappy', t: c.t }], [1700, 930, 1.05, 12, { expression: 'joyful', pose: 'present', t: c.t }]])
+      + place(760, 1000, 1.7, HALE({ expression: 'tearsHappy', pose: 'wave', t: c.t, rimLightColor: RIM, marker: { state: 'calm', label: '81', t: c.t } })) + place(1170, 1010, 1.75, YOU({ expression: 'tearsHappy', pose: 'idle', look: [-0.6, 0], t: c.t, rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, t: c.t } }))
+      + bubble(560, 420, 'THE PEOPLE.', { lt: c.lt, size: 40, tail: 60 })),
+    hud: Hd(clk(8, 27), 8) },
+  { from: 'L45', transType: 'cut',                                                                     // "He's not just being sentimental."
+    draw: c => street(c, camK([{ t: 0, x: 760, y: 610, z: 1.9 }, { t: c.d, x: 760, y: 600, z: 2.1 }], c.lt), { dawn: 0.88, lit: 1 }, place(760, 1000, 1.7, HALE({ expression: 'smug', pose: 'pointing', nod: nod(c.t, 3), look: [0, 0], t: c.t, rimLightColor: RIM, marker: false }))),
+    hud: Hd(clk(8, 34), 8) },
+  { from: 'L45', w: 5, transType: 'zoom', captionY: 1036,                                                   // Harvard since 1938
+    draw: c => cardFact({ lt: c.lt, big: 'SINCE 1938', bigY: 330, bigSize: 170, bigColor: PAL.mustard, lines: ['HARVARD HAS FOLLOWED THE SAME LIVES', 'FOR MORE THAN 85 YEARS'], lineSize: 38, source: 'Harvard Study of Adult Development', sourceY: 540 }),
+    hud: Hd(clk(8, 35), 8) },
+  { from: 'L46', transType: 'whipUp', captionY: 1036,                                                 // biggest finding
+    draw: c => cardFact({ lt: c.lt, big: 'RELATIONSHIPS > MONEY', bigY: 330, bigSize: 110, bigColor: PAL.mustard, lines: ['THE BIGGEST PREDICTOR OF A HAPPY, HEALTHY LIFE'], lineSize: 38, source: 'Harvard Study of Adult Development', sourceY: 520,
+      bgInner: (() => { let s = ''; for (let i = 0; i < 7; i++) s += place(420 + i * 180, 990, 0.62, person(i * 2, { expression: 'joyful', pose: i % 3 ? 'idle' : 'wave', t: c.t + i, hop: Math.abs(Math.sin(c.t * 5 + i)) * 8 })); return s; })() }) + lightSweep(c.lt - 0.4, 0.9),
+    hud: Hd(clk(8, 40), 8) },
 
-  /* =================== HOUR 9 — THE ROOF =================== */
+  /* ======================= HOUR 9 — THE ROOF ======================= */
+  { from: 'L46', w: 3, transType: 'whip',                                                               // "Good relationships keep us happier and healthier…"
+    draw: c => street(c, camK([{ t: 0, y: 560, z: 1.3 }, { t: c.d, y: 560, z: 1.05 }], c.lt), { dawn: 0.88, lit: 1 }, crowd([[360, 950, 1.1, 1, { expression: 'joyful', pose: 'wave', t: c.t, nod: nod(c.t, 3) }], [620, 955, 1.1, 0, { expression: 'joyful', pose: 'shrug', t: c.t, hop: Math.abs(Math.sin(c.t * 6)) * 10 }], [1300, 955, 1.1, 7, { expression: 'tearsHappy', pose: 'present', t: c.t }], [1560, 950, 1.1, 12, { expression: 'joyful', pose: 'explain', t: c.t, nod: nod(c.t + 1, 3) }]]) + place(960, 1000, 1.6, HALE({ expression: 'joyful', pose: 'wave', t: c.t, hop: Math.abs(Math.sin(c.t * 5)) * 12, marker: false }))),
+    hud: Hd(clk(8, 42), 8) },
   chapter(9),
-  { from: 'L47', to: 'L49', sfx: [[2.0, 'riser', 0.6]],
-    draw: c => {
-      const up = [0, -0.95], l49 = c.at('L49'), emo = E(c, [[0, 'neutral'], [1.2, 'awe'], [l49 + 2.5, 'tearsHappy']]);
-      let ch = crowd([[180, 860, 0.95, 1, { ...emo, look: up, t: c.t }], [470, 855, 0.9, 9, { ...emo, look: up, t: c.t }], [780, 850, 0.9, 5, { expression: 'awe', look: up, t: c.t }], [1140, 852, 0.9, 12, { ...emo, look: up, t: c.t }], [1430, 855, 0.92, 3, { expression: 'awe', look: up, t: c.t }], [1700, 858, 0.95, 7, { ...emo, look: up, t: c.t }], [1900, 860, 0.9, 0, { expression: 'awe', look: up, t: c.t }]], { far: true }) + place(330, 900, 1.25, extra(EXTRAS[0], { ...emo, pose: 'idle', look: up, t: c.t, seed: 1, rimLightColor: RIM, marker: { state: 'calm', t: c.t } }));
-      ch += place(600, 905, 1.3, HALE({ ...E(c, [[0, 'happy'], [1.0, 'awe']]), pose: 'idle', look: up, t: c.t, rimLightColor: RIM, marker: { state: 'calm', t: c.t } }));
-      ch += place(1300, 905, 1.2, PIP({ ...E(c, [[0, 'awe'], [l49, 'joyful']]), pose: gesture(PIP_POSES, [[0, 'idle'], [l49, 'wave']], c.lt), look: up, bounce: 0, t: c.t, rimLightColor: RIM, marker: { state: 'calm', t: c.t } }));
-      ch += place(1560, 900, 1.25, extra(EXTRAS[1], { ...emo, pose: 'idle', look: up, t: c.t, seed: 3, rimLightColor: RIM, marker: { state: 'calm', t: c.t } }));
-      ch += place(1790, 905, 1.2, extra(EXTRAS[2], { ...E(c, [[0, 'sad'], [l49, 'tearsHappy']]), pose: 'idle', look: up, t: c.t, seed: 5, rimLightColor: RIM, marker: { state: 'calm', t: c.t } }));
-      ch += place(960, 920, 1.5, YOU({ ...E(c, [[0, 'neutral'], [0.9, 'awe'], [l49 + 3.2, 'tearsHappy']]), pose: 'idle', look: up, t: c.t, rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, label: 'YOU', labelColor: PAL.coral, t: c.t } }));
-      let s = roof(c, camK([{ t: 0, x: 960, y: 520, z: 2.1 }, { t: c.at('L48'), x: 960, y: 470, z: 1.35 }, { t: l49 + 1.5, x: 960, y: 420, z: 0.95 }, { t: c.d, x: 960, y: 380, z: 0.9 }], c.lt), {}, ch);
-      const a = c.at('L48'), b = l49, op = seg(c.lt, a, a + 0.5) * (1 - seg(c.lt, b + 0.5, b + 1.2));
-      if (op > 0) s += `<g opacity="${op}" transform="translate(960,210) scale(${lerp(1.3, 1, ease.back(seg(c.lt, a, a + 0.4)))})">${T(0, 0, Math.round(117 * ease.out(seg(c.lt, a, a + 1.5))) + ' BILLION', 140, PAL.mustard, { glow: true, stroke: PAL.deep, sw: 12 })}${T(0, 58, 'HUMANS HAVE EVER LIVED', 32, PAL.cream, { ls: 8, weight: 800 })}${T(0, 92, 'SOURCE · POPULATION REFERENCE BUREAU', 18, PAL.cream, { ls: 3, weight: 600, op: 0.6 })}</g>`;
-      return s;
-    }, hud: c => hud(c, { clock: clk(9, 13), ...HR(9) }) },
+  { from: 'L47', transType: 'cut',                                                                     // "The whole street is up on the roof."
+    draw: c => roof(c, camK([{ t: 0, x: 960, y: 420, z: 1.0 }, { t: c.d, x: 960, y: 470, z: 1.15 }], c.lt), {}, crowd([[180, 860, 0.95, 1, { expression: 'awe', look: lookUp, t: c.t }], [470, 855, 0.9, 9, { expression: 'awe', look: lookUp, t: c.t }], [780, 850, 0.9, 5, { expression: 'awe', look: lookUp, t: c.t }], [1140, 852, 0.9, 12, { expression: 'awe', look: lookUp, t: c.t }], [1430, 855, 0.92, 3, { expression: 'awe', look: lookUp, t: c.t }], [1700, 858, 0.95, 7, { expression: 'awe', look: lookUp, t: c.t }]], { far: true }) + crowd([[330, 905, 1.25, 2, { expression: 'awe', look: lookUp, t: c.t }], [1560, 905, 1.25, 4, { expression: 'awe', look: lookUp, t: c.t }]]) + place(600, 905, 1.3, HALE({ expression: 'awe', look: lookUp, t: c.t, rimLightColor: RIM, marker: false })) + place(1300, 905, 1.2, PIP({ expression: 'awe', look: lookUp, bounce: 0, t: c.t, rimLightColor: RIM, marker: false })) + place(960, 920, 1.5, YOU({ expression: 'awe', look: lookUp, t: c.t, rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, label: 'YOU', labelColor: PAL.coral, t: c.t } }))),
+    hud: Hd(clk(9, 13), 9) },
+  { from: 'L47', w: 8, transType: 'cut',                                                              // "Neighbours."
+    draw: c => roof(c, camK([{ t: 0, x: 600, y: 560, z: 2.0 }, { t: c.d, x: 640, y: 560, z: 2.1 }], c.lt), {}, place(600, 905, 1.3, HALE({ expression: 'tearsHappy', look: lookUp, t: c.t, rimLightColor: RIM, marker: false })) + place(330, 905, 1.25, person(2, { expression: 'awe', look: lookUp, t: c.t }))),
+    hud: Hd(clk(9, 14), 9) },
+  { from: 'L47', w: 9, transType: 'cut',                                                              // "Strangers."
+    draw: c => roof(c, camK([{ t: 0, x: 1560, y: 470, z: 2.0 }, { t: c.d, x: 1520, y: 470, z: 2.1 }], c.lt), {}, place(1560, 905, 1.25, person(4, { expression: 'awe', look: lookUp, t: c.t })) + place(1790, 905, 1.2, person(10, { expression: 'tearsHappy', look: lookUp, t: c.t }))),
+    hud: Hd(clk(9, 14), 9) },
+  { from: 'L47', w: 10, transType: 'cut',                                                             // "You."
+    draw: c => roof(c, camK([{ t: 0, x: 960, y: 520, z: 2.4 }, { t: c.d, x: 960, y: 510, z: 2.6 }], c.lt), {}, place(960, 920, 1.5, YOU({ expression: 'awe', look: lookUp, t: c.t, rimLightColor: RIM, marker: { state: 'calm', color: PAL.coral, label: 'YOU', labelColor: PAL.coral, t: c.t } }))),
+    hud: Hd(clk(9, 15), 9) },
+  { from: 'L48', transType: 'zoomOut', sfx: [[0.2, 'swell', 0.6]],                                     // "About 117 billion humans have ever lived."
+    draw: c => { let s = `<rect x="-600" y="-400" width="3120" height="1880" fill="#05040F"/>`; const r = rng(117), n = Math.floor(900 * ease.out(seg(c.lt, 0, c.d)));
+      for (let i = 0; i < n; i++) s += `<circle cx="${r() * 1920}" cy="${r() * 1080}" r="${1 + r() * 2.2}" fill="${r() < 0.06 ? PAL.coral : '#FFE9C9'}" opacity="${0.5 + r() * 0.5}"/>`;
+      return cam(s, camK([{ t: 0, z: 1.2 }, { t: c.d, z: 1.0 }], c.lt)) + `<g transform="translate(960,520) scale(${lerp(1.3, 1, ease.back(seg(c.lt, 0, 0.4)))})">${T(0, 0, Math.round(117 * ease.out(seg(c.lt, 0, 1.6))) + ' BILLION', 150, PAL.mustard, { glow: true, stroke: PAL.deep, sw: 12 })}${T(0, 70, 'HUMANS HAVE EVER LIVED', 34, PAL.cream, { ls: 8, weight: 800 })}${T(0, 110, 'SOURCE · POPULATION REFERENCE BUREAU', 18, PAL.cream, { ls: 3, weight: 600, op: 0.6 })}</g>`; },
+    hud: Hd(clk(9, 18), 9) },
+  { from: 'L49', transType: 'whip', draw: c => cityRoof(c, 'LAGOS', '#FF9F1C', 700), hud: Hd(clk(9, 20), 9) },   // "And tonight, eight billion of them…"
+  { from: 'L49', w: 5, transType: 'whip', draw: c => cityRoof(c, 'TOKYO', '#5FF3FF', 1200), hud: Hd(clk(9, 20), 9) },
+  { from: 'L49', w: 9, transType: 'whipL', draw: c => cityRoof(c, 'SÃO PAULO', '#7CFFB0', 800), hud: Hd(clk(9, 20), 9) },
+  { from: 'L49', w: 13, transType: 'cut',                                                             // "at the same time."
+    draw: c => roof(c, camK([{ t: 0, x: 960, y: 470, z: 1.4 }, { t: c.d, x: 960, y: 430, z: 1.0 }], c.lt), {}, crowd([[330, 905, 1.25, 2, { expression: 'tearsHappy', look: lookUp, t: c.t }], [1560, 905, 1.25, 4, { expression: 'awe', look: lookUp, t: c.t }]]) + place(600, 905, 1.3, HALE({ expression: 'awe', look: lookUp, t: c.t, rimLightColor: RIM, marker: false })) + place(1300, 905, 1.2, PIP({ expression: 'joyful', pose: 'wave', look: lookUp, bounce: 0, t: c.t, rimLightColor: RIM, marker: false })) + place(960, 920, 1.5, YOU({ expression: 'tearsHappy', look: lookUp, t: c.t, rimLightColor: RIM, marker: false }))),
+    hud: Hd(clk(9, 22), 9) },
+  { from: 'L49', w: 17, transType: 'zoomOut', sfx: [[0.1, 'swell', 0.6]],                            // "For the first time ever." — pull back to Earth
+    draw: c => cam(earthSpace({ t: c.t }), camK([{ t: 0, z: 2.6, y: 420 }, { t: c.d, z: 1.0, y: 540 }], c.lt)) + lightSweep(c.lt - 0.6, 1.2),
+    hud: Hd(clk(9, 24), 9) },
 
-  /* =================== SIGN-OFF & TEASE =================== */
-  { from: 'L50', to: 'L51', transType: 'flash', noBars: true, sfx: [], captionY: 862,
-    draw: c => {
-      const fl = Math.max(0.8, c.line('L50').end - 1.6), q = c.at('L51');
-      let w = setStudio({ storm: lerp(0.9, 0.35, seg(c.lt, fl, fl + 1.5)), t: c.t, screen: 'sunny' });
-      w += valeAt(c, { ...E(c, [[0, 'neutral'], [fl, 'tearsHappy'], [q, 'happy']]), pose: gesture(VALE_POSES, [[0, 'idle'], [1.0, 'explain'], [q, 'present']], c.lt), look: c.lt > q ? [0, 0] : [-0.3, 0] });
-      w += gustAt(c, { expression: c.lt > fl ? 'joyful' : 'neutral', angle: lerp(180, 82, ease.out(seg(c.lt, fl, fl + 1))), flutter: 0.15 });
-      return cam(w, camK([{ t: 0, x: 1000, y: 540, z: 1.0 }, { t: fl, x: 1050, y: 520, z: 1.1 }, { t: q + 0.4, x: 1250, y: 450, z: 1.85 }, { t: c.d, x: 1250, y: 440, z: 2.0 }], c.lt))
-        + strip({ lt: c.lt, label: 'STATUS:', from: 'ENDING', to: 'STILL HERE', flipAt: fl, fromColor: PAL.coral, toColor: PAL.mustard, days: ['crack', 'blank', 'blank', 'blank', 'q'], daysTo: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: lerp(1, 0.3, seg(c.lt, fl, fl + 1)) });
-    }, hud: c => hudBug(NO, 0.5) + hudLive('15:12', c.t, 0.5) },
-  { from: 'L52', pad: 3.2, captionY: 862, noBars: true, sfx: [[0.3, 'tick', 0.6]],
+  /* ======================= SIGN-OFF & TEASE ======================= */
+  { from: 'L50', transType: 'flash', noBars: true, captionY: 862,                                     // "This has been The Last Broadcast."
+    draw: c => cam(setStudio({ storm: 0.9, t: c.t, screen: 'signal' }) + valeAt(c, { expression: 'tearsHappy', pose: talkV(c, 2), nod: nod(c.t, 2) }) + gustAt(c, { expression: 'neutral', angle: 180, flutter: 0.15 }), camK([{ t: 0, x: 1000, y: 540, z: 1.0 }, { t: c.d, x: 1100, y: 520, z: 1.2 }], c.lt))
+      + strip({ lt: 9, label: 'STATUS:', from: 'ENDING', to: 'ENDING', days: ['crack', 'blank', 'blank', 'blank', 'q'], storm: 1, fromColor: PAL.coral }),
+    hud: studioHud('15:12', 0.9) },
+  { from: 'L50', w: 6, transType: 'cut', noBars: true, captionY: 862, sfx: [[0.6, 'swell', 0.5]],   // "And if you're watching this… the world didn't end today."
+    draw: c => { const fl = Math.max(0.4, c.w('L50', 11) - 0.2);
+      let w = setStudio({ storm: lerp(0.9, 0.3, seg(c.lt, fl, fl + 1.2)), t: c.t, screen: 'sunny' }) + valeAt(c, { ...E(c, [[0, 'neutral'], [fl, 'joyful']]), pose: gesture(VALE_POSES, [[0, 'idle'], [fl, 'explain']], c.lt), nod: nod(c.t, 2) }) + gustAt(c, { expression: c.lt > fl ? 'joyful' : 'neutral', angle: lerp(180, 82, ease.out(seg(c.lt, fl, fl + 1))), flutter: 0.2 });
+      return cam(w, camK([{ t: 0, x: 1050, y: 520, z: 1.1 }, { t: c.d, x: 1000, y: 540, z: 1.0 }], c.lt)) + strip({ lt: c.lt, label: 'STATUS:', from: 'ENDING', to: 'STILL HERE', flipAt: fl, fromColor: PAL.coral, toColor: PAL.mustard, days: ['crack', 'blank', 'blank', 'blank', 'q'], daysTo: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: lerp(1, 0.3, seg(c.lt, fl, fl + 1)) }); },
+    hud: studioHud('15:12', 0.4) },
+  { from: 'L51', transType: 'zoom', noBars: true, captionY: 862,                                      // "So. Who are you calling first?" — to camera
+    draw: c => cam(setStudio({ storm: 0.3, t: c.t, screen: 'sunny' }) + valeAt(c, { expression: 'happy', pose: 'present', look: [0, 0], nod: nod(c.t, 2) }), camK([{ t: 0, x: 1250, y: 450, z: 1.7 }, { t: c.d, x: 1250, y: 440, z: 2.1 }], c.lt))
+      + strip({ lt: 9, label: 'STATUS:', from: 'STILL HERE', to: 'STILL HERE', days: ['sun', 'sun', 'cloud', 'sun', 'sun'], storm: 0.3, fromColor: PAL.mustard }),
+    hud: studioHud('15:12', 0.3) },
+  { from: 'L52', pad: 3.2, noBars: true, captionY: 862, transType: 'glitch', sfx: [[0.3, 'tick', 0.6]],
     draw: c => {
       const fz = c.line('L52').end * 0.55, tt = c.lt > fz ? fz : c.lt;
-      let w = setStudio({ storm: 0.6, t: tt, screen: 'static' });
-      w += place(1250, 900, 1.55, VALE({ expression: c.lt > fz ? 'shocked' : 'smug', pose: gesture(VALE_POSES, [[0, 'explain'], [fz - 0.3, 'pointing']], tt), look: [-0.4, 0], t: tt, marker: false }));
-      w += place(1830, 790, 1.35, GUST({ expression: 'terrified', angle: -20, flutter: 1, t: tt }));
+      let w = setStudio({ storm: 0.6, t: tt, screen: 'static' }) + place(1250, 900, 1.55, VALE({ expression: c.lt > fz ? 'shocked' : 'smug', pose: gesture(VALE_POSES, [[0, 'explain'], [fz - 0.3, 'pointing']], tt), look: [-0.4, 0], t: tt, marker: false })) + place(1830, 790, 1.35, GUST({ expression: 'terrified', angle: -20, flutter: 1, t: tt }));
       const end = c.line('L52').end, k = ease.out(seg(c.lt, end + 0.2, end + 1.0));
-      let s = cam(w, camK([{ t: 0, x: 1100, y: 520, z: 1.25 }, { t: fz, x: 1000, y: 540, z: 1.05 }], tt))
-        + strip({ lt: c.lt, tag: 'TOMORROW', label: 'FORECAST:', from: 'STILL HERE', to: 'TIME STOPS', flipAt: 0.6, fromColor: PAL.mustard, toColor: PAL.teal, days: ['sun', 'sun', 'cloud', 'sun', 'sun'], daysTo: ['clock', 'clock', 'clock', 'clock', 'clock'], storm: 0.6 });
+      let s = cam(w, camK([{ t: 0, x: 1100, y: 520, z: 1.25 }, { t: fz, x: 1000, y: 540, z: 1.05 }], tt)) + strip({ lt: c.lt, tag: 'TOMORROW', label: 'FORECAST:', from: 'STILL HERE', to: 'TIME STOPS', flipAt: 0.6, fromColor: PAL.mustard, toColor: PAL.teal, days: ['sun', 'sun', 'cloud', 'sun', 'sun'], daysTo: ['clock', 'clock', 'clock', 'clock', 'clock'], storm: 0.6 });
       if (c.lt > fz) s += `<rect width="1920" height="1080" fill="${PAL.teal}" opacity="0.14"/>` + flash(c.lt - fz, 0.2, '#BFF6F6');
       if (k > 0) s += `<rect width="1920" height="1080" fill="${PAL.deep}" opacity="${0.92 * k}"/><g opacity="${k}">${T(960, 470, 'THE LAST BROADCAST', 70, PAL.cream, { ls: 12 })}${T(960, 560, 'NEXT FORECAST: WHAT IF TIME STOPPED FOR EVERYONE EXCEPT YOU?', 30, PAL.mustard, { ls: 3, weight: 800 })}${T(960, 650, 'SUBSCRIBE · STAY TUNED', 26, PAL.coral, { ls: 8, weight: 800 })}</g>`;
-      return s;
-    }, hud: c => hudBug(NO, 0.6) + hudLive('15:13', c.t, 0.6) },
+      return s; },
+    hud: studioHud('15:13', 0.6) },
 ];

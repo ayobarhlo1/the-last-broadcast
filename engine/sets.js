@@ -205,3 +205,145 @@ function bubble(x, y, text, o = {}) {   // speech bubble
   const w = text.length * (o.size || 30) * 0.58 + 50, h = (o.size || 30) + 36, k = ease.back(seg(o.lt ?? 9, 0, 0.3));
   return `<g transform="translate(${x},${y}) scale(${k})"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" rx="${h / 2}" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="5"/><path d="M${o.tail ?? -20} -2 l-14 30 l34 -28" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="5" stroke-linejoin="round"/><rect x="${(o.tail ?? -20) - 8}" y="-12" width="40" height="10" fill="${PAL.cream}"/>${T(0, -h / 2 + (o.size || 30) * 0.36, text, o.size || 30, PAL.ink, { weight: 800, ls: 0 })}</g>`;
 }
+
+/* =====================================================================
+   v4 SCENE KIT — narration-matched sets & props
+   ===================================================================== */
+const groundLine = (y, col = '#1B1845') => `<path d="M-600 ${y} L2520 ${y} L2520 1480 L-600 1480Z" fill="${col}"/>`;
+/* the tiny weather station on its hill, beaming the last signal */
+function setStation(o = {}) {
+  const t = o.t ?? 0;
+  let s = sky({ t, crack: 1, dawn: 0.1 });
+  s += `<path d="M-600 900 C 200 760, 700 640, 960 640 C 1220 640, 1700 760, 2520 900 L2520 1480 L-600 1480Z" fill="#1E1A4A"/>`;
+  s += `<rect x="860" y="520" width="200" height="130" fill="#2A2770" stroke="${PAL.ink}" stroke-width="6"/><path d="M840 520 L960 450 L1080 520Z" fill="#3A3577" stroke="${PAL.ink}" stroke-width="6" stroke-linejoin="round"/>`;
+  s += `<rect x="890" y="560" width="50" height="40" fill="${PAL.mustard}" stroke="${PAL.ink}" stroke-width="4"/><rect x="980" y="560" width="50" height="40" fill="${PAL.mustard}" stroke="${PAL.ink}" stroke-width="4"/><rect x="870" y="610" width="180" height="26" rx="4" fill="${PAL.coral}"/>${T(960, 629, 'THE LAST BROADCAST', 15, PAL.ink, { ls: 2 })}`;
+  s += `<path d="M1010 450 L1030 260 L1050 450 M1018 380 h24 M1022 320 h16" stroke="${PAL.ink}" stroke-width="7" fill="none"/><circle cx="1030" cy="255" r="10" fill="${PAL.coral}" opacity="${0.5 + 0.5 * Math.sin(t * 6)}"/>`;
+  for (let i = 0; i < 5; i++) { const r = ((t * 0.7 + i / 5) % 1) * 600; s += `<circle cx="1030" cy="255" r="${r}" fill="none" stroke="${PAL.teal}" stroke-width="${4 * (1 - r / 600)}" opacity="${1 - r / 600}"/>`; }
+  return s;
+}
+function cellTower(o = {}) {
+  const t = o.t ?? 0, k = o.fail ?? 0;
+  let s = sky({ t, crack: 1, dawn: 0.15 }) + groundLine(900);
+  s += `<path d="M900 900 L960 260 L1020 900 M920 700 L1000 700 M930 560 L990 560 M940 420 L980 420 M915 780 L1005 620 M1005 780 L915 620" stroke="${PAL.ink}" stroke-width="8" fill="none"/>`;
+  s += `<rect x="930" y="250" width="60" height="30" rx="6" fill="${lerpColor(PAL.teal, PAL.rimRed, k)}" stroke="${PAL.ink}" stroke-width="5"/>`;
+  for (let i = 0; i < 4; i++) { const r = ((t * (1.2 - k) + i / 4) % 1) * 520 * (1 - k * 0.7); s += `<path d="M${960 - r} ${265 - r * 0.25} Q960 ${265 - r * 0.9} ${960 + r} ${265 - r * 0.25}" fill="none" stroke="${lerpColor(PAL.teal, PAL.rimRed, k)}" stroke-width="5" opacity="${(1 - r / 520) * (1 - k * 0.6)}"/>`; }
+  if (k > 0.5) s += `<g transform="translate(1200,330) rotate(${Math.sin(t * 20) * 4})">${T(0, 0, 'NO SERVICE', 46, PAL.rimRed, { stroke: PAL.ink, sw: 8, ls: 4 })}</g>`;
+  return s;
+}
+/* front door, seen from the street: the door swings open on `open` 0..1 */
+function frontDoor(o = {}) {
+  const t = o.t ?? 0, op = o.open ?? 0;
+  let s = `<rect x="-600" y="-400" width="3120" height="1880" fill="#2B2660"/>`;
+  for (let i = 0; i < 18; i++) s += `<rect x="-600" y="${i * 70}" width="3120" height="4" fill="#000" opacity="0.12"/>`;   // siding
+  s += `<rect x="700" y="160" width="520" height="760" fill="${PAL.ink}"/><rect x="730" y="190" width="460" height="730" fill="${lerpColor('#0E0C2B', '#FFD9A0', op * 0.85)}"/>`;
+  s += `<g transform="translate(730,190) scale(${1 - op * 0.82},1)"><rect width="460" height="730" fill="#7A2E2A" stroke="${PAL.ink}" stroke-width="6"/><rect x="50" y="60" width="150" height="240" rx="6" fill="#64241F"/><rect x="260" y="60" width="150" height="240" rx="6" fill="#64241F"/><rect x="50" y="380" width="150" height="280" rx="6" fill="#64241F"/><rect x="260" y="380" width="150" height="280" rx="6" fill="#64241F"/><circle cx="410" cy="400" r="16" fill="${PAL.mustard}"/></g>`;
+  s += `<rect x="640" y="920" width="640" height="40" fill="#3A3577" stroke="${PAL.ink}" stroke-width="5"/><rect x="560" y="960" width="800" height="40" fill="#2A2770" stroke="${PAL.ink}" stroke-width="5"/>`;
+  s += `<ellipse cx="610" cy="300" rx="30" ry="40" fill="${PAL.mustard}"/><ellipse cx="610" cy="300" rx="160" ry="160" fill="url(#glowMustard)"/>`;
+  return s;
+}
+function setObservatory(o = {}) {
+  const t = o.t ?? 0;
+  let s = sky({ t, crack: 1, dawn: 0.05 }) + groundLine(820, '#141236');
+  s += `<rect x="640" y="560" width="640" height="260" fill="#ECE6D6" stroke="${PAL.ink}" stroke-width="7"/><path d="M620 560 A 340 300 0 0 1 1300 560Z" fill="#F6F1E4" stroke="${PAL.ink}" stroke-width="7"/>`;
+  s += `<path d="M900 290 L1020 290 L1060 560 L860 560Z" fill="#141236" stroke="${PAL.ink}" stroke-width="6"/>`;
+  s += `<g transform="rotate(${-28 + Math.sin(t * 0.8) * 3},960,520)"><rect x="940" y="250" width="44" height="300" rx="10" fill="#9EA4B8" stroke="${PAL.ink}" stroke-width="6"/><rect x="930" y="240" width="64" height="40" rx="8" fill="#C8CDDA" stroke="${PAL.ink}" stroke-width="6"/></g>`;
+  for (let i = 0; i < 3; i++) s += `<rect x="${700 + i * 190}" y="640" width="90" height="60" fill="${PAL.mustard}" stroke="${PAL.ink}" stroke-width="5"/>`;
+  return s;
+}
+function dinoShape(x, y, s, flip = false, col = '#4A7A3A') {
+  return `<g transform="translate(${x},${y}) scale(${flip ? -s : s},${s})"><path d="M0 0 C 20 -40, 70 -46, 100 -30 C 120 -60, 150 -70, 170 -60 C 180 -54, 176 -44, 160 -44 C 150 -30, 140 -20, 120 -10 L 110 20 L 96 20 L 96 0 L 50 4 L 46 22 L 32 22 L 32 2 C 10 4, -40 10, -70 0 C -40 -6, -20 -6, 0 0Z" fill="${col}" stroke="${PAL.ink}" stroke-width="5"/><circle cx="160" cy="-56" r="4" fill="${PAL.ink}"/></g>`;
+}
+function setDinos(o = {}) {
+  const t = o.t ?? 0, look = o.look ?? 0;
+  let s = `<defs><linearGradient id="dinoSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#F6D7A0"/></linearGradient></defs><rect x="-600" y="-400" width="3120" height="1880" fill="url(#dinoSky)"/>`;
+  s += `<path d="M1300 700 L1480 360 L1560 360 L1740 700Z" fill="#7A4A3A" stroke="${PAL.ink}" stroke-width="6"/><path d="M1480 360 q40 -${60 + 10 * Math.sin(t * 2)} 80 0" fill="#B0B0B0" opacity="0.8"/>`;
+  s += `<path d="M-600 740 C 0 680, 800 720, 2520 690 L2520 1480 L-600 1480Z" fill="#6B9A4A"/>`;
+  for (let i = 0; i < 6; i++) { const x = 100 + i * 330; s += `<path d="M${x} 740 q-30 -120 -90 -150 M${x} 740 q30 -110 100 -140 M${x} 740 q0 -130 10 -190" stroke="#3E6A2E" stroke-width="14" fill="none" stroke-linecap="round"/>`; }
+  const step = Math.sin(t * 4) * 4;
+  s += dinoShape(420 + (t * 30) % 300, 860 + step, 1.6) + dinoShape(1100 - (t * 20) % 200, 840 - step, 1.2, true, '#5A8A4A') + dinoShape(1600, 880, 2.2, true, '#3E6A2E');
+  if (look) s += `<g opacity="${look}">${T(560, 600, '!', 90, PAL.ink)}${T(1060, 580, '?', 80, PAL.ink)}</g>`;
+  return s;
+}
+function setBeach(o = {}) {
+  const t = o.t ?? 0;
+  let s = sky({ t, crack: 1, dawn: 0.7 });
+  s += `<rect x="-600" y="620" width="3120" height="300" fill="#2A5E8A"/>`;
+  for (let i = 0; i < 6; i++) { const y = 640 + i * 45, ph = t * 1.2 + i; s += `<path d="M-600 ${y + Math.sin(ph) * 6} Q -100 ${y - 12 + Math.sin(ph + 1) * 6} 400 ${y + Math.sin(ph + 2) * 6} T 1400 ${y} T 2520 ${y}" stroke="#9ED8F0" stroke-width="4" fill="none" opacity="0.5"/>`; }
+  const tide = Math.sin(t * 0.9) * 40;
+  s += `<path d="M-600 ${900 + tide} C 0 ${880 + tide}, 900 ${920 + tide}, 2520 ${890 + tide} L2520 1480 L-600 1480Z" fill="#F2D7A0"/><path d="M-600 ${900 + tide} C 0 ${880 + tide}, 900 ${920 + tide}, 2520 ${890 + tide}" stroke="#fff" stroke-width="10" fill="none" opacity="0.7"/>`;
+  return s;
+}
+function birdsBranch(o = {}) {
+  const t = o.t ?? 0;
+  let s = sky({ t, crack: 1, dawn: 0.6 });
+  s += `<path d="M-200 640 C 400 600, 900 660, 1500 600 L 2200 560" stroke="#5A3A22" stroke-width="44" fill="none" stroke-linecap="round"/><path d="M700 640 q60 -80 160 -90 M1200 620 q-40 -90 -130 -110" stroke="#5A3A22" stroke-width="20" fill="none" stroke-linecap="round"/>`;
+  [[620, 600, PAL.coral], [960, 610, PAL.mustard], [1300, 590, PAL.teal]].forEach(([x, y, col], i) => {
+    const sing = Math.sin(t * 6 + i * 2) > 0.2, hop = Math.abs(Math.sin(t * 3 + i)) * 8;
+    s += `<g transform="translate(${x},${y - hop})"><ellipse cx="0" cy="-40" rx="56" ry="46" fill="${col}" stroke="${PAL.ink}" stroke-width="6"/><circle cx="-16" cy="-52" r="7" fill="${PAL.ink}"/><circle cx="18" cy="-52" r="7" fill="${PAL.ink}"/>
+      <path d="M-8 -36 L0 ${sing ? -20 : -28} L8 -36Z" fill="${PAL.mustard}" stroke="${PAL.ink}" stroke-width="4"/><path d="M40 -40 q30 6 40 26" stroke="${PAL.ink}" stroke-width="6" fill="none"/></g>`;
+    if (sing) s += T(x + 60, y - 120 - ((t * 40 + i * 30) % 60), '♪', 48, PAL.cream, { stroke: PAL.ink, sw: 6 });
+  });
+  return s;
+}
+function earthSpace(o = {}) {
+  const t = o.t ?? 0;
+  let s = `<rect x="-600" y="-400" width="3120" height="1880" fill="#05040F"/>`;
+  const r = rng(5); for (let i = 0; i < 160; i++) s += `<circle cx="${r() * 1920}" cy="${r() * 1080}" r="${0.6 + r() * 1.8}" fill="#fff" opacity="${0.3 + r() * 0.6}"/>`;
+  s += `<circle cx="960" cy="560" r="330" fill="url(#glowTeal)" opacity="0.6"/><defs><clipPath id="earthC"><circle cx="960" cy="560" r="300"/></clipPath></defs><circle cx="960" cy="560" r="300" fill="#2F72A8" stroke="${PAL.ink}" stroke-width="8"/>`;
+  s += `<g clip-path="url(#earthC)"><g transform="translate(${-((t * 40) % 1000)},0)">${worldMap(460, 300, 1000, 500, '#6B9A4A', null)}${worldMap(1460, 300, 1000, 500, '#6B9A4A', null)}</g><path d="M660 560 A300 300 0 0 0 1260 560 A300 120 0 0 1 660 560Z" fill="#000" opacity="0.25"/></g>`;
+  s += `<path d="M560 330 L760 420 L720 470 L980 520 L1280 470 L1360 520" stroke="${PAL.coral}" stroke-width="8" fill="none" opacity="0.9"/><path d="M560 330 L760 420 L720 470 L980 520 L1280 470 L1360 520" stroke="${PAL.coral}" stroke-width="40" fill="none" opacity="0.25" filter="url(#blur14)"/>`;
+  return s;
+}
+function hospitalRoom(o = {}) {
+  const t = o.t ?? 0;
+  let s = `<rect x="-600" y="-400" width="3120" height="1880" fill="#DCE6E2"/><rect x="-600" y="760" width="3120" height="700" fill="#9FB6B0"/>`;
+  s += `<rect x="1180" y="180" width="460" height="360" fill="#2A2770" stroke="${PAL.ink}" stroke-width="8"/><path d="M1180 360 h460 M1410 180 v360" stroke="${PAL.ink}" stroke-width="6"/>${sky ? `<g opacity="0.0"></g>` : ''}`;
+  s += `<path d="M1190 300 L1320 340 L1300 370 L1420 390" stroke="${PAL.coral}" stroke-width="5" fill="none"/>`;
+  s += `<rect x="380" y="640" width="640" height="140" rx="16" fill="#F3F6F5" stroke="${PAL.ink}" stroke-width="6"/><rect x="380" y="560" width="40" height="300" fill="#C8CDDA" stroke="${PAL.ink}" stroke-width="5"/>`;
+  s += `<ellipse cx="470" cy="610" rx="70" ry="38" fill="#fff" stroke="${PAL.ink}" stroke-width="5"/><circle cx="480" cy="585" r="46" fill="${SKIN.a}" stroke="${PAL.ink}" stroke-width="5"/><path d="M466 584 q6 4 12 0 M490 584 q6 4 12 0" stroke="${PAL.ink}" stroke-width="4" fill="none"/><path d="M470 604 q10 4 20 0" stroke="${PAL.ink}" stroke-width="3" fill="none"/>`;
+  s += `<path d="M420 640 C 600 600, 900 610, 1020 650 L1020 760 L420 760Z" fill="#9ED8D6" stroke="${PAL.ink}" stroke-width="6"/>`;
+  s += `<rect x="160" y="420" width="10" height="260" fill="#9EA4B8"/><rect x="120" y="400" width="90" height="70" rx="8" fill="#1B1845" stroke="${PAL.ink}" stroke-width="5"/><path d="M130 440 l14 0 l6 -14 l10 26 l8 -12 l22 0" stroke="${PAL.teal}" stroke-width="4" fill="none" transform="translate(${-((t * 30) % 20)},0)"/>`;
+  return s;
+}
+function registerScene(o = {}) {
+  const t = o.t ?? 0, glitch = o.glitch ?? 0;
+  let s = setShop({ t, empty: 0.5 });
+  s += `<rect x="560" y="560" width="800" height="420" rx="20" fill="#3A3577" stroke="${PAL.ink}" stroke-width="8"/><rect x="700" y="300" width="520" height="270" rx="16" fill="${PAL.ink}"/><rect x="730" y="330" width="460" height="210" rx="10" fill="#0E2A1E"/>`;
+  const amt = glitch > 0 ? (Math.floor(t * 30) % 2 ? '$9,999,999' : '$0.00') : '$0.00';
+  s += T(960, 470, glitch > 0.5 ? 'FREE' : amt, 86, '#7CFFB0', { mono: true, weight: 700 });
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) s += `<rect x="${640 + i * 70}" y="${640 + j * 70}" width="54" height="54" rx="8" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="4"/>`;
+  s += `<rect x="1000" y="860" width="300" height="80" rx="10" fill="#2A2770" stroke="${PAL.ink}" stroke-width="5"/>`;
+  return s;
+}
+function tableTop(o = {}) {
+  const t = o.t ?? 0, k = o.down ?? 0;
+  let s = `<rect x="-600" y="-400" width="3120" height="1880" fill="#2A1E3A"/><rect x="-600" y="600" width="3120" height="900" fill="#7A4A2C"/>`;
+  for (let i = 0; i < 8; i++) s += `<rect x="-600" y="${620 + i * 60}" width="3120" height="3" fill="#000" opacity="0.15"/>`;
+  const y = lerp(260, 700, ease.inOut(k)), rot = lerp(-10, 0, k);
+  s += `<ellipse cx="960" cy="${740}" rx="${lerp(60, 230, k)}" ry="${lerp(10, 30, k)}" fill="#000" opacity="${0.15 + 0.3 * k}"/>`;
+  s += `<g transform="translate(960,${y}) rotate(${rot}) scale(1,${lerp(1, 0.42, k)})"><rect x="-150" y="-280" width="300" height="560" rx="38" fill="${PAL.ink}"/><rect x="-130" y="-255" width="260" height="510" rx="24" fill="${lerpColor('#3A6A9A', '#0B0A22', k)}"/>${k < 0.95 ? T(0, 0, '47', 90, PAL.coral, { op: 1 - k }) : ''}</g>`;
+  if (k < 0.9) s += `<path d="M${1060} ${y - 240} C 1200 ${y - 300}, 1400 ${y - 360}, 1600 -100" stroke="${PAL.cream}" stroke-width="120" fill="none" stroke-linecap="round" opacity="${1 - k}"/><circle cx="1060" cy="${y - 220}" r="62" fill="${SKIN.b}" stroke="${PAL.ink}" stroke-width="6" opacity="${1 - k}"/>`;
+  return s;
+}
+function pourScene(o = {}) {
+  const t = o.t ?? 0, k = o.fill ?? 0;
+  let s = `<rect x="-600" y="-400" width="3120" height="1880" fill="#2B2660"/><rect x="-600" y="760" width="3120" height="700" fill="#5A3A22"/>`;
+  s += `<g transform="translate(760,380) rotate(38)"><path d="M-160 -40 C -180 -200, 180 -200, 160 -40 C 150 60, -150 60, -160 -40Z" fill="${PAL.teal}" stroke="${PAL.ink}" stroke-width="8"/><path d="M150 -80 C 240 -100, 260 -170, 300 -200" stroke="${PAL.ink}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M150 -80 C 240 -100, 260 -170, 300 -200" stroke="${PAL.teal}" stroke-width="16" fill="none" stroke-linecap="round"/></g>`;
+  s += `<path d="M1010 330 C 1030 420, 1040 560, 1045 ${700 - k * 40}" stroke="#B5651D" stroke-width="${14 + Math.sin(t * 20) * 2}" fill="none" opacity="0.9"/>`;
+  s += `<path d="M940 640 h220 l-20 160 h-180Z" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="8"/><rect x="950" y="${790 - k * 140}" width="200" height="${k * 140}" fill="#B5651D" opacity="0.85"/><path d="M1160 670 q60 10 40 70 q-14 30 -46 26" stroke="${PAL.ink}" stroke-width="10" fill="none"/>`;
+  for (let i = 0; i < 3; i++) s += `<path d="M${1000 + i * 40} ${600 - ((t * 40 + i * 20) % 60)} q12 -20 0 -40 q-12 -20 0 -40" stroke="#fff" stroke-width="5" fill="none" opacity="0.5"/>`;
+  return s;
+}
+/* 2×2 split screen of faces lit by phones (uses person() pool) */
+function phoneGrid(o = {}) {
+  const t = o.t ?? 0, lt = o.lt ?? 9;
+  let s = `<rect x="-600" y="-400" width="3120" height="1880" fill="#05040F"/>`;
+  [[0, 0, 2], [1, 0, 7], [0, 1, 11], [1, 1, 4]].forEach(([cx, cy, pi], k) => {
+    const x = cx * 960, y = cy * 540, on = lt > k * 0.15, id = 'pg' + k;
+    s += `<defs><clipPath id="${id}"><rect x="${x + 6}" y="${y + 6}" width="948" height="528"/></clipPath></defs><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="960" height="540" fill="${['#1B1845', '#2A1E3A', '#1E2A4A', '#2B2660'][k]}"/>`;
+    s += place(x + 480, y + 690, 1.5, person(pi, { expression: on ? ['shocked', 'terrified', 'shocked', 'sad'][k] : 'neutral', pose: 'idle', look: [0, 0.5], t: t + k, seed: k }));
+    if (on) s += `<ellipse cx="${x + 480}" cy="${y + 290}" rx="260" ry="200" fill="#9ED8F0" opacity="${0.14 + 0.06 * Math.sin(t * 9 + k)}"/><g transform="translate(${x + 640},${y + 400}) rotate(-12)"><rect x="-50" y="-90" width="100" height="180" rx="16" fill="${PAL.ink}"/><rect x="-42" y="-80" width="84" height="160" rx="10" fill="${PAL.coral}" opacity="${0.6 + 0.4 * Math.sin(t * 10 + k)}"/></g>`;
+    s += `</g>`;
+  });
+  return s;
+}

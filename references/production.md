@@ -32,6 +32,7 @@ python3 tools/build.py episodes/002-time-stops                       # full rend
    - The splitter cuts the audio into speech chunks at the pauses, recognises the words, and gives every script line a contiguous run of chunks. It scores each run on matching words and expected length, and never lets a line cross from one file into the next.
    - It writes `voice/L01.mp3`… plus `voice/alignment.txt`, which shows each line next to what was heard. **Read it.**
    - Dramatic pauses inside a line (`…one day`) can split the line in the wrong place. Re-cut those few clips by hand with ffmpeg, using the times in the alignment file.
+   - After splitting, run `python3 tools/word_times.py episodes/<ep>` to measure each word's timing for word-cut editing and karaoke subtitles.
    - If you're unsure of the file order, run without `--words` and with `--any-order`. The pause-only aligner scores every ordering, and the order the files were generated in is usually the right one.
 
 ## QA checklist (check stills, then the final MP4)

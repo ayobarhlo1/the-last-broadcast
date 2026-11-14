@@ -138,6 +138,12 @@ function chunkLine(line) {
     cur.push(w); if (cur.length >= 4 || (/[.,!?—…:]$/.test(w.w) && cur.length >= 2) || /[.!?…]$/.test(w.w)) flush();
   });
   flush();
+  if (line.words && line.words.length === words.length) {          // real word timing from the voice clip
+    let k = 0; const out = [];
+    chunks.forEach((c, ci) => { const st = line.words[k]; k += c.length; const en = k < line.words.length ? line.words[k] : line.end - (line.gap || 0) + 0.05;
+      out.push({ words: c, start: st, end: en, slam: c[0].slam, wt: line.words.slice(k - c.length, k) }); });
+    return out;
+  }
   const total = chunks.reduce((a, c) => a + c.reduce((b, w) => b + weight(w), 0), 0);
   let t = line.start; const span = (line.end - line.start) - (line.gap || 0);
   return chunks.map(c => { const d = span * c.reduce((b, w) => b + weight(w), 0) / total; const r = { words: c, start: t, end: t + d, slam: c[0].slam }; t += d; return r; });
@@ -157,7 +163,7 @@ function captionLayer(chunks, t, o = {}) {
   }
   // per-word timing inside the chunk
   const W = ch.words, wt = W.map(w => w.w.length + 2), tot = wt.reduce((a, b) => a + b, 0);
-  let acc = 0; const starts = wt.map(v => { const s0 = ch.start + (ch.end - ch.start) * acc / tot; acc += v; return s0; });
+  let acc = 0; const starts = ch.wt || wt.map(v => { const s0 = ch.start + (ch.end - ch.start) * acc / tot; acc += v; return s0; });
   const k = ease.out(seg(lt, 0, 0.16)), y = o.y ?? 1000, size = SUB.size;
   const text = W.map(w => w.w).join(' '), wpx = text.length * size * 0.53 + 56;
   const spans = W.map((w, i) => {

@@ -19,6 +19,8 @@ const HALE_STYLE = { skin:SKIN.a, cardigan:PAL.mustard, shirt:'#CFE7E4', trouser
 const HALE_POSES = {
   idle:       { head:[18,6,6],  L:[[-52,-190],[-74,-146],[-44,-118],'hip',160,'back'], R:[[54,-184],[66,-140],[60,-98],'rest',0], legs:'bent' },
   pointing:   { head:[12,0,-6], L:[[-52,-190],[-74,-146],[-44,-118],'hip',160,'back'], R:[[54,-184],[112,-198],[166,-214],'point',0], legs:'bent', shaky:true },
+  runA:       { head:[18,6,8],  L:[[-52,-190],[-36,-152],[-4,-176],'fist',0], R:[[54,-184],[92,-156],[112,-124],'fist',0], legs:'knock' },
+  runB:       { head:[18,6,8],  L:[[-52,-190],[-92,-156],[-112,-124],'fist',0], R:[[54,-184],[36,-152],[4,-176],'fist',0], legs:'knock' },
   carry:      { head:[16,4,4],  L:[[-52,-190],[-60,-140],[-24,-122],'fist',0], R:[[54,-184],[70,-140],[44,-122],'fist',180], legs:'bent' },
   wave:       { head:[14,4,8],  L:[[-52,-190],[-74,-146],[-44,-118],'hip',160,'back'], R:[[54,-184],[104,-226],[118,-290],'open',0], legs:'bent' },
   handsOnHead:{ head:[10,6,0],  L:[[-52,-190],[-134,-222],[-80,-290],'clutch',58], R:[[54,-184],[150,-222],[102,-290],'clutch',-58], legs:'knock' },
@@ -75,7 +77,7 @@ function HALE(p={}){
   const bb={...F.brow, len:36, w:13, color:S.grey, curve:(F.brow.curve??-6)-2};
   h+=brow(-26,-36,-1,bb)+brow(28,-36,1,bb);
   const jit = P.shaky ? Math.sin(t*40)*2 : 0;
-  const head=g(h, `translate(${HX},${HY}) rotate(${hr})`);
+  const head=g(h, `translate(${HX},${HY}) rotate(${hr+(p.nod||0)})`);
   let art = body + head;
   art += (P.L[5]==='back' ? '' : arm(P.L)) + g(arm(P.R), `translate(${jit},${-jit})`);
   let out = alive(withRim(art, p.rimLightColor, p.rimSide||1), p, F);
@@ -92,6 +94,8 @@ const PIP_STYLE = { skin:SKIN.c, hoodie:PAL.teal, pants:PAL.indigo, hair:'#2A1B1
 const PIP_POSES = {
   idle:       { head:[0,0,-4], L:[[-34,-124],[-56,-100],[-64,-74],'rest',0], R:[[34,-124],[56,-100],[64,-74],'rest',0], legs:'apart' },
   pointing:   { head:[4,-2,6], L:[[-34,-124],[-56,-100],[-64,-74],'rest',0], R:[[34,-124],[78,-146],[122,-168],'point',0], legs:'apart' },
+  runA:       { head:[2,2,6],  L:[[-34,-124],[-26,-100],[-4,-116],'fist',0], R:[[34,-124],[64,-104],[78,-82],'fist',0], legs:'apart' },
+  runB:       { head:[2,2,6],  L:[[-34,-124],[-64,-104],[-78,-82],'fist',0], R:[[34,-124],[26,-100],[4,-116],'fist',0], legs:'apart' },
   wave:       { head:[2,0,-6], L:[[-34,-124],[-56,-100],[-64,-74],'rest',0], R:[[34,-124],[74,-150],[86,-204],'open',0], legs:'apart' },
   handsOnHead:{ head:[0,4,0],  L:[[-34,-124],[-98,-150],[-76,-222],'clutch',72], R:[[34,-124],[98,-150],[76,-222],'clutch',-72], legs:'knock' },
 };
@@ -134,7 +138,7 @@ function PIP(p={}){
   if(F.sweat) h+=sweat(50,-30,0.8);
   h+=faceFX(F,[-20,22],4,t,0.85);
   h+=brow(-20,-22,-1,{...F.brow,len:24,w:8})+brow(22,-22,1,{...F.brow,len:24,w:8});
-  const head=g(h, `translate(${HX},${HY}) rotate(${hr})`);
+  const head=g(h, `translate(${HX},${HY}) rotate(${hr+(p.nod||0)})`);
   let art = body + head + arm(P.R);
   let out = alive(withRim(art, p.rimLightColor, p.rimSide||1), p, F);
   out = g(out, `translate(0,${-lift}) scale(${1+sq},${1-sq})`);
