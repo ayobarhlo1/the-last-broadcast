@@ -85,7 +85,101 @@ def sfx_ring():
         t = t_(0.8); tone = (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 480 * t)) * 0.12 * env(len(t), 0.01, 0.05)
         p = int(k * 1.3 * SR); out[p:p + len(t)] += tone
     return out
+# ---------------- cinematic layer (v3) ----------------
+def reverb(x, secs=2.4, wet=0.3, damp=3500, seed=3):
+    """convolution with a decaying, darkened noise tail (a small hall)"""
+    r = np.random.default_rng(seed); n = int(secs * SR)
+    ir = r.standard_normal(n) * np.exp(-np.arange(n) / SR * (6.9 / secs))
+    ir = lp_fast(ir, damp); ir[:int(0.012 * SR)] = 0; ir /= np.sqrt(np.sum(ir ** 2)) + 1e-9
+    L = len(x) + n; F = 1 << (L - 1).bit_length()
+    y = np.fft.irfft(np.fft.rfft(x, F) * np.fft.rfft(ir, F), F)[:L]
+    out = np.zeros(L); out[:len(x)] += x * (1 - wet); out += y * wet * 0.9
+    return out
+def sfx_impact():                       # deep cinematic hit: sub drop + thump + air
+    d = 3.2; t = t_(d)
+    sub = np.sin(2 * np.pi * np.cumsum(38 + 50 * np.exp(-t * 6)) / SR) * np.exp(-t * 1.4)
+    thump = lp_fast(noise(d), 180) * np.exp(-t * 9) * 3
+    air = (noise(d) - lp_fast(noise(d), 900)) * np.exp(-t * 14) * 0.25
+    return reverb((sub * 0.9 + thump + air) * env(len(t), 0.002, 1.2), 3.0, 0.35) * 0.8
+def sfx_braam():                        # trailer brass: detuned saw stack, slow swell, dark filter
+    d = 3.4; t = t_(d); x = np.zeros_like(t)
+    for f in (55, 82.41, 110, 164.8):
+        for det in (-0.08, 0.0, 0.08):
+            ph = 2 * np.pi * f * 2 ** (det / 12) * t
+            x += sum(np.sin(k * ph) / k for k in range(1, 9))
+    x = lp_fast(x / 12, 700) * (np.minimum(1, t / 0.08) * np.exp(-t * 0.9))
+    return reverb(x * env(len(t), 0.01, 1.4), 3.0, 0.4) * 0.55
+def sfx_whoosh():                       # smooth air pass with a short tail
+    d = 1.1; t = t_(d); n = noise(d); x = t / d
+    band = (lp_fast(n, 2600) - lp_fast(n, 260)) * (np.sin(np.pi * np.clip(x * 1.25, 0, 1)) ** 3)
+    return reverb(band * 0.5, 1.4, 0.3)
+def sfx_riser():                        # tension swell into a cut
+    d = 2.6; t = t_(d); k = (t / d) ** 2.2
+    tone = sum(np.sin(2 * np.pi * np.cumsum(f0 * 2 ** (t / d * 1.5)) / SR) for f0 in (110, 165, 220)) / 3
+    air = (lp_fast(noise(d), 4000) - lp_fast(noise(d), 500)) * 0.6
+    return reverb((tone * 0.35 + air) * k * 0.7, 1.8, 0.3)
+def sfx_tick():                         # woody clock tick
+    t = t_(0.09); x = (np.sin(2 * np.pi * 1700 * t) * 0.6 + np.sin(2 * np.pi * 3100 * t) * 0.3) * np.exp(-t * 90)
+    return reverb(x * 0.35, 0.6, 0.18)
+def sfx_buzz():                         # phone vibrating on a table
+    out = np.zeros(int(1.5 * SR))
+    for k in range(2):
+        t = t_(0.42); x = np.sign(np.sin(2 * np.pi * 172 * t)) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t))
+        x = lp_fast(x, 900) * env(len(t), 0.01, 0.04); p = int(k * 0.62 * SR); out[p:p + len(x)] += x * 0.28
+    return out
+def sfx_heartbeat():
+    out = np.zeros(int(1.3 * SR))
+    for o, a in [(0, 1), (0.24, 0.65)]:
+        t = t_(0.28); b = np.sin(2 * np.pi * 46 * t) * np.exp(-t * 16) * a + lp_fast(noise(0.28), 120) * np.exp(-t * 30) * a
+        p = int(o * SR); out[p:p + len(b)] += b * 0.9
+    return reverb(out, 1.0, 0.2)
+def sfx_tape():                         # tape rewind
+    d = 1.4; t = t_(d); f = 900 * np.exp(-t * 1.2) + 120
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25 + (lp_fast(noise(d), 3000) - lp_fast(noise(d), 600)) * 0.35
+    return x * env(len(t), 0.02, 0.3) * (0.7 + 0.3 * np.sin(2 * np.pi * 9 * t))
+def sfx_swell():                        # soft reversed-cymbal swell for chapter cards
+    d = 1.6; n = noise(d) - lp_fast(noise(d), 2500); k = (t_(d) / d) ** 3
+    return reverb(n * k * 0.18, 1.2, 0.3)[:int(d * SR) + int(0.3 * SR)]
+def sfx_ring():                         # soft ring-back tone (no harsh beeps)
+    out = np.zeros(int(3.2 * SR))
+    for k in range(2):
+        t = t_(1.0); x = (np.sin(2 * np.pi * 425 * t) + 0.5 * np.sin(2 * np.pi * 850 * t)) * env(len(t), 0.03, 0.15)
+        p = int(k * 1.6 * SR); out[p:p + len(x)] += lp_fast(x, 1500) * 0.08
+    return reverb(out, 0.8, 0.2)
 SFX = {k[4:]: v for k, v in globals().items() if k.startswith('sfx_')}
+for weak in ('pop', 'chime', 'crowd', 'flap', 'alert', 'slam'): SFX.pop(weak, None)
+SFX['slam'] = lambda: sfx_impact() * 0.8 + np.pad(sfx_braam(), (0, max(0, len(sfx_impact()) - len(sfx_braam()))))[:len(sfx_impact())]
+
+# ---------------- melancholy piano ----------------
+def piano_note(f, d=3.5, vel=0.7):
+    t = t_(d); B = 0.00035; x = np.zeros_like(t)
+    for n in range(1, 11):
+        fn = n * f * np.sqrt(1 + B * n * n)
+        if fn > 9000: break
+        a = (1 / n ** 1.35) * (0.55 + 0.45 * vel) ** (n * 0.4)
+        dec = np.exp(-t * (0.55 + 0.32 * n)) * 0.75 + np.exp(-t * (2.5 + 1.2 * n)) * 0.25
+        for det in (-0.6, 0.6):          # two slightly detuned strings
+            x += a * dec * np.sin(2 * np.pi * (fn + det * n * 0.15) * t)
+    ham = lp_fast(noise(0.03), 2500) * np.exp(-t_(0.03) * 120) * 0.15
+    x[:len(ham)] += ham
+    return x * vel * env(len(t), 0.002, 0.6) / 4
+def mood_piano(d):
+    out = np.zeros(int(d * SR) + int(4 * SR)); bar = 3.2
+    prog = [(45, [57, 60, 64]), (41, [57, 60, 65]), (38, [57, 62, 65]), (40, [56, 59, 64])]   # Am  F  Dm  E
+    mel = [76, 74, 72, 71, 72, 69, 71, 68]
+    tt, i = 0.0, 0
+    while tt < d:
+        root, ch = prog[i % 4]
+        def put(m, at, v, dur=4.5):
+            q = int(at * SR)
+            if q < len(out): n_ = piano_note(note(m), dur, v); out[q:q + len(n_)] += n_[:len(out) - q]
+        put(root, tt, 0.55); put(root + 12, tt + 0.02, 0.35)
+        for k, m in enumerate(ch): put(m, tt + 0.45 + k * 0.38, 0.38)
+        if i % 2 == 0: put(mel[(i // 2) % len(mel)], tt + 1.7, 0.5)
+        if i % 4 == 3: put(mel[((i // 2) + 1) % len(mel)], tt + 2.5, 0.42)
+        tt += bar; i += 1
+    return reverb(out[:int(d * SR)], 3.2, 0.42) [:int(d * SR)] * 1.5
+
 
 # ---------------- MUSIC (moods) ----------------
 def pad(freqs, d, bright=0.3, amp=0.12):
@@ -132,7 +226,7 @@ def mood_hopeful(d):
         tt += bar; i += 1
     return out
 def mood_silence(d): return np.zeros(int(d * SR))
-MOODS = {'sunny': mood_sunny, 'tense': mood_tense, 'hopeful': mood_hopeful, 'silence': mood_silence}
+MOODS = {'sunny': mood_sunny, 'tense': mood_tense, 'hopeful': mood_hopeful, 'silence': mood_silence, 'piano': mood_piano}
 
 def read_audio(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
@@ -151,7 +245,7 @@ def main(cues_p, tl_p, ep, out_p):
     cache = {}
     for c in C['cues']:
         nm = c['name']
-        if nm not in SFX: continue
+        if nm not in SFX: print('  (skipped weak/unknown sfx:', nm + ')'); continue
         if nm not in cache: cache[nm] = SFX[nm]()
         s = cache[nm] * c.get('gain', 1); p = int(c['t'] * SR)
         if p < N: fx[p:p + len(s)] += s[:N - p]
@@ -165,7 +259,7 @@ def main(cues_p, tl_p, ep, out_p):
     # duck music under voice
     if have_vo:
         envl = lp_fast((np.abs(vo) > 0.02).astype(float), 4); music *= 1 - 0.55 * np.clip(envl * 3, 0, 1)
-    mix = music * 0.45 + fx * 0.7 + vo * 1.0   # subtle bed: music sits ~7 dB lower
+    mix = music * 0.45 + fx * 0.6 + vo * 1.0   # subtle bed; piano mood carries its own gain
     mix /= max(1e-6, np.max(np.abs(mix))) / 0.89
     st = np.stack([mix, mix], 1)
     with wave.open(out_p, 'wb') as w:

@@ -192,3 +192,41 @@ function GUST(p={}){
 const CAST_V3 = { YOU, VALE, HALE, PIP, GUST };
 const POSES = { YOU: YOU_POSES, VALE: VALE_POSES, HALE: HALE_POSES, PIP: PIP_POSES };
 if(typeof module!=='undefined') module.exports={PAL,SKIN,FACE,marker,MARKER_DEFS,place,...CAST_V3};
+
+/* =====================================================================
+   PEOPLE — a pool of varied extras built from all four bodies.
+   person(i, props) draws pool entry i (wraps around). Use for crowds,
+   neighbours, shoppers, strangers. Never gives anyone a coral beanie.
+   ===================================================================== */
+const HAIR = ['#1A110C', '#2A1B14', '#5A3A22', '#8A5A2A', '#C9A36A', '#3A2A4A'];
+const PEOPLE = [
+  ['YOU',  { hoodie: '#6B5CA5', jeans: '#2A2A3A', skin: SKIN.e, hairStyle: 'afro', hair: HAIR[0] }],
+  ['VALE', { mic: false, blazer: PAL.teal, shirt: PAL.cream, trousers: '#2A2A3A', skin: SKIN.a, hair: HAIR[4] }],
+  ['YOU',  { hoodie: PAL.mustard, jeans: '#3A3577', skin: SKIN.a, hairStyle: 'short', hair: HAIR[3] }],
+  ['HALE', { cardigan: '#9ED8D6', trousers: '#4A4A5A', skin: SKIN.d, grey: '#E6E1D6' }],
+  ['VALE', { mic: false, blazer: '#6B5CA5', shirt: PAL.white, trousers: PAL.indigo, skin: SKIN.c, hair: HAIR[0] }],
+  ['PIP',  { hoodie: PAL.mustard, pants: '#3A3577', skin: SKIN.a, hair: HAIR[4] }],
+  ['YOU',  { hoodie: '#9ED8D6', jeans: '#2A2A3A', skin: SKIN.c, hairStyle: 'bun', hair: HAIR[1] }],
+  ['VALE', { mic: false, blazer: PAL.mustard, shirt: PAL.white, trousers: '#3A3577', skin: SKIN.e, hair: HAIR[1] }],
+  ['YOU',  { hoodie: '#D95D39', jeans: '#2A2A3A', skin: SKIN.b, hairStyle: 'long', hair: HAIR[2] }],
+  ['HALE', { cardigan: '#6B5CA5', trousers: '#3A3A4A', skin: SKIN.b, grey: '#CFC8BA' }],
+  ['PIP',  { hoodie: '#6B5CA5', pants: '#2A2A3A', skin: SKIN.e, hair: HAIR[0] }],
+  ['YOU',  { hoodie: PAL.teal, jeans: '#4A4A5A', skin: SKIN.d, hairStyle: 'short', hair: HAIR[0] }],
+  ['VALE', { mic: false, blazer: '#9ED8D6', shirt: PAL.white, trousers: '#2A2A3A', skin: SKIN.b, hair: HAIR[5] }],
+  ['YOU',  { hoodie: '#F2EFE6', jeans: '#3A3577', skin: SKIN.e, hairStyle: 'short', hair: HAIR[0] }],
+];
+function person(i, p = {}) {
+  const [rig, style] = PEOPLE[((i % PEOPLE.length) + PEOPLE.length) % PEOPLE.length];
+  const fn = { YOU, VALE, HALE, PIP }[rig];
+  const props = { seed: i * 1.7, marker: false, ...p, style: { ...style, ...(p.style || {}) } };
+  const set = { YOU: YOU_POSES, VALE: VALE_POSES, HALE: HALE_POSES, PIP: PIP_POSES }[rig];
+  if (typeof props.pose === 'string' && !set[props.pose]) props.pose = (set.shrug && /present|explain|wave/.test(props.pose)) ? 'shrug' : (set.wave && /present|explain|shrug/.test(props.pose)) ? 'wave' : 'idle';
+  if (typeof props.pose === 'object' && rig !== 'YOU') props.pose = 'idle';
+  return fn(props);
+}
+/* crowd(c, specs, o): specs = [[x, y, scale, poolIndex, props], …]; o.depth adds haze and softness for far rows */
+function crowd(specs, o = {}) {
+  const body = specs.map(([x, y, s, i, p]) => place(x, y, s, person(i, p || {}))).join('');
+  if (!o.far) return body;
+  return `<g opacity="${o.op ?? 0.88}" filter="url(#dof2)">${body}</g>`;
+}

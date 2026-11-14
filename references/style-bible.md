@@ -35,8 +35,8 @@ Extras: `extra(style, props)` in `film.js` reuses YOU's rig with different hoodi
 ## Character rig rules (v2: emotional dial)
 
 - **Expressions, from calm to extreme:**
-  - Calm and positive: `neutral`, `happy`, `smug`, `determined`, `joyful` (closed ^^ eyes, big open grin, blush), `awe` (huge sparkling pupils, floating star sparkles), `tearsHappy` (happy closed eyes with tear streams).
-  - Negative: `sad`, `heartbroken` (wet eyes, tears, frown), `crying` (wailing mouth, tear streams), `shocked`, `terrified` (pinprick pupils, wailing mouth, sweat, body shake), `angry` (grimace, vein mark, slight shake).
+  - Calm and positive: `neutral`, `happy`, `smug`, `determined`, `joyful` (closed ^^ eyes, big open grin, blush), `awe` (huge pupils with a star glint), `tearsHappy` (moved: glossy eyes and a small smile).
+  - Negative: `sad`, `heartbroken` (glossy eyes, frown), `crying` (glossy eyes, wailing mouth), `shocked`, `terrified` (pinprick pupils, wailing mouth, body shake), `angry` (grimace, slight shake).
 - **Every emotional beat changes expression on the line it belongs to:** `...E(c, [[0,'sad'], [c.at('L41'),'crying'], [c.at('L41')+1.3,'tearsHappy']])`. `emotion()` adds a blink across each change, so the switch never pops.
 - **Reactions get a squash-and-stretch take:** `squash: take(c.lt, t0, amount)`.
 - **Nobody stands still.** `alive()` adds sway and breathing to every character automatically. `terrified` and `angry` add a body shake.
@@ -99,15 +99,33 @@ Open on the most dramatic moment, never on the calm setup:
 
 A `{"id":"M1","silent":4.2}` line in `script.json` makes a music- and SFX-only beat with no voice and no captions.
 
-## Sound
+## Sound (cinematic, restrained)
 
-- **Score:** synthesised moods set in `MOODS`.
-  - `sunny`: plucky major arpeggio, used for the cold open.
-  - `silence`: a beat of nothing before a turn.
-  - `tense`: drone, wind and heartbeat pulse.
-  - `hopeful`: warm pad chords.
-- **SFX:** `whoosh` (auto on cuts), `slam` (auto on SLAM words), `flap`, `alert`, `glitch`, `static`, `tick`, `pop`, `chime`, `riser`, `heartbeat`, `crowd`, `ring`.
-- **Music is a subtle bed.** It's mixed about 7 dB under the effects and voice, and ducks further under the voice. The final mix is normalised to -14 LUFS.
+- **Score moods** (`MOODS` in `film.js`):
+  - `tense`: low drone and wind, very quiet.
+  - `sunny`: soft plucks for light moments.
+  - `hopeful`: warm pads.
+  - `piano`: a melancholy solo piano in A minor (Am–F–Dm–E, broken chords, a sparse melody, hall reverb).
+  - `silence`: nothing.
+- **Piano is only for the emotional chapters** (the fear beat, the call, the elder's lesson, the finale and the sign-off). Never under comedy or facts.
+- **SFX palette** (`tools/audio.py`): `impact` (sub drop + thump), `braam` (trailer brass), `slam` (impact + braam, automatic on SLAM words), `whoosh`, `riser`, `tick`, `buzz` (phone), `ring` (soft ring-back), `heartbeat`, `tape` (rewind), `swell` (chapter cards), `glitch`, `static`.
+- **Use few.** About 20–30 effects per 6-minute episode, only where something physically happens or a beat lands. No automatic whoosh on every cut (`cutSfx` is opt-in). No pops, chimes, beeps or crowd hiss. The old weak sounds are blocked in `audio.py`.
+- **Levels:** music about 7 dB under the effects, effects under the voice, music ducks under the voice, and the final mix is normalised to -14 LUFS.
+
+## Cinematic finish
+
+- **Widescreen bars** (`BAR` in `player.js`) on every story scene. Studio shots set `noBars: true` and stay TV-framed, which separates the broadcast from the world.
+- **Grade:** warm highlights and teal shadows (soft-light), gentle bloom, film grain, vignette.
+- **Depth:** the far layer of `layers()` is softly blurred, and background extras use `crowd(..., {far:true})`.
+- **No emoji-style tears, sweat drops or floating sparkles.** Sadness is glossy eyes plus brows plus posture. Joy is closed eyes and a grin.
+
+## People
+
+Whenever the narration covers more than our characters ("everyone", "the street", "people", "strangers", shops, parks, crowds), fill the scene with extras from `PEOPLE` via `crowd([[x, y, scale, poolIndex, props], …], {far:true})`.
+
+- The pool mixes all four bodies (adults in hoodies with afro, short, bun or long hair; blazer-wearing women; elders; kids) in varied colours and skin tones.
+- Extras never wear the coral beanie, and they have no markers unless the scene needs them.
+- Give them their own emotions, gestures and walk cycles, and a `seed` so they don't sway in sync.
 
 ## Never
 

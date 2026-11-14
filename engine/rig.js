@@ -127,6 +127,8 @@ function faceFX(F, ex, ey, t=0, s=1){   // ex: [left eye x, right eye x], ey: ey
   if(F.vein) o+=`<path d="M${ex[1]+10*s} ${ey-46*s} l${8*s} ${-8*s} m${-2*s} ${8*s} l${8*s} ${8*s} m${-14*s} ${-2*s} l${-8*s} ${8*s} m${2*s} ${-8*s} l${-8*s} ${-8*s}" stroke="${PAL.rimRed}" stroke-width="${4.5*s}" stroke-linecap="round"/>`;
   return o;
 }
+/* Tears, sweat drops and floating sparkles are intentionally NOT used (they read as emoji).
+   Emotion = glossy eyes (wet), brows, mouth, posture and camera. */
 /* alive(): idle sway, breathing, panic shake and squash/stretch, all about the feet */
 function alive(svg, p, F){
   const t=p.t||0, e=p.energy??1, sd=p.seed||0;
@@ -168,16 +170,16 @@ function sweat(x,y,s=1){ return `<path d="M${x} ${y} q${9*s} ${15*s} 0 ${22*s} q
 const FACE = {
   neutral:  { eye:{lid:0.22, lower:0, pupil:1.05, size:1},   brow:{angle:-2, lift:0,  curve:-4}, mouth:'neutral' },
   shocked:  { eye:{lid:0,    pupil:0.55, size:1.22}, brow:{angle:6,  lift:22, curve:-10}, mouth:'shocked' },
-  panicked: { eye:{lid:0, lower:0.16, pupil:0.45, size:1.28}, brow:{angle:24, lift:16, curve:-2}, mouth:'panicked', sweat:true },
+  panicked: { eye:{lid:0, lower:0.16, pupil:0.45, size:1.28}, brow:{angle:24, lift:16, curve:-2}, mouth:'panicked' },
   smug:     { eye:{lid:0.45, lower:0.14, pupil:1},           brow:{angle:-8, lift:0, asym:16}, mouth:'smirk' },
   sad:      { eye:{lid:0.38, lower:0.1, pupil:1.05, look:[0,0.3]}, brow:{angle:16, lift:6, curve:-2}, mouth:'neutral' },
-  terrified:{ eye:{lid:0, lower:0, pupil:0.32, size:1.38}, brow:{angle:32, lift:24, curve:2}, mouth:'wail', sweat:true, shake:1.4 },
-  crying:   { eye:{lid:0.32, lower:0.12, pupil:1.1, wet:true}, brow:{angle:26, lift:8, curve:0}, mouth:'wail', tears:true },
-  tearsHappy:{ eye:{happy:true}, brow:{angle:16, lift:12, curve:-4}, mouth:'smile', tears:true, blush:true },
+  terrified:{ eye:{lid:0, lower:0, pupil:0.32, size:1.38}, brow:{angle:32, lift:24, curve:2}, mouth:'wail', shake:1.4 },
+  crying:   { eye:{lid:0.32, lower:0.12, pupil:1.1, wet:true}, brow:{angle:26, lift:8, curve:0}, mouth:'wail' },
+  tearsHappy:{ eye:{lid:0.34, lower:0.18, pupil:1.15, wet:true}, brow:{angle:18, lift:10, curve:-4}, mouth:'smile' },   // moved: glossy eyes + small smile
   joyful:   { eye:{happy:true}, brow:{angle:-6, lift:18, curve:-12}, mouth:'joy', blush:true },
-  awe:      { eye:{lid:0, pupil:1.4, size:1.22, sparkle:true}, brow:{angle:10, lift:20, curve:-10}, mouth:'o', sparkle:true },
-  angry:    { eye:{lid:0.36, lower:0.12, pupil:0.8}, brow:{angle:-30, lift:-6, curve:4}, mouth:'grimace', vein:true, shake:0.4 },
-  heartbroken:{ eye:{lid:0.42, lower:0.1, pupil:1.15, wet:true}, brow:{angle:22, lift:6, curve:0}, mouth:'frown', tears:true },
+  awe:      { eye:{lid:0, pupil:1.4, size:1.22, sparkle:true}, brow:{angle:10, lift:20, curve:-10}, mouth:'o' },
+  angry:    { eye:{lid:0.36, lower:0.12, pupil:0.8}, brow:{angle:-30, lift:-6, curve:4}, mouth:'grimace', shake:0.4 },
+  heartbroken:{ eye:{lid:0.42, lower:0.1, pupil:1.15, wet:true}, brow:{angle:22, lift:6, curve:0}, mouth:'frown' },
   determined:{ eye:{lid:0.28, pupil:1}, brow:{angle:-16, lift:0, curve:-2}, mouth:'smirk' },
   happy:    { eye:{lid:0.12, lower:0, pupil:1.1}, brow:{angle:-4, lift:12, curve:-10}, mouth:'smile' },
 };
@@ -291,10 +293,13 @@ function YOU(p={}){
   const HX=hx, HY=-268+hy;
   let h='';
   const headD=ellipseD(0,0,60,57);
+  const HS=S.hairStyle, HC=S.hair;
+  if(HS==='afro') h+=`<circle cx="0" cy="-26" r="80" fill="${HC}" stroke="${K}" stroke-width="6"/>`;
+  if(HS==='long') h+=`<path d="M-66 -20 C -72 -80, 72 -84, 66 -20 L 70 70 C 40 84, -40 84, -70 70 Z" fill="${HC}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`;
   h+=`<circle cx="-60" cy="4" r="12" fill="${S.skin}" stroke="${K}" stroke-width="5"/><circle cx="60" cy="4" r="12" fill="${S.skin}" stroke="${K}" stroke-width="5"/>`;
   h+=`<path d="${headD}" fill="${S.skin}" stroke="${K}" stroke-width="6"/>`;
   h+=cel(headD,-16,-6,0.2);
-  h+=castShadow(`M-60 -28 C -20 -10, 20 -10, 60 -28 L60 -60 L-60 -60Z`,0.28,headD); // beanie brim shadow
+  if(!HS) h+=castShadow(`M-60 -28 C -20 -10, 20 -10, 60 -28 L60 -60 L-60 -60Z`,0.28,headD); // beanie brim shadow
   h+=castShadow(`M-40 40 C -20 66, 20 66, 40 40 L40 80 L-40 80Z`,0.3); // chin shadow on hood
   h+=`<path d="M-50 -24 C -40 -36, -28 -36, -20 -30" stroke="${S.hair}" stroke-width="8" stroke-linecap="round" fill="none"/>`; // fringe peeking
   // face
@@ -305,12 +310,19 @@ function YOU(p={}){
   h+=mouth(F.mouth, 2+look[0]*6, 38, 1);
   if(F.sweat) h+=sweat(58,-30)+sweat(-66,-10,0.7);
   h+=faceFX(F,[-22,24],2,t);
+  if(HS){ // hair instead of the beanie (extras)
+    if(HS!=='afro') h+=`<path d="M-61 -6 C -68 -74, 68 -78, 61 -6 C 46 -34, 20 -38, 4 -30 C -16 -40, -44 -34, -61 -6Z" fill="${HC}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`;
+    else h+=`<path d="M-58 -10 C -50 -40, 50 -40, 58 -10 C 40 -26, -40 -26, -58 -10Z" fill="${HC}"/>`;
+    if(HS==='bun') h+=`<circle cx="6" cy="-74" r="22" fill="${HC}" stroke="${K}" stroke-width="5"/>`;
+    h+=`<path d="M-34 -52 C -14 -60, 14 -60, 30 -54" stroke="#fff" stroke-width="4" opacity="0.15" fill="none" stroke-linecap="round"/>`;
+  } else {
   // beanie, tilted
   const beanie=`M-62 -22 C -70 -100, 66 -108, 62 -30 Z`;
   h+=g(`<path d="${beanie}" fill="${S.beanie}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>${cel(beanie,-14,-4,0.22)}
       <path d="M-66 -40 C -20 -56, 30 -56, 66 -44 L 66 -18 C 30 -30, -20 -30, -66 -14 Z" fill="${shadeColor(S.beanie,0.88)}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
       <path d="M-40 -44 v24 M-20 -48 v26 M0 -50 v26 M20 -49 v26 M40 -46 v25" stroke="${K}" stroke-width="2.5" opacity="0.35"/>
       <circle cx="12" cy="-96" r="14" fill="${S.beanie}" stroke="${K}" stroke-width="5"/>`, `translate(0,-22) rotate(-9,0,-40)`);
+  }
   h+=brow(-22,-26,-1,{...F.brow,len:36,w:11})+brow(24,-26,1,{...F.brow,len:36,w:11});
   const head=g(h, `translate(${HX},${HY}) rotate(${hr})`);
   // --- front arm (right)
@@ -359,8 +371,8 @@ function VALE(p={}){
   body+=castShadow(`M-20 -280 L20 -280 L10 -262 L-10 -262Z`,0.3); // collar shadow
   body+=`<path d="M0 -214 V-130" stroke="${K}" stroke-width="4"/><circle cx="8" cy="-176" r="4.5" fill="${K}"/><circle cx="8" cy="-152" r="4.5" fill="${K}"/>`;
   body+=`<path d="M-44 -168 h22" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`; // pocket flap
-  // mic clip on lapel
-  body+=`<path d="M-30 -244 q-6 -8 -2 -16" stroke="${K}" stroke-width="3" fill="none"/><circle cx="-28" cy="-238" r="10" fill="${PAL.mustard}" stroke="${K}" stroke-width="4"/><path d="M-33 -241 h10" stroke="${K}" stroke-width="2" opacity="0.5"/>`;
+  // mic clip on lapel (host only)
+  if(S.mic!==false) body+=`<path d="M-30 -244 q-6 -8 -2 -16" stroke="${K}" stroke-width="3" fill="none"/><circle cx="-28" cy="-238" r="10" fill="${PAL.mustard}" stroke="${K}" stroke-width="4"/><path d="M-33 -241 h10" stroke="${K}" stroke-width="2" opacity="0.5"/>`;
   // neck
   body+=`<path d="M-11 -312 L-11 -280 L11 -280 L11 -312Z" fill="${S.skin}" stroke="${K}" stroke-width="5"/>`+castShadow(`M-11 -296 L11 -288 L11 -280 L-11 -280Z`,0.3);
   // head (slightly smaller → taller proportions)

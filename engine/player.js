@@ -39,6 +39,7 @@ function globalCam(t, s, c) {
   return `translate(${960 + dx},${540 + dy}) rotate(${rot}) scale(${z}) translate(-960,-540)`;
 }
 const TRANS = ['whip', 'zoom', 'whipL', 'flash', 'zoom', 'whip'];
+const BAR = 72;   // letterbox bar height (2.35:1 ≈ 1920×817 picture)
 function autoTrans(s, c, body) {
   if (s.trans || s.cutSfx === false || s.i === 0) return body;
   const type = s.transType || TRANS[s.i % TRANS.length], lt = c.lt;
@@ -55,8 +56,12 @@ function frameSVG(f) {
   if (!s.noDust) body += dust(t);
   body = `<g transform="${globalCam(t, s, c)}">${body}</g>`;
   body = autoTrans(s, c, body);
-  if (s.hud) body += s.hud(c);
-  if (!s.noCaptions) body += captionLayer(_chunks, t, s.captionY ? { y: s.captionY } : {});
+  // cinematic grade: warm highlights / teal shadows (soft-light), gentle bloom
+  body += `<rect width="1920" height="1080" fill="url(#grade)" style="mix-blend-mode:soft-light" opacity="0.32"/><rect width="1920" height="1080" fill="url(#bloom)" style="mix-blend-mode:screen"/>`;
+  const bars = !s.noBars;                       // 2.35:1 letterbox on story scenes; the studio stays TV-framed
+  if (bars) body += `<rect width="1920" height="${BAR}" fill="#050409"/><rect y="${1080 - BAR}" width="1920" height="${BAR}" fill="#050409"/>`;
+  if (s.hud) body += bars ? `<g transform="translate(0,${BAR - 26})">${s.hud(c)}</g>` : s.hud(c);
+  if (!s.noCaptions) body += captionLayer(_chunks, t, { y: s.captionY ?? (bars ? 1036 : 1000) });
   if (s.trans) body += s.trans(c);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080"><defs>${DEFS}</defs>${body}<rect width="1920" height="1080" filter="url(#grain)"/></svg>`;
 }
@@ -67,7 +72,7 @@ function getCues() {
   const S = layout(), cues = [];
   S.forEach(s => {
     (s.sfx || []).forEach(([lt, name, gain]) => cues.push({ t: s.start + lt, name, gain: gain ?? 1 }));
-    if (s.cutSfx !== false && s.i > 0) cues.push({ t: s.start, name: s.cutSfx || 'whoosh', gain: 0.5 });
+    if (s.cutSfx && s.i > 0) cues.push({ t: s.start, name: s.cutSfx, gain: 0.5 });   // opt-in only: no whoosh on every cut
   });
   _chunks.forEach(ch => { if (ch.slam) cues.push({ t: ch.start, name: 'slam', gain: 1 }); });
   return { cues, moods: (typeof MOODS !== 'undefined' ? MOODS : []).map(m => ({ ...m, t: m.at ? TIMELINE.lines.find(l => l.id === m.at).start + (m.off || 0) : m.t })), total: S[S.length - 1].end };

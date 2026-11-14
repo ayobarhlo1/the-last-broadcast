@@ -38,6 +38,9 @@ const push = (c, z0, z1, e = ease.inOut) => lerp(z0, z1, e(clamp(c.p)));
 /* ---------- shared defs, injected once per frame ---------- */
 const DEFS = `
 <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0"/></filter>
+<filter id="dof" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="dof2"><feGaussianBlur stdDeviation="1.3"/></filter>
+<linearGradient id="grade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB070"/><stop offset="0.5" stop-color="#808080"/><stop offset="1" stop-color="#1E6E8A"/></linearGradient>
+<radialGradient id="bloom" cx="0.5" cy="0.35" r="0.6"><stop offset="0" stop-color="#FFD9B0" stop-opacity="0.16"/><stop offset="1" stop-color="#FFD9B0" stop-opacity="0"/></radialGradient>
 <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="blur14"><feGaussianBlur stdDeviation="14"/></filter>
 <filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
@@ -180,7 +183,7 @@ function camK(keys, lt, extra = {}) {
 /* parallax: far layer moves `depth` as much as the near layer */
 function layers(far, near, c, depth = 0.35) {
   const f = { ...c, x: 960 + ((c.x ?? 960) - 960) * depth, y: 540 + ((c.y ?? 540) - 540) * depth, z: 1 + ((c.z ?? 1) - 1) * depth, rot: (c.rot || 0) * depth, shake: (c.shake || 0) * 0.5 };
-  return cam(far, f) + cam(near, c);
+  return `<g filter="url(#dof)">${cam(far, f)}</g>` + cam(near, c);   // soft background = depth of field
 }
 /* floating dust / embers overlay */
 function dust(t, col = '#FFE9C9', n = 26, op = 0.35) {
