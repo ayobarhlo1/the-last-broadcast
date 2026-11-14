@@ -32,6 +32,8 @@ def timeline(ep):
     t = S.get('lead_in', 0.4); lines = []; voiced = 0
     for ln in S['lines']:
         d = None
+        if 'silent' in ln:                      # music/SFX-only beat: no voice, no captions
+            lines.append({'id': ln['id'], 'text': '', 'start': round(t, 3), 'end': round(t + ln['silent'], 3), 'gap': 0}); t += ln['silent']; continue
         for ext in ('mp3', 'wav', 'm4a'):
             f = os.path.join(ep, 'voice', f"{ln['id']}.{ext}")
             if os.path.exists(f): d = dur_of(f); voiced += 1; break
@@ -57,15 +59,19 @@ def vo_sheet(ep, S):
            'Text in **bold** carries extra emphasis. A `[pause]` tag means a short beat inside the line.', '',
            '| ID | Line | Direction |', '|---|---|---|']
     for ln in S['lines']:
+        if 'silent' in ln: continue
         txt = re.sub(r'\^([^^]+)\^', r'**\1**', ln['text']); txt = re.sub(r'\*([^*]+)\*', r'**\1**', txt)
         out.append(f"| `{ln['id']}` | {txt} | {ln.get('direction', '')} |")
     out += ['', '## Plain text', '', 'For pasting the whole script in one go to preview the read:', '', '```']
-    out += [spoken(ln['text']) for ln in S['lines']] + ['```', '']
+    out += [spoken(ln['text']) for ln in S['lines'] if 'silent' not in ln] + ['```', '']
     p = os.path.join(ep, 'VOICEOVER_ELEVENLABS.md'); open(p, 'w').write('\n'.join(out)); return p
 
 def stage(ep, TL):
     work = os.path.join(ep, 'build', 'work'); os.makedirs(work, exist_ok=True)
-    for f in os.listdir(ENGINE): shutil.copy(os.path.join(ENGINE, f), work)
+    for f in os.listdir(ENGINE):
+        src = os.path.join(ENGINE, f)
+        if os.path.isdir(src): shutil.copytree(src, os.path.join(work, f), dirs_exist_ok=True)
+        else: shutil.copy(src, work)
     shutil.copy(os.path.join(ep, 'film.js'), work)
     open(os.path.join(work, 'timeline.js'), 'w').write('window.TIMELINE=' + json.dumps(TL) + ';')
     json.dump(TL, open(os.path.join(ep, 'build', 'timeline.json'), 'w'), indent=1)

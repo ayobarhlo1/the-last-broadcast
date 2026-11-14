@@ -72,11 +72,14 @@ function eye(cx, cy, o={}){
   const id=uid('eye'), lk=o.look||[0,0], pr=7*(o.pupil??1)*(o.size||1);
   const px=cx+lk[0]*(rx-pr-2)+(o.shake||0), py=cy+lk[1]*(ry-pr-2);
   const lid=o.lid||0, low=o.lower||0;
+  if(o.happy) return `<path d="M${cx-rx} ${cy+5} Q${cx} ${cy-ry*1.1} ${cx+rx} ${cy+5}" stroke="${K}" stroke-width="6.5" fill="none" stroke-linecap="round"/>`;
   let s=`<defs><clipPath id="${id}"><path d="${ellipseD(cx,cy,rx,ry)}"/></clipPath></defs>`;
   s+=`<path d="${ellipseD(cx,cy,rx,ry)}" fill="${PAL.white}"/>`;
   s+=`<g clip-path="url(#${id})">`;
   s+=`<circle cx="${px}" cy="${py}" r="${pr}" fill="${K}"/>`;
   s+=`<circle cx="${px+pr*0.35}" cy="${py-pr*0.4}" r="${Math.max(1.6,pr*0.32)}" fill="#fff"/>`;
+  if(o.sparkle){ const k=pr*0.9; s+=`<path d="M${px-k*0.2} ${py-k*0.9} l${k*0.25} ${k*0.6} l${k*0.6} ${k*0.25} l${-k*0.6} ${k*0.25} l${-k*0.25} ${k*0.6} l${-k*0.25} ${-k*0.6} l${-k*0.6} ${-k*0.25} l${k*0.6} ${-k*0.25}Z" fill="#fff"/><circle cx="${px-pr*0.45}" cy="${py+pr*0.45}" r="${pr*0.18}" fill="#fff"/>`; }
+  if(o.wet) s+=`<ellipse cx="${cx}" cy="${cy+ry*0.82}" rx="${rx}" ry="${ry*0.38}" fill="#9EE6FF" opacity="0.55"/><path d="M${cx-rx*0.6} ${cy+ry*0.55} q${rx*0.6} ${-ry*0.12} ${rx*1.2} 0" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.8"/>`;
   // eyelids drawn in skin colour with an ink lash line
   if(lid>0){ const ly=cy-ry+lid*ry*2;
     s+=`<path d="M${cx-rx-2} ${cy-ry-4} H${cx+rx+2} V${ly} Q${cx} ${ly+ry*0.25} ${cx-rx-2} ${ly}Z" fill="${o.skin}"/>`;
@@ -107,7 +110,57 @@ function mouth(type, cx, cy, s=1){
     panicked:`<path d="M${cx-22*s} ${cy} q${4*s} ${-6*s} ${10*s} -2 q${6*s} ${-4*s} ${12*s} -2 q${6*s} ${-2*s} ${11*s} 0 q${6*s} ${2*s} ${11*s} 4 q${2*s} ${16*s} ${-22*s} ${18*s} q${-24*s} ${-2*s} ${-22*s} ${-18*s}Z" fill="${K}"/>
       <path d="M${cx-16*s} ${cy+2*s} h${32*s} v${6*s} h${-32*s}Z" fill="#fff"/>`,
   };
+  T.wail=`<path d="M${cx-20*s} ${cy-4*s} Q${cx} ${cy-14*s} ${cx+20*s} ${cy-4*s} L${cx+14*s} ${cy+24*s} Q${cx} ${cy+30*s} ${cx-14*s} ${cy+24*s}Z" fill="${K}"/><ellipse cx="${cx}" cy="${cy+20*s}" rx="${9*s}" ry="${5*s}" fill="${PAL.coral}"/><path d="M${cx-14*s} ${cy-6*s} h${28*s}" stroke="#fff" stroke-width="${4*s}"/>`;
+  T.joy=`<path d="M${cx-24*s} ${cy-6*s} Q${cx} ${cy-2*s} ${cx+24*s} ${cy-6*s} Q${cx+20*s} ${cy+26*s} ${cx} ${cy+26*s} Q${cx-20*s} ${cy+26*s} ${cx-24*s} ${cy-6*s}Z" fill="${K}"/><path d="M${cx-18*s} ${cy-4*s} Q${cx} ${cy}  ${cx+18*s} ${cy-4*s} L${cx+16*s} ${cy+3*s} Q${cx} ${cy+6*s} ${cx-16*s} ${cy+3*s}Z" fill="#fff"/><ellipse cx="${cx}" cy="${cy+18*s}" rx="${10*s}" ry="${6*s}" fill="${PAL.coral}"/>`;
+  T.grimace=`<rect x="${cx-20*s}" y="${cy-6*s}" width="${40*s}" height="${16*s}" rx="${6*s}" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M${cx-20*s} ${cy+2*s} h${40*s} M${cx-8*s} ${cy-6*s} v${16*s} M${cx+6*s} ${cy-6*s} v${16*s}" stroke="${K}" stroke-width="2.5"/>`;
+  T.frown=`<path d="M${cx-14*s} ${cy+8*s} q${14*s} ${-14*s} ${28*s} 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   return T[type]||T.neutral;
+}
+function faceFX(F, ex, ey, t=0, s=1){   // ex: [left eye x, right eye x], ey: eye y
+  let o='';
+  if(F.blush) o+=`<ellipse cx="${ex[0]-6*s}" cy="${ey+28*s}" rx="${13*s}" ry="${7*s}" fill="${PAL.coral}" opacity="0.4"/><ellipse cx="${ex[1]+6*s}" cy="${ey+28*s}" rx="${13*s}" ry="${7*s}" fill="${PAL.coral}" opacity="0.4"/>`;
+  if(F.tears) ex.forEach((x,i)=>{ const p=((t*1.3)+i*0.5)%1;
+    o+=`<path d="M${x-5*s} ${ey+18*s} q${-4*s} ${30*s} ${-2*s} ${54*s}" stroke="#9EE6FF" stroke-width="${7*s}" fill="none" stroke-linecap="round" opacity="0.85"/>`;
+    o+=`<path d="M${x-7*s} ${ey+20*s+p*60*s} q${6*s} ${9*s} 0 ${14*s} q${-6*s} ${-5*s} 0 ${-14*s}Z" fill="#9EE6FF" stroke="${K}" stroke-width="2.5" opacity="${1-p}"/>`; });
+  if(F.sparkle) for(let i=0;i<4;i++){ const a=t*1.5+i*1.57, r=(70+10*Math.sin(t*3+i))*s, x=Math.cos(a)*r, y=ey-20*s+Math.sin(a)*r*0.6, k=(0.6+0.4*Math.sin(t*6+i))*8*s;
+    o+=`<path d="M${x} ${y-k} L${x+k*0.3} ${y-k*0.3} L${x+k} ${y} L${x+k*0.3} ${y+k*0.3} L${x} ${y+k} L${x-k*0.3} ${y+k*0.3} L${x-k} ${y} L${x-k*0.3} ${y-k*0.3}Z" fill="${PAL.mustard}"/>`; }
+  if(F.vein) o+=`<path d="M${ex[1]+10*s} ${ey-46*s} l${8*s} ${-8*s} m${-2*s} ${8*s} l${8*s} ${8*s} m${-14*s} ${-2*s} l${-8*s} ${8*s} m${2*s} ${-8*s} l${-8*s} ${-8*s}" stroke="${PAL.rimRed}" stroke-width="${4.5*s}" stroke-linecap="round"/>`;
+  return o;
+}
+/* alive(): idle sway, breathing, panic shake and squash/stretch, all about the feet */
+function alive(svg, p, F){
+  const t=p.t||0, e=p.energy??1, sd=p.seed||0;
+  const sway=Math.sin(t*1.05+sd)*1.4*e, br=1+Math.sin(t*2.1+sd)*0.012*e;
+  const sh=(F&&F.shake? Math.sin(t*61)*F.shake*1.6 + Math.sin(t*37)*F.shake : 0);
+  const [sx,sy]=p.squash||[1,1];
+  return `<g transform="translate(${sh},0) rotate(${sway}) scale(${sx},${sy*br})">${svg}</g>`;
+}
+/* blend two poses (numbers lerp, names switch at the midpoint) */
+function poseMix(a, b, k){
+  if(typeof a==='number' && typeof b==='number') return a+(b-a)*k;
+  if(Array.isArray(a) && Array.isArray(b)) return a.map((v,i)=>poseMix(v,b[i],k));
+  if(a && b && typeof a==='object'){ const o={}; for(const key of new Set([...Object.keys(a),...Object.keys(b)])) o[key]=(key in a && key in b)?poseMix(a[key],b[key],k):(k<0.5?a[key]:b[key]); return o; }
+  return k<0.5?a:b;
+}
+/* keyframed pose: keys=[[t,'pointing'],[t2,'idle'],…]; d = blend time */
+function gesture(set, keys, t, d=0.35){
+  const P=n=>typeof n==='string'?set[n]:n;
+  let cur=P(keys[0][1]);
+  for(let i=1;i<keys.length;i++){ const [tk,nm]=keys[i]; if(t<tk) break; const k=Math.min(1,(t-tk)/d); const e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2; cur=poseMix(P(keys[i-1][1]),P(nm),e); }
+  return cur;
+}
+/* keyframed expression with an automatic blink across each change */
+function emotion(keys, t){
+  let ex=keys[0][1], blink=0;
+  for(const [tk,nm] of keys){ if(t>=tk) ex=nm; const d=Math.abs(t-tk); if(d<0.09) blink=Math.max(blink,1-d/0.09); }
+  return { expression:ex, blink };
+}
+/* squash & stretch "take" starting at t0 */
+function take(t, t0, amt=1){
+  const u=t-t0; if(u<0||u>0.9) return [1,1];
+  if(u<0.08){ const k=u/0.08; return [1+0.08*k*amt, 1-0.1*k*amt]; }
+  const k=(u-0.08)/0.82, osc=Math.exp(-k*5)*Math.cos(k*14);
+  return [1-0.07*osc*amt, 1+0.1*osc*amt];
 }
 function sweat(x,y,s=1){ return `<path d="M${x} ${y} q${9*s} ${15*s} 0 ${22*s} q${-9*s} ${-7*s} 0 ${-22*s}Z" fill="#9EE6FF" stroke="${K}" stroke-width="3"/>`; }
 
@@ -118,6 +171,14 @@ const FACE = {
   panicked: { eye:{lid:0, lower:0.16, pupil:0.45, size:1.28}, brow:{angle:24, lift:16, curve:-2}, mouth:'panicked', sweat:true },
   smug:     { eye:{lid:0.45, lower:0.14, pupil:1},           brow:{angle:-8, lift:0, asym:16}, mouth:'smirk' },
   sad:      { eye:{lid:0.38, lower:0.1, pupil:1.05, look:[0,0.3]}, brow:{angle:16, lift:6, curve:-2}, mouth:'neutral' },
+  terrified:{ eye:{lid:0, lower:0, pupil:0.32, size:1.38}, brow:{angle:32, lift:24, curve:2}, mouth:'wail', sweat:true, shake:1.4 },
+  crying:   { eye:{lid:0.32, lower:0.12, pupil:1.1, wet:true}, brow:{angle:26, lift:8, curve:0}, mouth:'wail', tears:true },
+  tearsHappy:{ eye:{happy:true}, brow:{angle:16, lift:12, curve:-4}, mouth:'smile', tears:true, blush:true },
+  joyful:   { eye:{happy:true}, brow:{angle:-6, lift:18, curve:-12}, mouth:'joy', blush:true },
+  awe:      { eye:{lid:0, pupil:1.4, size:1.22, sparkle:true}, brow:{angle:10, lift:20, curve:-10}, mouth:'o', sparkle:true },
+  angry:    { eye:{lid:0.36, lower:0.12, pupil:0.8}, brow:{angle:-30, lift:-6, curve:4}, mouth:'grimace', vein:true, shake:0.4 },
+  heartbroken:{ eye:{lid:0.42, lower:0.1, pupil:1.15, wet:true}, brow:{angle:22, lift:6, curve:0}, mouth:'frown', tears:true },
+  determined:{ eye:{lid:0.28, pupil:1}, brow:{angle:-16, lift:0, curve:-2}, mouth:'smirk' },
   happy:    { eye:{lid:0.12, lower:0, pupil:1.1}, brow:{angle:-4, lift:12, curve:-10}, mouth:'smile' },
 };
 
@@ -207,6 +268,7 @@ function YOU(p={}){
   let back='', body='', front='';
   // --- legs + sneakers
   const LG={ slouch:[[-20,-96],[-24,-14],[22,-96],[26,-14]], stance:[[-20,-96],[-40,-14],[22,-96],[36,-14]], knock:[[-20,-96],[-30,-14],[22,-96],[30,-14]] }[P.legs];
+  if(p.walk!=null){ const w=p.walk; LG[1]=[LG[1][0]+Math.sin(w)*20,LG[1][1]]; LG[3]=[LG[3][0]-Math.sin(w)*20,LG[3][1]]; }
   const knee = P.legs==='knock'?[[-6,-52],[6,-52]]:[[LG[0][0]-2,-55],[LG[2][0]+2,-55]];
   body+=limb(LG[0],knee[0],LG[1],S.jeans,30)+limb(LG[2],knee[1],LG[3],S.jeans,30);
   const shoe=(x,dir)=>`<path d="M${x-26*dir} 0 C ${x-30*dir} -14, ${x-20*dir} -24, ${x-6*dir} -24 L${x+10*dir} -24 C ${x+30*dir} -22, ${x+40*dir} -10, ${x+38*dir} 0 Z" fill="${S.shoe}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M${x-26*dir} -5 H${x+38*dir}" stroke="${K}" stroke-width="4"/><path d="M${x-26*dir} 0 H${x+38*dir} v-5 H${x-26*dir}Z" fill="${PAL.coral}"/>`;
@@ -242,6 +304,7 @@ function YOU(p={}){
   h+=`<path d="M${2+look[0]*6} 16 q6 6 -2 10" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.6"/>`;
   h+=mouth(F.mouth, 2+look[0]*6, 38, 1);
   if(F.sweat) h+=sweat(58,-30)+sweat(-66,-10,0.7);
+  h+=faceFX(F,[-22,24],2,t);
   // beanie, tilted
   const beanie=`M-62 -22 C -70 -100, 66 -108, 62 -30 Z`;
   h+=g(`<path d="${beanie}" fill="${S.beanie}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>${cel(beanie,-14,-4,0.22)}
@@ -256,7 +319,7 @@ function YOU(p={}){
   let art = body + head + front;
   if(p.pose==='handsOnHead'){ // arms must sit over the head
     art = body + head + arm(P.L) + front; }
-  let out = withRim(art, p.rimLightColor, p.rimSide||1);
+  let out = alive(withRim(art, p.rimLightColor, p.rimSide||1), p, F);
   out = `<ellipse cx="0" cy="4" rx="84" ry="13" fill="#000" opacity="0.28"/>` + out;
   if(p.marker!==false) out += g(marker({t, ...(p.marker||{})}), `translate(${HX*0.6},${HY-150})`);
   return out;
@@ -269,6 +332,8 @@ const VALE_STYLE = { skin:SKIN.d, blazer:PAL.coral, shirt:PAL.white, trousers:PA
 const VALE_POSES = {
   idle:       { head:[0,0,3],   L:[[-60,-262],[-92,-200],[-54,-170],'hip',150], R:[[60,-262],[74,-196],[70,-140],'rest',0], legs:'contra' },
   pointing:   { head:[-6,-2,-6],L:[[-60,-262],[-130,-268],[-196,-292],'point',0], R:[[60,-262],[74,-196],[70,-140],'rest',0], legs:'contra' },
+  present:    { head:[-4,0,-5], L:[[-60,-262],[-92,-200],[-54,-170],'hip',150], R:[[60,-262],[118,-232],[150,-268],'open',-40], legs:'contra' },
+  explain:    { head:[0,0,4],   L:[[-60,-262],[-104,-214],[-128,-246],'open',-150], R:[[60,-262],[104,-214],[128,-246],'open',-30], legs:'contra' },
   handsOnHead:{ head:[0,4,0],   L:[[-60,-262],[-140,-318],[-86,-392],'clutch',61], R:[[60,-262],[140,-318],[86,-392],'clutch',-61], legs:'wide' },
 };
 function VALE(p={}){
@@ -278,6 +343,7 @@ function VALE(p={}){
   let body='';
   // legs — long, tapered trousers, pointed shoes
   const LG={contra:[[-18,-150],[-8,-14],[18,-150],[34,-14]], wide:[[-18,-150],[-44,-14],[18,-150],[44,-14]]}[P.legs];
+  if(p.walk!=null){ const w=p.walk; LG[1]=[LG[1][0]+Math.sin(w)*22,LG[1][1]]; LG[3]=[LG[3][0]-Math.sin(w)*22,LG[3][1]]; }
   body+=limb(LG[0],[LG[0][0]-4,-80],LG[1],S.trousers,28)+limb(LG[2],[LG[2][0]+6,-80],LG[3],S.trousers,28);
   const shoe=(x,dir)=>`<path d="M${x-14*dir} 0 L${x-14*dir} -18 L${x+8*dir} -18 L${x+40*dir} -2 L${x+40*dir} 0Z" fill="${S.shoe}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
   body+=shoe(LG[1][0],-1)+shoe(LG[3][0],1);
@@ -314,6 +380,7 @@ function VALE(p={}){
   h+=`<path d="M-33 -6 l-8 -6 M35 -6 l8 -6" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`;
   h+=mouth(F.mouth, 2+look[0]*5, 32, 0.9);
   if(F.sweat) h+=sweat(50,-34)+sweat(-58,-14,0.7);
+  h+=faceFX(F,[-19,21],4,t,0.9);
   // fringe: sharp diagonal cut
   h+=`<path d="M-56 -10 C -60 -60, -20 -74, 6 -72 C 40 -70, 60 -56, 56 -24 L 30 -40 L 10 -26 L -20 -40 Z" fill="${S.hair}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`;
   h+=`<path d="M-30 -58 C -10 -66, 20 -66, 36 -56" stroke="#fff" stroke-width="4" opacity="0.18" fill="none" stroke-linecap="round"/>`;
@@ -321,7 +388,7 @@ function VALE(p={}){
   const head=g(h, `translate(${HX},${HY}) rotate(${hr})`);
   const front=arm(P.R);
   let art = p.pose==='handsOnHead' ? body+head+front+arm(P.L) : body+head+front;
-  let out = withRim(art, p.rimLightColor, p.rimSide||1);
+  let out = alive(withRim(art, p.rimLightColor, p.rimSide||1), p, F);
   out = `<ellipse cx="0" cy="4" rx="74" ry="12" fill="#000" opacity="0.28"/>` + out;
   if(p.marker!==false) out += g(marker({t, color:PAL.coral, ...(p.marker||{})}), `translate(${HX*0.6},${HY-140})`);
   return out;

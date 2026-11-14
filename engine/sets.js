@@ -83,9 +83,10 @@ function houses(y0, col, lit, seed = 3) {
   });
   return s;
 }
-function setStreet(o = {}) {
+function setStreet(o = {}) { return sky(o) + streetNear(o); }
+function streetNear(o = {}) {
   const t = o.t ?? 0;
-  let s = sky(o);
+  let s = '';
   s += `<path d="M-200 650 C300 600 600 640 900 610 C1200 580 1500 630 2120 600 L2120 1300 L-200 1300Z" fill="#1B1845"/>`;
   s += houses(660, '#13113A', o.lit ?? 0.5, o.seed ?? 3);
   s += `<path d="M760 1300 L900 650 L1020 650 L1160 1300Z" fill="#221F52"/>`;
@@ -97,9 +98,10 @@ function setStreet(o = {}) {
 }
 
 /* ---------- ROOFTOP ---------- */
-function setRooftop(o = {}) {
+function setRooftop(o = {}) { return sky({ ...o, dawn: o.dawn ?? 0.15 }) + rooftopNear(o); }
+function rooftopNear(o = {}) {
   const t = o.t ?? 0;
-  let s = sky({ ...o, dawn: o.dawn ?? 0.15 });
+  let s = '';
   const r = rng(11);
   for (let i = 0; i < 26; i++) { const x = i * 80 - 40, h = 120 + r() * 260, y = 820 - h; s += `<rect x="${x}" y="${y}" width="${66 + r() * 20}" height="${h + 300}" fill="${lerpColor('#191640', '#241F55', r())}"/>`; for (let k = 0; k < h / 30; k++) for (let j = 0; j < 3; j++) if (r() < 0.45) s += `<rect x="${x + 8 + j * 20}" y="${y + 12 + k * 30}" width="10" height="14" fill="${PAL.mustard}" opacity="${0.5 + 0.5 * Math.sin(t * 2 + i + k)}"/>`; }
   s += `<rect x="-200" y="800" width="2320" height="500" fill="#100E2A"/><rect x="-200" y="800" width="2320" height="24" fill="#2A2770"/><rect x="-200" y="824" width="2320" height="6" fill="#000" opacity="0.4"/>`;

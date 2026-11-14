@@ -30,6 +30,7 @@ function HALE(p={}){
   let body='';
   // legs — slightly bent at the knee, loafers
   const LG={bent:[[-18,-96],[-14,-52],[-22,-12],[18,-96],[22,-50],[26,-12]], knock:[[-18,-96],[-4,-52],[-26,-12],[18,-96],[6,-52],[30,-12]]}[P.legs];
+  if(p.walk!=null){ const w=p.walk; LG[2]=[LG[2][0]+Math.sin(w)*18,LG[2][1]]; LG[1]=[LG[1][0]+Math.sin(w)*9,LG[1][1]]; LG[5]=[LG[5][0]-Math.sin(w)*18,LG[5][1]]; LG[4]=[LG[4][0]-Math.sin(w)*9,LG[4][1]]; }
   body+=limb(LG[0],LG[1],LG[2],S.trousers,26)+limb(LG[3],LG[4],LG[5],S.trousers,26);
   const shoe=(x,dir)=>`<path d="M${x-18*dir} 0 C ${x-22*dir} -12, ${x-14*dir} -20, ${x} -20 L${x+16*dir} -18 C ${x+34*dir} -14, ${x+38*dir} -6, ${x+36*dir} 0Z" fill="${S.shoe}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M${x} -16 h${12*dir}" stroke="${K}" stroke-width="3"/>`;
   body+=shoe(LG[2][0],-1)+shoe(LG[5][0],1);
@@ -69,6 +70,7 @@ function HALE(p={}){
   h+=mouth(F.mouth, 2+look[0]*4, 50, 0.85);
   h+=`<path d="M-30 34 C -20 24, -6 26, 2 32 C 10 26, 24 24, 34 34 C 26 44, 12 42, 2 38 C -8 42, -22 44, -30 34Z" fill="${S.grey}" stroke="${K}" stroke-width="4.5" stroke-linejoin="round"/>`;
   if(F.sweat) h+=sweat(54,-40)+sweat(-62,-20,0.7);
+  h+=faceFX(F,[-26,28],0,t);
   // bushy grey brows float above the lenses
   const bb={...F.brow, len:36, w:13, color:S.grey, curve:(F.brow.curve??-6)-2};
   h+=brow(-26,-36,-1,bb)+brow(28,-36,1,bb);
@@ -76,7 +78,7 @@ function HALE(p={}){
   const head=g(h, `translate(${HX},${HY}) rotate(${hr})`);
   let art = body + head;
   art += (P.L[5]==='back' ? '' : arm(P.L)) + g(arm(P.R), `translate(${jit},${-jit})`);
-  let out = withRim(art, p.rimLightColor, p.rimSide||1);
+  let out = alive(withRim(art, p.rimLightColor, p.rimSide||1), p, F);
   out = `<ellipse cx="0" cy="4" rx="80" ry="12" fill="#000" opacity="0.28"/>` + out;
   if(p.marker!==false) out += g(marker({t, ...(p.marker||{})}), `translate(${HX*0.6},${HY-150})`);
   return out;
@@ -101,6 +103,7 @@ function PIP(p={}){
   const [hx,hy,hr]=P.head; const arm=mkArm(S.hoodie,S.skin,22,0.85,S.hoodie);
   let body='';
   const LG={apart:[[-14,-62],[-22,-32],[-22,-10],[14,-62],[22,-32],[24,-10]], knock:[[-14,-62],[-4,-34],[-20,-10],[14,-62],[4,-34],[22,-10]]}[P.legs];
+  if(p.walk!=null){ const w=p.walk; LG[2]=[LG[2][0]+Math.sin(w)*18,LG[2][1]]; LG[1]=[LG[1][0]+Math.sin(w)*9,LG[1][1]]; LG[5]=[LG[5][0]-Math.sin(w)*18,LG[5][1]]; LG[4]=[LG[4][0]-Math.sin(w)*9,LG[4][1]]; }
   body+=limb(LG[0],LG[1],LG[2],S.pants,22)+limb(LG[3],LG[4],LG[5],S.pants,22);
   const shoe=(x,dir)=>`<path d="M${x-18*dir} 0 C ${x-22*dir} -14, ${x-10*dir} -22, ${x+4*dir} -20 C ${x+24*dir} -18, ${x+30*dir} -8, ${x+28*dir} 0Z" fill="${S.shoe}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M${x-4*dir} -14 l${8*dir} 4 m${-4*dir} -8 l${8*dir} 4" stroke="${S.lace}" stroke-width="3.5" stroke-linecap="round"/>`;
   body+=shoe(LG[2][0],-1)+shoe(LG[5][0],1);
@@ -129,10 +132,11 @@ function PIP(p={}){
   h+=`<ellipse cx="-36" cy="22" rx="10" ry="6" fill="${PAL.coral}" opacity="0.3"/><ellipse cx="38" cy="22" rx="10" ry="6" fill="${PAL.coral}" opacity="0.3"/>`;
   h+=mouth(F.mouth, 2+look[0]*4, 34, 0.8);
   if(F.sweat) h+=sweat(50,-30,0.8);
+  h+=faceFX(F,[-20,22],4,t,0.85);
   h+=brow(-20,-22,-1,{...F.brow,len:24,w:8})+brow(22,-22,1,{...F.brow,len:24,w:8});
   const head=g(h, `translate(${HX},${HY}) rotate(${hr})`);
   let art = body + head + arm(P.R);
-  let out = withRim(art, p.rimLightColor, p.rimSide||1);
+  let out = alive(withRim(art, p.rimLightColor, p.rimSide||1), p, F);
   out = g(out, `translate(0,${-lift}) scale(${1+sq},${1-sq})`);
   out = `<ellipse cx="0" cy="4" rx="${56-b*14}" ry="${10-b*3}" fill="#000" opacity="${0.28-b*0.1}"/>` + out;
   if(p.marker!==false) out += g(marker({t, ...(p.marker||{})}), `translate(${HX*0.6},${HY-lift-130}) scale(0.85)`);
@@ -179,10 +183,12 @@ function GUST(p={}){
   f+=mouth(F.mouth, 1+look[0]*3, 18, 0.62);
   f+=brow(-11,-28,-1,{...F.brow,len:20,w:7})+brow(13,-28,1,{...F.brow,len:20,w:7});
   if(F.sweat) f+=sweat(28,-30,0.6);
+  f+=faceFX(F,[-11,13],-6,t,0.6);
   art+=g(f, `translate(${fx},${fy})`);
-  let out = withRim(art, p.rimLightColor, p.rimSide||1);
+  let out = alive(withRim(art, p.rimLightColor, p.rimSide||1), p, F);
   return `<ellipse cx="0" cy="4" rx="42" ry="8" fill="#000" opacity="0.25"/>` + out;
 }
 
 const CAST_V3 = { YOU, VALE, HALE, PIP, GUST };
+const POSES = { YOU: YOU_POSES, VALE: VALE_POSES, HALE: HALE_POSES, PIP: PIP_POSES };
 if(typeof module!=='undefined') module.exports={PAL,SKIN,FACE,marker,MARKER_DEFS,place,...CAST_V3};

@@ -132,27 +132,71 @@ function chunkLine(line) {
   const flush = () => { if (cur.length) chunks.push(cur), cur = []; };
   words.forEach(w => {
     if (w.slam) { flush(); chunks.push([w]); return; }
-    cur.push(w); if (cur.length >= 3 || /[.,!?—…:]$/.test(w.w)) flush();
+    cur.push(w); if (cur.length >= 4 || (/[.,!?—…:]$/.test(w.w) && cur.length >= 2) || /[.!?…]$/.test(w.w)) flush();
   });
   flush();
   const total = chunks.reduce((a, c) => a + c.reduce((b, w) => b + weight(w), 0), 0);
   let t = line.start; const span = (line.end - line.start) - (line.gap || 0);
   return chunks.map(c => { const d = span * c.reduce((b, w) => b + weight(w), 0) / total; const r = { words: c, start: t, end: t + d, slam: c[0].slam }; t += d; return r; });
 }
+/* Subtitles v2 — Nunito 900, sentence case, small, karaoke highlight.
+   Active word = mustard, *keywords* = coral, the rest warm cream, on a soft ink pill. */
+const SUB = { font: "Nunito", size: 46, cream: '#FFF4DC', active: '#FFC93C', key: '#FF7A6B' };
 function captionLayer(chunks, t, o = {}) {
-  const ch = chunks.find(c => t >= c.start && t < c.end + (c.slam ? 0.35 : 0.12));
+  const ch = chunks.find(c => t >= c.start && t < c.end + (c.slam ? 0.4 : 0.1));
   if (!ch) return '';
   const lt = t - ch.start;
-  if (ch.slam) {   // big kinetic slam word
-    const k = ease.back(seg(lt, 0, 0.28)), z = lerp(2.4, 1, k), op = seg(lt, 0, 0.08) * (1 - seg(t, ch.end + 0.15, ch.end + 0.35));
+  if (ch.slam) {
+    const k = ease.back(seg(lt, 0, 0.3)), z = lerp(1.9, 1, k), op = seg(lt, 0, 0.06) * (1 - seg(t, ch.end + 0.2, ch.end + 0.4));
     const word = ch.words[0].w.replace(/[^\w%'.!?-]/g, '');
-    const size = Math.min(300, 1500 / Math.max(4, word.length));
-    return `<g opacity="${op}" transform="translate(960,560) scale(${z}) rotate(${lerp(-6, -2, k)})"><text text-anchor="middle" y="${size * 0.35}" font-size="${size}" font-weight="900" fill="${PAL.coral}" filter="url(#textGlow)" stroke="${PAL.ink}" stroke-width="16" paint-order="stroke" stroke-linejoin="round" letter-spacing="4">${esc(word.toUpperCase())}</text></g>`;
+    const size = Math.min(230, 1300 / Math.max(4, word.length));
+    return `<g opacity="${op}" transform="translate(960,540) scale(${z}) rotate(${lerp(-8, -3, k)})"><text text-anchor="middle" y="${size * 0.35}" font-family="${SUB.font}" font-size="${size}" font-weight="900" fill="${PAL.coral}" filter="url(#textGlow)" stroke="${PAL.ink}" stroke-width="16" paint-order="stroke" stroke-linejoin="round" letter-spacing="3">${esc(word.toUpperCase())}</text></g>`;
   }
-  const k = ease.back(seg(lt, 0, 0.18)), y = o.y ?? 1012;
-  let spans = ch.words.map(w => `<tspan fill="${w.key ? PAL.coral : PAL.cream}">${esc(w.w.toUpperCase())} </tspan>`).join('');
-  return `<g transform="translate(960,${y}) scale(${lerp(0.7, 1, k)})" opacity="${seg(lt, 0, 0.06)}"><text text-anchor="middle" font-size="70" font-weight="900" letter-spacing="1" stroke="${PAL.ink}" stroke-width="15" paint-order="stroke" stroke-linejoin="round">${spans}</text></g>`;
+  // per-word timing inside the chunk
+  const W = ch.words, wt = W.map(w => w.w.length + 2), tot = wt.reduce((a, b) => a + b, 0);
+  let acc = 0; const starts = wt.map(v => { const s0 = ch.start + (ch.end - ch.start) * acc / tot; acc += v; return s0; });
+  const k = ease.out(seg(lt, 0, 0.16)), y = o.y ?? 1000, size = SUB.size;
+  const text = W.map(w => w.w).join(' '), wpx = text.length * size * 0.53 + 56;
+  const spans = W.map((w, i) => {
+    const on = t >= starts[i] && (i === W.length - 1 || t < starts[i + 1]);
+    const col = on ? SUB.active : w.key ? SUB.key : SUB.cream;
+    return `<tspan fill="${col}"${on ? ' dy="0"' : ''}>${esc(w.w)}${i < W.length - 1 ? ' ' : ''}</tspan>`;
+  }).join('');
+  return `<g transform="translate(960,${y + (1 - k) * 14})" opacity="${k}">
+    <rect x="${-wpx / 2}" y="${-size * 0.98}" width="${wpx}" height="${size * 1.42}" rx="${size * 0.71}" fill="${PAL.ink}" opacity="0.42"/>
+    <text text-anchor="middle" font-family="${SUB.font}" font-size="${size}" font-weight="900" letter-spacing="0.5" stroke="${PAL.ink}" stroke-width="7" paint-order="stroke" stroke-linejoin="round">${spans}</text></g>`;
 }
+
+/* ---------- keyframed camera ----------
+   keys: [{t, x, y, z, rot, e:'inOut'|'out'|'back'|'snap'}]; returns a cam() options object */
+function camK(keys, lt, extra = {}) {
+  let a = keys[0], b = keys[0];
+  for (let i = 0; i < keys.length; i++) { if (lt >= keys[i].t) { a = keys[i]; b = keys[i + 1] || keys[i]; } }
+  const span = Math.max(0.001, b.t - a.t), raw = clamp((lt - a.t) / span);
+  const e = b.e === 'snap' ? ease.out(clamp((lt - a.t) / 0.28)) : b.e === 'out' ? ease.out(raw) : b.e === 'back' ? ease.back(raw) : b.e === 'linear' ? raw : ease.inOut(raw);
+  const v = k => lerp(a[k] ?? (k === 'z' ? 1 : k === 'rot' ? 0 : k === 'x' ? 960 : 540), b[k] ?? (k === 'z' ? 1 : k === 'rot' ? 0 : k === 'x' ? 960 : 540), e);
+  return { x: v('x'), y: v('y'), z: v('z'), rot: v('rot'), t: lt, ...extra };
+}
+/* parallax: far layer moves `depth` as much as the near layer */
+function layers(far, near, c, depth = 0.35) {
+  const f = { ...c, x: 960 + ((c.x ?? 960) - 960) * depth, y: 540 + ((c.y ?? 540) - 540) * depth, z: 1 + ((c.z ?? 1) - 1) * depth, rot: (c.rot || 0) * depth, shake: (c.shake || 0) * 0.5 };
+  return cam(far, f) + cam(near, c);
+}
+/* floating dust / embers overlay */
+function dust(t, col = '#FFE9C9', n = 26, op = 0.35) {
+  const r = rng(77); let s = '';
+  for (let i = 0; i < n; i++) { const sp = 8 + r() * 22, x = (r() * 2200 + t * sp * (r() < 0.5 ? 1 : -1)) % 2200 - 140, y = ((r() * 1300 - t * sp * 0.7) % 1300 + 1300) % 1300 - 110, rad = 1.2 + r() * 2.6;
+    s += `<circle cx="${x}" cy="${y}" r="${rad}" fill="${col}" opacity="${op * (0.4 + 0.6 * Math.sin(t * (0.8 + r()) + i) ** 2)}"/>`; }
+  return s;
+}
+/* light sweep across the frame (motion-graphics accent) */
+function lightSweep(lt, d = 0.9, col = '#FFFFFF') {
+  if (lt < 0 || lt > d) return '';
+  const k = ease.inOut(lt / d), x = lerp(-700, 2600, k);
+  return `<g opacity="0.22"><path d="M${x} -100 L${x + 260} -100 L${x - 140} 1180 L${x - 400} 1180Z" fill="${col}" filter="url(#blur30)"/></g>`;
+}
+/* animated underline / highlight bar for fact cards */
+const underline = (x, y, w, lt, col = PAL.coral, d = 0.5) => `<rect x="${x - w / 2}" y="${y}" width="${w * ease.out(seg(lt, 0, d))}" height="10" rx="5" fill="${col}"/>`;
 
 /* =====================================================================
    TRANSITIONS — contour ripple (signature), flash, black dip

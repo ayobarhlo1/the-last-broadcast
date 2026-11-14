@@ -11,6 +11,24 @@
   },
   "lines": [
     {
+      "id": "L04",
+      "text": "At six thirteen this morning, the sky cracked open. Nobody knows why.",
+      "direction": "Measured, like reading breaking news.",
+      "pause": 0.3
+    },
+    {
+      "id": "L05",
+      "text": "What we do know is this: you have about *nine hours*.",
+      "direction": "Lean in. Slight weight on 'nine hours'.",
+      "pause": 0.35
+    },
+    {
+      "id": "M1",
+      "silent": 4.2,
+      "text": "",
+      "direction": "Music + SFX only: flash-forward montage of the day, then rewind."
+    },
+    {
       "id": "L01",
       "text": "Good morning. It's six twelve, and today's forecast is sunny, with a light breeze from the—",
       "direction": "Bright, chirpy TV-presenter energy. Cut off abruptly on 'the—'.",
@@ -27,18 +45,6 @@
       "text": "Okay. Today's forecast has been updated. There is a *one hundred percent* chance of… ^ENDING^.",
       "direction": "Back to professional. Long beat before 'ending', then say it flat.",
       "pause": 0.6
-    },
-    {
-      "id": "L04",
-      "text": "At six thirteen this morning, the sky cracked open. Nobody knows why.",
-      "direction": "Measured, like reading breaking news.",
-      "pause": 0.3
-    },
-    {
-      "id": "L05",
-      "text": "What we do know is this: you have about *nine hours*.",
-      "direction": "Lean in. Slight weight on 'nine hours'.",
-      "pause": 0.8
     },
     {
       "id": "L06",
@@ -376,5 +382,6 @@
       "direction": "Teaser read. Slightly mysterious.",
       "pause": 0.4
     }
-  ]
+  ],
+  "hook": "Cold open = flash-forward: L04-L05 over the crack + countdown, a silent montage of the day (M1), then rewind to L01."
 }

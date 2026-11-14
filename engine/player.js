@@ -15,7 +15,7 @@ function layout() {
   });
   // make shots contiguous; padding pushes nothing (pads are already in timeline gaps)
   for (let i = 0; i < _shots.length - 1; i++) _shots[i].end = _shots[i + 1].start;
-  _chunks = TIMELINE.lines.flatMap(chunkLine);
+  _chunks = TIMELINE.lines.filter(l => l.text && l.text.trim()).flatMap(chunkLine);
   return _shots;
 }
 function shotAt(t) { const S = layout(); for (const s of S) if (t >= s.start && t < s.end) return s; return S[S.length - 1]; }
@@ -24,9 +24,37 @@ function ctxFor(s, t) {
   return { t, lt: t - s.start, d: s.end - s.start, p: (t - s.start) / (s.end - s.start), shot: s,
     line: id => ({ start: L[id].start - s.start, end: L[id].end - s.start }), at: id => L[id].start - s.start };
 }
+/* global camera life: intro push on every cut, punch-in on keywords,
+   hard punch + shake on SLAM words, slow handheld drift */
+function globalCam(t, s, c) {
+  let z = 1.018, shk = 0;   // tiny overscan so the drift never shows an edge
+  if (!s.noIntro) z += 0.06 * (1 - ease.out(seg(c.lt, 0, 0.8)));
+  for (const ch of _chunks) {
+    if (t < ch.start || t > ch.start + 1.2) continue;
+    const u = t - ch.start;
+    if (ch.slam) { const d = Math.exp(-u * 3.2); z += 0.11 * (u < 0.1 ? u / 0.1 : d); shk += 16 * Math.exp(-u * 5); }
+    else if (ch.words.some(w => w.key)) z += 0.035 * (u < 0.12 ? u / 0.12 : Math.exp(-(u - 0.12) * 2.4));
+  }
+  const dx = Math.sin(t * 0.37) * 7 + (shk ? Math.sin(t * 57) * shk : 0), dy = Math.cos(t * 0.29) * 5 + (shk ? Math.cos(t * 49) * shk * 0.7 : 0), rot = Math.sin(t * 0.23) * 0.4;
+  return `translate(${960 + dx},${540 + dy}) rotate(${rot}) scale(${z}) translate(-960,-540)`;
+}
+const TRANS = ['whip', 'zoom', 'whipL', 'flash', 'zoom', 'whip'];
+function autoTrans(s, c, body) {
+  if (s.trans || s.cutSfx === false || s.i === 0) return body;
+  const type = s.transType || TRANS[s.i % TRANS.length], lt = c.lt;
+  if (type === 'flash') return body + flash(lt, 0.2);
+  const d = type === 'zoom' ? 0.38 : 0.3; if (lt > d) return body;
+  const k = ease.out(lt / d), id = 'tr' + s.i;
+  if (type === 'zoom') return `<defs><filter id="${id}"><feGaussianBlur stdDeviation="${14 * (1 - k)}"/></filter></defs><g filter="url(#${id})" transform="translate(960,540) scale(${lerp(1.35, 1, k)}) translate(-960,-540)">${body}</g>`;
+  const dir = type === 'whipL' ? -1 : 1;
+  return `<defs><filter id="${id}" x="-20%" width="140%"><feGaussianBlur stdDeviation="${70 * (1 - k)} 0"/></filter></defs><g filter="url(#${id})" transform="translate(${dir * 460 * (1 - k)},0)">${body}</g>`;
+}
 function frameSVG(f) {
   const t = f / TIMELINE.fps, s = shotAt(t), c = ctxFor(s, t);
   let body = s.draw(c);
+  if (!s.noDust) body += dust(t);
+  body = `<g transform="${globalCam(t, s, c)}">${body}</g>`;
+  body = autoTrans(s, c, body);
   if (s.hud) body += s.hud(c);
   if (!s.noCaptions) body += captionLayer(_chunks, t, s.captionY ? { y: s.captionY } : {});
   if (s.trans) body += s.trans(c);

@@ -103,7 +103,7 @@ def mood_sunny(d):
     i = 0; tt = 0.0
     while tt < d:
         ch = chords[(i // 8) % 4]; m = ch[i % 3] + (12 if i % 4 == 3 else 0)
-        p = int(tt * SR); pl = pluck(note(m), 0.5, 0.11); out[p:p + len(pl)] += pl[:len(out) - p]
+        p = int(tt * SR); pl = pluck(note(m), 0.5, 0.06); out[p:p + len(pl)] += pl[:len(out) - p]
         if i % 8 == 0:
             pd = pad([note(x - 12) for x in ch], min(beat * 8, d - tt), 0.2, 0.07); out[p:p + len(pd)] += pd[:len(out) - p]
         tt += beat / 2; i += 1
@@ -117,7 +117,7 @@ def mood_tense(d):
     for k in np.arange(0, d, 1.0):
         p = int(k * SR); b = np.sin(2 * np.pi * 60 * t_(0.25)) * np.exp(-t_(0.25) * 14); pulse[p:p + len(b)] += b[:len(pulse) - p] * 0.5
     hi = pad([note(81), note(84)], d, 0.1, 0.03) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.05 * t))
-    return drone * 0.12 + wind * 0.06 + pulse * 0.1 + hi
+    return drone * 0.07 + wind * 0.035 + pulse * 0.0 + hi * 0.8
 def mood_hopeful(d):
     out = np.zeros(int(d * SR)); bar = 2.6
     chords = [[53, 57, 60, 64], [48, 52, 55, 59], [45, 48, 52, 57], [43, 47, 50, 55]]  # Fmaj7 Cmaj7 Am7 G
@@ -165,7 +165,7 @@ def main(cues_p, tl_p, ep, out_p):
     # duck music under voice
     if have_vo:
         envl = lp_fast((np.abs(vo) > 0.02).astype(float), 4); music *= 1 - 0.55 * np.clip(envl * 3, 0, 1)
-    mix = music * 1.0 + fx * 0.9 + vo * 1.0
+    mix = music * 0.45 + fx * 0.7 + vo * 1.0   # subtle bed: music sits ~7 dB lower
     mix /= max(1e-6, np.max(np.abs(mix))) / 0.89
     st = np.stack([mix, mix], 1)
     with wave.open(out_p, 'wb') as w:

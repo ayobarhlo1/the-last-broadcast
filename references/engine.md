@@ -18,6 +18,20 @@ VALE({...}) HALE({...}) PIP({...bounce: 0..1}) GUST({ expression, angle, flutter
 - **`t`:** drives breathing, the marker bob and pulse, panic jitter, Pip's auto-bounce and Gust's flutter. Freeze time by passing a constant.
 - **New pose:** add it to `YOU_POSES` / `VALE_POSES` / `HALE_POSES` / `PIP_POSES` as joint coordinates. Check it in a still.
 
+## Motion and emotion helpers (v2)
+
+| Function | Purpose |
+|---|---|
+| `emotion(keys, lt)` | `[[t,'sad'],[t2,'crying']]` → `{expression, blink}`. Spread it into the character props. The film's shortcut is `E(c, keys)`. |
+| `gesture(POSES, keys, lt, blend)` | Keyframed pose with joint-by-joint blending (`YOU_POSES`, `VALE_POSES`, `HALE_POSES`, `PIP_POSES`). |
+| `take(lt, t0, amt)` | Squash-and-stretch reaction. Pass it as `squash:`. |
+| `walk: phase` | Leg swing on YOU, VALE, HALE and PIP. Advance it with time (`c.lt*7`). |
+| `seed:` | De-syncs the idle sway between characters. `energy:` scales it. |
+| `camK(keys, lt, extra)` | Keyframed camera: `{t,x,y,z,rot,e}`. |
+| `layers(far, near, cam, depth)` | Parallax. The film helpers `street(c, cam, setOpts, chars)` and `roof(...)` wrap it. |
+| `lightSweep(lt)`, `underline(x,y,w,lt)`, `dust(t)`, `flash(lt)` | Motion-graphics accents. |
+| `globalCam` / `autoTrans` (in `player.js`) | Automatic: intro push, keyword punch, SLAM shake, drift, rotating transitions. Opt out with `noIntro`, `transType`, `noDust`. |
+
 ## Core (`core.js`)
 
 | Function | Purpose |

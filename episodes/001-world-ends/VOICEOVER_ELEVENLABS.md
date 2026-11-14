@@ -18,11 +18,11 @@ Text in **bold** carries extra emphasis. A `[pause]` tag means a short beat insi
 
 | ID | Line | Direction |
 |---|---|---|
+| `L04` | At six thirteen this morning, the sky cracked open. Nobody knows why. | Measured, like reading breaking news. |
+| `L05` | What we do know is this: you have about **nine hours**. | Lean in. Slight weight on 'nine hours'. |
 | `L01` | Good morning. It's six twelve, and today's forecast is sunny, with a light breeze from the— | Bright, chirpy TV-presenter energy. Cut off abruptly on 'the—'. |
 | `L02` | …hold on. | Quiet, off-guard, half to herself. |
 | `L03` | Okay. Today's forecast has been updated. There is a **one hundred percent** chance of… ***ENDING***. | Back to professional. Long beat before 'ending', then say it flat. |
-| `L04` | At six thirteen this morning, the sky cracked open. Nobody knows why. | Measured, like reading breaking news. |
-| `L05` | What we do know is this: you have about **nine hours**. | Lean in. Slight weight on 'nine hours'. |
 | `L06` | This is The Last Broadcast. And this is what the last day on Earth would actually look like. | Title read. Confident and warm. |
 | `H1` | Hour one. | Crisp chapter call. |
 | `L07` | Your phone explodes. | Matter-of-fact. |
@@ -85,11 +85,11 @@ Text in **bold** carries extra emphasis. A `[pause]` tag means a short beat insi
 For pasting the whole script in one go to preview the read:
 
 ```
+At six thirteen this morning, the sky cracked open. Nobody knows why.
+What we do know is this: you have about nine hours.
 Good morning. It's six twelve, and today's forecast is sunny, with a light breeze from the—
 …hold on.
 Okay. Today's forecast has been updated. There is a one hundred percent chance of… ENDING.
-At six thirteen this morning, the sky cracked open. Nobody knows why.
-What we do know is this: you have about nine hours.
 This is The Last Broadcast. And this is what the last day on Earth would actually look like.
 Hour one.
 Your phone explodes.

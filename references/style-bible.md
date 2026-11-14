@@ -32,22 +32,29 @@ A calm local weather presenter keeps broadcasting while the impossible happens. 
 
 Extras: `extra(style, props)` in `film.js` reuses YOU's rig with different hoodie, beanie and skin colours. Never give an extra a coral beanie.
 
-## Character rig rules
+## Character rig rules (v2: emotional dial)
 
-- **Expressions:** `neutral`, `happy`, `smug`, `sad`, `shocked`, `panicked`. The lower eyelid line appears only on `smug`, `sad` and `panicked`, so the start of an episode stays fresh.
+- **Expressions, from calm to extreme:**
+  - Calm and positive: `neutral`, `happy`, `smug`, `determined`, `joyful` (closed ^^ eyes, big open grin, blush), `awe` (huge sparkling pupils, floating star sparkles), `tearsHappy` (happy closed eyes with tear streams).
+  - Negative: `sad`, `heartbroken` (wet eyes, tears, frown), `crying` (wailing mouth, tear streams), `shocked`, `terrified` (pinprick pupils, wailing mouth, sweat, body shake), `angry` (grimace, vein mark, slight shake).
+- **Every emotional beat changes expression on the line it belongs to:** `...E(c, [[0,'sad'], [c.at('L41'),'crying'], [c.at('L41')+1.3,'tearsHappy']])`. `emotion()` adds a blink across each change, so the switch never pops.
+- **Reactions get a squash-and-stretch take:** `squash: take(c.lt, t0, amount)`.
+- **Nobody stands still.** `alive()` adds sway and breathing to every character automatically. `terrified` and `angry` add a body shake.
+- **Gestures blend between poses:** `pose: gesture(YOU_POSES, [[0,'idle'], [1.3,'handsOnHead']], c.lt)`. Arms interpolate joint by joint.
+- **Walk cycle:** `walk: c.lt * 7`. Mr. Hale dances using `walk` plus a hop.
 - **Poses:**
-  - YOU: `idle` (hands in pocket), `pointing`, `handsOnHead`, `phone`, `shrug`
-  - VALE: `idle`, `pointing`, `handsOnHead`
-  - MR. HALE: `idle`, `pointing` (shaky), `handsOnHead`, `carry`, `wave`
+  - YOU: `idle`, `pointing`, `handsOnHead`, `phone`, `shrug`
+  - VALE: `idle`, `pointing`, `present`, `explain`, `handsOnHead`
+  - MR. HALE: `idle`, `pointing`, `handsOnHead`, `carry`, `wave`
   - PIP: `idle`, `pointing`, `handsOnHead`, `wave`
 - Hands on the head grip the sides or top. They never cover the eyes.
-- **Rim light** is on for night, storm and crack shots (`RIM` coral-orange, or rimCyan/rimRed for shock and panic) and off in the bright studio.
-- **Markers** float above every human:
+- **Rim light** is on for night, storm and crack shots (`RIM`, or rimRed for panic) and off in the bright studio.
+- **Markers:**
   - `calm`: the default
   - `alert`: orange, "!", pulsing
   - `panic`: red glow, hazard, crack, jitter
 
-  The topic icon goes in the marker: `crack`, `q`, `heart`, `clock`, `bubble`, `dot`, `bang`, `hazard`.
+  The topic icon goes in the marker. Hide the marker when a big on-screen graphic (a countdown, say) needs the space.
 
 ## HUD (on screen every shot)
 
@@ -57,22 +64,40 @@ Extras: `extra(style, props)` in `film.js` reuses YOU's rig with different hoodi
 
 ## Typography
 
-- Inter / Inter Display, weight 800–900, letter-spacing 2–8 for labels. DejaVu Sans Mono for clocks and the split-flap.
-- **Captions:**
-  - 1–3 words, ALL CAPS, bottom centre, cream with an ink stroke, `*keywords*` in coral, pop-in scale.
-  - In studio shots set `captionY: 850` so captions sit above the strip.
-  - **SLAM words** (`^WORD^`): full-screen coral, glowing, slight rotation, with an automatic slam SFX. At most two per episode.
+- **Titles and graphics:** Inter / Inter Display 800–900. Clocks and split-flaps use DejaVu Sans Mono.
+- **Subtitles (`SUB` in `core.js`):**
+  - **Nunito 900** (bundled in `engine/fonts`, OFL licence), 46 px, sentence case, 2–4 words per chunk.
+  - Warm cream `#FFF4DC` on a soft ink pill.
+  - **Karaoke highlight:** the word being spoken turns mustard `#FFC93C`, and `*keywords*` show in coral `#FF7A6B`.
+  - In studio shots set `captionY: 862` so subtitles sit above the strip.
+- **SLAM words** (`^WORD^`): Nunito 900, full-screen coral with a glow, slight rotation, plus an automatic camera punch, shake and slam SFX. At most two per episode.
 
-## Camera grammar
+## Camera grammar (v2: always moving)
 
-- Treat each set as one world and reshoot it: wide → medium → close.
-- Slow push-ins (`push(c, z0, z1)`) on almost every shot.
-- Crane down from the sky on reveal shots, punch in on a reaction, and pull back for the finale.
-- Handheld `shake` only when the world is unstable (crack forming, panic).
-- **Transitions:**
-  - Contour ripple (`rippleIn`) is the signature transition.
-  - Chapter cards between hours.
-  - Dip to black only before the emotional turn.
+- **Keyframe every shot:** `camK([{t:0, x, y, z}, {t: c.at('L09'), z:1.4, e:'snap'}, …], c.lt)`. Eases: `inOut`, `out`, `back` and `snap` (a fast punch).
+- **Moves to use:**
+  - Push in on emotion, pull out on reveals.
+  - Crane down from the sky.
+  - Pan across to follow a gag.
+  - Snap-zoom on a reaction.
+- **Parallax:** use the `street()` / `roof()` helpers, or `layers(far, near, cam, depth)`, so the sky moves less than the characters.
+- **Applied automatically by the player (`globalCam`):**
+  - an intro push on every cut,
+  - a small punch-in when a `*keyword*` is spoken,
+  - a big punch and shake on SLAM words,
+  - slow handheld drift.
+- **Transitions are automatic, rotating** whip, zoom-through, reverse whip and flash. Override one with `transType` or `trans`. `rippleIn` and `dip` are for special moments.
+- **Motion graphics:** `lightSweep`, `underline` bars on fact cards, count-up numbers, floating dust everywhere, confetti and music notes for joy, glitch bars and flashes for shocks.
+
+## Hook (first 15 seconds)
+
+Open on the most dramatic moment, never on the calm setup:
+1. The world-changing event with the deadline (a countdown clock).
+2. A silent 3–4 s flash-forward montage of the day's biggest beats, each stamped (`HOUR 02`, `HOUR 07`…).
+3. "◀◀ REWIND" to "ONE MINUTE EARLIER".
+4. Only then the calm forecast.
+
+A `{"id":"M1","silent":4.2}` line in `script.json` makes a music- and SFX-only beat with no voice and no captions.
 
 ## Sound
 
@@ -82,7 +107,7 @@ Extras: `extra(style, props)` in `film.js` reuses YOU's rig with different hoodi
   - `tense`: drone, wind and heartbeat pulse.
   - `hopeful`: warm pad chords.
 - **SFX:** `whoosh` (auto on cuts), `slam` (auto on SLAM words), `flap`, `alert`, `glitch`, `static`, `tick`, `pop`, `chime`, `riser`, `heartbeat`, `crowd`, `ring`.
-- The voice sits on top. Music ducks automatically, and the final mix is normalised to -14 LUFS.
+- **Music is a subtle bed.** It's mixed about 7 dB under the effects and voice, and ducks further under the voice. The final mix is normalised to -14 LUFS.
 
 ## Never
 
