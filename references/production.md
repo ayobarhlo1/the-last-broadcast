@@ -24,7 +24,15 @@ python3 tools/build.py episodes/002-time-stops                       # full rend
 1. `build.py --vo-sheet` writes `VOICEOVER_ELEVENLABS.md`: the voice settings, plus one row per line with its ID, text and delivery note.
 2. In ElevenLabs, use the same Vale voice every episode. Generate **one clip per line** and download each one as `L01.mp3`, `L02.mp3`, `H1.mp3`…, exactly matching the IDs.
 3. Put the clips in `episodes/<ep>/voice/` and run the full build again. Line lengths, shot cuts, captions, SFX and music changes all follow the real voice. The voice is placed at each line start and the music ducks under it.
-4. If a single take is better as one long file, cut it into clips per line, using silence between lines, before step 3.
+4. **Long takes are fine too.** Generate the script in a few long files: in script order, whole lines only, with a pause between lines. Then split them automatically:
+   ```
+   pip install pocketsphinx          # offline recogniser, ships its own English model
+   python3 tools/split_voice.py episodes/<ep> voice/raw/part1.mp3 voice/raw/part2.mp3 … --words
+   ```
+   - The splitter cuts the audio into speech chunks at the pauses, recognises the words, and gives every script line a contiguous run of chunks. It scores each run on matching words and expected length, and never lets a line cross from one file into the next.
+   - It writes `voice/L01.mp3`… plus `voice/alignment.txt`, which shows each line next to what was heard. **Read it.**
+   - Dramatic pauses inside a line (`…one day`) can split the line in the wrong place. Re-cut those few clips by hand with ffmpeg, using the times in the alignment file.
+   - If you're unsure of the file order, run without `--words` and with `--any-order`. The pause-only aligner scores every ordering, and the order the files were generated in is usually the right one.
 
 ## QA checklist (check stills, then the final MP4)
 
