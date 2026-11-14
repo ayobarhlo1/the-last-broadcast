@@ -35,26 +35,29 @@ async function openPage(browser) {
   await probe.close();
   const f0 = opt('--from') ? Math.round(parseFloat(opt('--from')) * fps) : 0;
   const f1 = opt('--to') ? Math.min(total, Math.round(parseFloat(opt('--to')) * fps)) : total;
-  const per = Math.ceil((f1 - f0) / workers), t0 = Date.now(); let done = 0;
+  // queue of small contiguous chunks so heavy sections don't stall one worker
+  const CH = 90, chunks = [];
+  for (let a = f0; a < f1; a += CH) chunks.push([a, Math.min(f1, a + CH), chunks.length]);
+  const t0 = Date.now(); let done = 0, next = 0; const segsOut = [];
   const jobs = [];
-  for (let w = 0; w < workers; w++) {
-    const a = f0 + w * per, b = Math.min(f1, a + per); if (a >= b) continue;
-    jobs.push((async () => {
-      const page = await openPage(browser);
-      const seg = path.join(out, `seg_${String(w).padStart(2, '0')}.mp4`);
+  for (let w = 0; w < workers; w++) jobs.push((async () => {
+    const page = await openPage(browser);
+    while (next < chunks.length) {
+      const [a, b, idx] = chunks[next++];
+      const seg = path.join(out, `seg_${String(idx).padStart(4, '0')}.mp4`); segsOut[idx] = seg;
       const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
         '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', seg], { stdio: ['pipe', 'inherit', 'inherit'] });
       for (let f = a; f < b; f++) {
         await page.evaluate(f => renderFrame(f), f);
         const buf = await page.screenshot({ type: 'jpeg', quality: 93, clip: { x: 0, y: 0, width: 1920, height: 1080 } });
         if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
-        if (++done % 150 === 0) { const el = (Date.now() - t0) / 1000; console.log(`${done}/${f1 - f0} frames  ${(done / el).toFixed(1)} fps  eta ${((f1 - f0 - done) / (done / el)).toFixed(0)}s`); }
+        if (++done % 300 === 0) { const el = (Date.now() - t0) / 1000; console.log(`${done}/${f1 - f0} frames  ${(done / el).toFixed(1)} fps  eta ${((f1 - f0 - done) / (done / el)).toFixed(0)}s`); }
       }
-      ff.stdin.end(); await new Promise(r => ff.on('close', r)); await page.close();
-      return seg;
-    })());
-  }
-  const segs = await Promise.all(jobs);
+      ff.stdin.end(); await new Promise(r => ff.on('close', r));
+    }
+    await page.close();
+  })());
+  await Promise.all(jobs); const segs = segsOut;
   fs.writeFileSync(path.join(out, 'segs.txt'), segs.map(s => `file '${s}'`).join('\n'));
   await browser.close();
   console.log('frames done in', ((Date.now() - t0) / 1000).toFixed(0), 's');

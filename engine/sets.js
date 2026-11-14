@@ -166,7 +166,7 @@ function cardFact(o) {    // FIELD REPORT stat / quote card
   s += `<g opacity="${seg(lt, 0, 0.2)}"><rect x="60" y="126" width="250" height="46" rx="8" fill="${PAL.teal}"/>${T(185, 158, 'FIELD REPORT', 22, PAL.ink, { ls: 3, weight: 800 })}</g>`;
   if (o.big) s += `<rect x="460" y="${o.bigY - 170}" width="1000" height="260" fill="url(#glowMustard)"/><g transform="translate(960,${o.bigY}) scale(${lerp(0.7, 1, k)})">${T(0, 0, typeof o.big === 'function' ? o.big(lt) : o.big, o.bigSize || 170, o.bigColor || PAL.mustard, { ls: 2 })}</g>`;
   (o.lines || []).forEach((ln, i) => { s += T(960, (o.bigY || 300) + 80 + i * 60, ln, o.lineSize || 40, i === 0 ? PAL.cream : PAL.cream, { ls: 5, weight: 800, op: seg(lt, 0.4 + i * 0.25, 0.7 + i * 0.25) }); });
-  if (o.source) s += T(960, 870, 'SOURCE · ' + o.source.toUpperCase(), 20, PAL.cream, { ls: 3, weight: 600, op: 0.55 * seg(lt, 0.6, 1) });
+  if (o.source) s += T(960, o.sourceY ?? 870, 'SOURCE · ' + o.source.toUpperCase(), 20, PAL.cream, { ls: 3, weight: 600, op: 0.55 * seg(lt, 0.6, 1) });
   return s;
 }
 

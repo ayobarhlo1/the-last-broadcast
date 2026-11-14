@@ -10,7 +10,7 @@ rs = np.random.default_rng(7)
 
 def t_(d): return np.arange(int(d * SR)) / SR
 def env(n, a=0.005, r=0.2):
-    e = np.ones(n); na, nr = int(a * SR), int(r * SR)
+    e = np.ones(n); na, nr = min(n // 2, int(a * SR)), min(n // 2, int(r * SR))
     if na: e[:na] = np.linspace(0, 1, na)
     if nr and nr < n: e[-nr:] *= np.linspace(1, 0, nr) ** 2
     return e
@@ -29,7 +29,7 @@ def note(f): return 440 * 2 ** ((f - 69) / 12)
 def sfx_whoosh():
     d = 0.6; n = noise(d); t = t_(d)
     sweep = np.sin(np.pi * t / d) ** 2
-    hi = n - lp_fast(n, 400 + 3000 * t / d)
+    x = t / d; hi = (n - lp_fast(n, 400)) * (1 - x) + (n - lp_fast(n, 3400)) * x
     return lp_fast(hi, 6000) * sweep * 0.35
 def sfx_slam():
     d = 1.4; t = t_(d)

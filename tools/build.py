@@ -25,7 +25,7 @@ def dur_of(path):
 def estimate(text):
     s = spoken(text); words = len(s.split())
     stops = len(re.findall(r'[.!?…]', s)); commas = len(re.findall(r'[,—:]', s))
-    return 0.25 + words * 0.37 + stops * 0.22 + commas * 0.12
+    return 0.25 + words * 0.40 + stops * 0.25 + commas * 0.14
 
 def timeline(ep):
     S = json.load(open(os.path.join(ep, 'script.json')))

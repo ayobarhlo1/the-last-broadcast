@@ -17,7 +17,7 @@ python3 tools/build.py episodes/002-time-stops --stills 3,12,40      # check fra
 python3 tools/build.py episodes/002-time-stops --from 30 --to 45     # partial render while fixing
 python3 tools/build.py episodes/002-time-stops                       # full render → NNN-slug.mp4
 ```
-`--workers 6` adds parallel Chromium pages on bigger machines. A 2:30 episode is about 4,700 frames, roughly 10–15 minutes on 4 cores.
+`--workers 6` adds parallel Chromium pages on bigger machines. A 6-minute episode is about 11,000 frames, roughly 25–40 minutes on 4 cores, so render it in the background.
 
 ## ElevenLabs workflow
 

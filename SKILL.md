@@ -1,6 +1,6 @@
 ---
 name: the-last-broadcast
-description: Make "The Last Broadcast" episodes — long-form 16:9 "What if…" animated videos (2–4 min) where Vale, the calm host of a tiny weather station, forecasts a world that has just changed, and YOU (coral beanie), Mr. Hale, Pip and Gust the windsock live through it. Rendered entirely in code (SVG rig + Chromium + ffmpeg) with a synthesised score and SFX, kinetic captions, cited fact cards and an ElevenLabs-ready voiceover script. Use whenever the user asks for a new Last Broadcast episode or any "What if…" topic in this style, wants a script / voiceover sheet / storyboard / re-render / fix of an episode, wants to re-time an episode to their ElevenLabs voice files, or wants titles and thumbnails for one — even if they only name a topic.
+description: Make "The Last Broadcast" episodes — long-form 16:9 "What if…" animated videos (5–7 min) where Vale, the calm host of a tiny weather station, forecasts a world that has just changed, and YOU (coral beanie), Mr. Hale, Pip and Gust the windsock live through it. Rendered entirely in code (SVG rig + Chromium + ffmpeg) with a synthesised score and SFX, kinetic captions, cited fact cards and an ElevenLabs-ready voiceover script. Use whenever the user asks for a new Last Broadcast episode or any "What if…" topic in this style, wants a script / voiceover sheet / storyboard / re-render / fix of an episode, wants to re-time an episode to their ElevenLabs voice files, or wants titles and thumbnails for one — even if they only name a topic.
 ---
 
 # The Last Broadcast
@@ -35,8 +35,8 @@ Paths below are relative to this skill's folder (call it `SKILL`).
 
 ## Step 3 — Write the script (`episodes/<ep>/script.json`)
 
-- Copy `episodes/_template/` to `episodes/NNN-slug/` (`python3 SKILL/tools/new_episode.py NNN-slug "Title"`).
-- Follow the beat sheet in `episode-formula.md`. A ~2:30 episode is about 30 lines including the `H#` chapter calls.
+- Scaffold it: `python3 SKILL/tools/new_episode.py NNN-slug "Title"` creates `episodes/NNN-slug/` with a beat-sheet `script.json` and the reference `film.js` to adapt.
+- Follow the beat sheet in `episode-formula.md`. Episodes run **5–7 minutes**: about 50–60 lines (~850–1,050 words) including the `H#` chapter calls, across 8–9 chapters.
 - Every fact on screen needs a real, citable source. Check it; never invent statistics. If unsure, phrase it softer or drop it.
 - Mark keywords `*like this*` (coral caption) and, at most twice per episode, a SLAM word `^LIKE THIS^` (full-screen hit).
 - Give every line a short ElevenLabs `direction`.
@@ -67,7 +67,7 @@ Stills land in `episodes/<ep>/build/still_*.png`. Two rounds of fixes is normal:
 ```
 python3 SKILL/tools/build.py SKILL/episodes/<ep>
 ```
-This renders frames on 4 parallel Chromium pages, synthesises the score and SFX, lays in the voice clips, ducks the music under the voice, normalises to -14 LUFS, and writes `episodes/<ep>/<no>-<slug>.mp4`. A 2:30 episode takes about 10–15 minutes. Run it in the background and keep working.
+This renders frames on 4 parallel Chromium pages, synthesises the score and SFX, lays in the voice clips, ducks the music under the voice, normalises to -14 LUFS, and writes `episodes/<ep>/<no>-<slug>.mp4`. A 6-minute episode takes about 25–40 minutes on 4 cores. Run it in the background and keep working.
 
 Without voice files the timing is a natural ~150 wpm estimate, which makes a captioned animatic. With `voice/L01.mp3`… each line lasts exactly as long as its clip.
 

@@ -7,40 +7,374 @@
     "voice": "VALE: a warm, composed female news-anchor voice, around 30–40, with a hint of a smile. In the ElevenLabs Voice Library, search 'news anchor', 'broadcaster' or 'narrator calm female' and pick one that sounds like a local TV weather presenter. Keep the same voice for every episode.",
     "model": "Eleven v3 for the most expressive read (or Eleven Multilingual v2 for maximum consistency)",
     "settings": "Stability 45–55%, Similarity 75%, Style 15–25%, Speaker boost on, Speed 1.0",
-    "direction": "Calm, professional, quietly amused, like a presenter who refuses to panic on air. Never shout. The big words (ENDING, PANIC) land through a short pause before them, not volume. Slow down and soften from L19 to L24."
+    "direction": "Calm, professional, quietly amused, like a presenter who refuses to panic on air. Never shout. The big words (ENDING, PANIC) land through a short pause before them, not volume. Playful through Hours 4–5, slow and soft through Hours 7–9."
   },
   "lines": [
-    {"id": "L01", "text": "Good morning. It's six twelve, and today's forecast is sunny, with a light breeze from the—", "direction": "Bright, chirpy TV-presenter energy. Cut off abruptly on 'the—'.", "pause": 0.15},
-    {"id": "L02", "text": "…hold on.", "direction": "Quiet, off-guard, half to herself.", "pause": 0.7},
-    {"id": "L03", "text": "Okay. Today's forecast has been updated. There is a *one hundred percent* chance of… ^ENDING^.", "direction": "Back to professional. Long beat before 'ending', then say it flat.", "pause": 0.6},
-    {"id": "L04", "text": "At six thirteen this morning, the sky cracked open. Nobody knows why.", "direction": "Measured, like reading breaking news.", "pause": 0.3},
-    {"id": "L05", "text": "What we do know is this: you have about *nine hours*.", "direction": "Lean in. Slight weight on 'nine hours'.", "pause": 0.8},
-    {"id": "L06", "text": "This is The Last Broadcast. And this is what the last day on Earth would actually look like.", "direction": "Title read. Confident and warm.", "pause": 0.5},
-    {"id": "H1",  "text": "Hour one.", "direction": "Crisp chapter call.", "pause": 0.5},
-    {"id": "L07", "text": "Your phone explodes.", "direction": "Matter-of-fact.", "pause": 0.4},
-    {"id": "L08", "text": "At the exact same moment, *8.2 billion* people get the same alert.", "direction": "Say 'eight point two billion'. Let the number breathe.", "pause": 0.3},
-    {"id": "L09", "text": "One of them is *you*.", "direction": "Softer, direct to the viewer.", "pause": 0.6},
-    {"id": "L10", "text": "Within minutes, the networks jam. Calls fail. Messages hang on 'sending'.", "direction": "Brisk, three quick beats.", "pause": 0.5},
-    {"id": "H2",  "text": "Hour two.", "direction": "Crisp chapter call.", "pause": 0.5},
-    {"id": "L11", "text": "You step outside, expecting chaos. Fires. Screaming. ^PANIC^.", "direction": "Build slightly through the list, short pause before 'panic'.", "pause": 0.5},
-    {"id": "L12", "text": "But here's the strange part.", "direction": "Conspiratorial, a little smile.", "pause": 0.4},
-    {"id": "L13", "text": "Decades of disaster research show that mass panic is *rare*. In real emergencies, most people stay calm, and *help each other*.", "direction": "Warm, informative. Lift on 'help each other'.", "pause": 0.4},
-    {"id": "L14", "text": "Mr. Hale from next door is already carrying chairs out into the street.", "direction": "Fond, amused.", "pause": 0.3},
-    {"id": "L15", "text": "Pip wants to know if school is cancelled.", "direction": "Playful.", "pause": 0.3},
-    {"id": "L16", "text": "It is, Pip.", "direction": "Gentle, deadpan kindness.", "pause": 0.6},
-    {"id": "L17", "text": "Back at the studio, Gust, our weather sock, is pointing at the coffee machine. Gust is not helping.", "direction": "Dry, comic timing. Small beat before 'Gust is not helping'.", "pause": 0.6},
-    {"id": "H5",  "text": "Hour five.", "direction": "Crisp chapter call.", "pause": 0.5},
-    {"id": "L18", "text": "The shops are still open, but nobody is paying. Money just… stopped meaning anything.", "direction": "Wry, then thoughtful on the last half.", "pause": 0.6},
-    {"id": "H7",  "text": "Hour seven.", "direction": "Quieter chapter call.", "pause": 0.5},
-    {"id": "L19", "text": "Your battery is at *nine percent*. And you finally make the call.", "direction": "Slower. Intimate.", "pause": 0.5},
-    {"id": "L20", "text": "A palliative carer who sat with dying patients for years wrote down the regret she heard most.", "direction": "Soft, documentary tone.", "pause": 0.3},
-    {"id": "L21", "text": "It wasn't money. It wasn't work. It was: *I wish I'd had the courage*.", "direction": "Slow. Let the quote land.", "pause": 0.6},
-    {"id": "L22", "text": "So you say it.", "direction": "Almost a whisper. Warm.", "pause": 1.2},
-    {"id": "H9",  "text": "Hour nine.", "direction": "Chapter call, a touch of awe.", "pause": 0.5},
-    {"id": "L23", "text": "The whole street is up on the roof. Neighbours. Strangers. *You*.", "direction": "Gentle wonder.", "pause": 0.4},
-    {"id": "L24", "text": "Eight billion people, all looking up at the same sky, at the same time. For the first time ever.", "direction": "Slow, emotional, but steady.", "pause": 1.0},
-    {"id": "L25", "text": "This has been The Last Broadcast. And if you're watching this… the world didn't end today.", "direction": "Back in the studio. Warm sign-off with a small smile on the second half.", "pause": 0.5},
-    {"id": "L26", "text": "So. Who are you calling first?", "direction": "Direct to camera, a real question.", "pause": 0.9},
-    {"id": "L27", "text": "Tomorrow's forecast: *time stops*. For everyone… except you.", "direction": "Teaser read. Slightly mysterious.", "pause": 0.4}
+    {
+      "id": "L01",
+      "text": "Good morning. It's six twelve, and today's forecast is sunny, with a light breeze from the—",
+      "direction": "Bright, chirpy TV-presenter energy. Cut off abruptly on 'the—'.",
+      "pause": 0.15
+    },
+    {
+      "id": "L02",
+      "text": "…hold on.",
+      "direction": "Quiet, off-guard, half to herself.",
+      "pause": 0.7
+    },
+    {
+      "id": "L03",
+      "text": "Okay. Today's forecast has been updated. There is a *one hundred percent* chance of… ^ENDING^.",
+      "direction": "Back to professional. Long beat before 'ending', then say it flat.",
+      "pause": 0.6
+    },
+    {
+      "id": "L04",
+      "text": "At six thirteen this morning, the sky cracked open. Nobody knows why.",
+      "direction": "Measured, like reading breaking news.",
+      "pause": 0.3
+    },
+    {
+      "id": "L05",
+      "text": "What we do know is this: you have about *nine hours*.",
+      "direction": "Lean in. Slight weight on 'nine hours'.",
+      "pause": 0.8
+    },
+    {
+      "id": "L06",
+      "text": "This is The Last Broadcast. And this is what the last day on Earth would actually look like.",
+      "direction": "Title read. Confident and warm.",
+      "pause": 0.6
+    },
+    {
+      "id": "H1",
+      "text": "Hour one.",
+      "direction": "Crisp chapter call.",
+      "pause": 1.0
+    },
+    {
+      "id": "L07",
+      "text": "Your phone explodes.",
+      "direction": "Matter-of-fact.",
+      "pause": 0.4
+    },
+    {
+      "id": "L08",
+      "text": "At the exact same moment, *8.2 billion* people get the same alert.",
+      "direction": "Say 'eight point two billion'. Let the number breathe.",
+      "pause": 0.3
+    },
+    {
+      "id": "L09",
+      "text": "One of them is *you*.",
+      "direction": "Softer, direct to the viewer.",
+      "pause": 0.6
+    },
+    {
+      "id": "L10",
+      "text": "You check if it's a prank. It isn't. Every channel, every app, every screen is saying the same thing.",
+      "direction": "Quick, a little breathless on the list.",
+      "pause": 0.4
+    },
+    {
+      "id": "L11",
+      "text": "Within minutes, the networks jam. Calls fail. Messages hang on 'sending'.",
+      "direction": "Brisk, three quick beats.",
+      "pause": 0.4
+    },
+    {
+      "id": "L12",
+      "text": "And somehow, this little station is one of the last ones still on the air. So… stay with me.",
+      "direction": "Warm, personal, a small smile on 'stay with me'.",
+      "pause": 0.6
+    },
+    {
+      "id": "H2",
+      "text": "Hour two.",
+      "direction": "Crisp chapter call.",
+      "pause": 1.0
+    },
+    {
+      "id": "L13",
+      "text": "You step outside, expecting chaos. Fires. Screaming. ^PANIC^.",
+      "direction": "Build slightly through the list, short pause before 'panic'.",
+      "pause": 0.5
+    },
+    {
+      "id": "L14",
+      "text": "But here's the strange part.",
+      "direction": "Conspiratorial, a little smile.",
+      "pause": 0.4
+    },
+    {
+      "id": "L15",
+      "text": "Decades of disaster research show that mass panic is *rare*. In real emergencies, most people stay calm, and *help each other*.",
+      "direction": "Warm, informative. Lift on 'help each other'.",
+      "pause": 0.4
+    },
+    {
+      "id": "L16",
+      "text": "Mr. Hale from next door is already carrying chairs out into the street.",
+      "direction": "Fond, amused.",
+      "pause": 0.3
+    },
+    {
+      "id": "L17",
+      "text": "He's put the kettle on. For everyone.",
+      "direction": "Fond, a beat before 'for everyone'.",
+      "pause": 0.4
+    },
+    {
+      "id": "L18",
+      "text": "Pip wants to know if school is cancelled.",
+      "direction": "Playful.",
+      "pause": 0.3
+    },
+    {
+      "id": "L19",
+      "text": "It is, Pip.",
+      "direction": "Gentle, deadpan kindness.",
+      "pause": 0.6
+    },
+    {
+      "id": "L20",
+      "text": "Back at the studio, Gust, our weather sock, is pointing at the coffee machine. Gust is not helping.",
+      "direction": "Dry, comic timing. Small beat before 'Gust is not helping'.",
+      "pause": 0.6
+    },
+    {
+      "id": "H3",
+      "text": "Hour three.",
+      "direction": "Crisp chapter call.",
+      "pause": 1.0
+    },
+    {
+      "id": "L21",
+      "text": "By now, every scientist on Earth is staring at the same crack.",
+      "direction": "Brisk, newsy.",
+      "pause": 0.3
+    },
+    {
+      "id": "L22",
+      "text": "And here's the thing: the sky has fallen before.",
+      "direction": "Intrigue.",
+      "pause": 0.4
+    },
+    {
+      "id": "L23",
+      "text": "Sixty-six million years ago, a rock about *ten kilometres* wide hit what is now Mexico. It ended the age of the dinosaurs.",
+      "direction": "Documentary tone.",
+      "pause": 0.4
+    },
+    {
+      "id": "L24",
+      "text": "Since then, we've actually practised for this. In 2022, NASA flew a spacecraft into an asteroid on purpose, just to see if we could push one.",
+      "direction": "Say 'twenty twenty-two'. A touch of pride.",
+      "pause": 0.3
+    },
+    {
+      "id": "L25",
+      "text": "We could. It shortened the asteroid's orbit by about *thirty-two minutes*.",
+      "direction": "Small triumphant smile.",
+      "pause": 0.5
+    },
+    {
+      "id": "L26",
+      "text": "But this isn't an asteroid. And nobody has practised for this.",
+      "direction": "Sober. Slower.",
+      "pause": 0.7
+    },
+    {
+      "id": "H4",
+      "text": "Hour four.",
+      "direction": "Lighter chapter call.",
+      "pause": 1.0
+    },
+    {
+      "id": "L27",
+      "text": "So people do the only thing left. The list.",
+      "direction": "Playful turn.",
+      "pause": 0.3
+    },
+    {
+      "id": "L28",
+      "text": "The things they always said they'd do… one day.",
+      "direction": "Wry.",
+      "pause": 0.4
+    },
+    {
+      "id": "L29",
+      "text": "Mr. Hale dances in the street. Badly. On purpose.",
+      "direction": "Comic timing, a beat before each fragment.",
+      "pause": 0.4
+    },
+    {
+      "id": "L30",
+      "text": "Pip eats dessert for breakfast. Then for lunch. Then for second breakfast.",
+      "direction": "Amused, building.",
+      "pause": 0.4
+    },
+    {
+      "id": "L31",
+      "text": "And you? You put your phone down. For the first time in years.",
+      "direction": "Softer, warm.",
+      "pause": 0.6
+    },
+    {
+      "id": "H5",
+      "text": "Hour five.",
+      "direction": "Crisp chapter call.",
+      "pause": 1.0
+    },
+    {
+      "id": "L32",
+      "text": "The shops are still open, but nobody is paying.",
+      "direction": "Wry.",
+      "pause": 0.3
+    },
+    {
+      "id": "L33",
+      "text": "Here's a weird one: in the UK, about *ninety-seven percent* of money isn't cash at all. It's just numbers inside bank computers.",
+      "direction": "Curious, conversational.",
+      "pause": 0.3
+    },
+    {
+      "id": "L34",
+      "text": "And today, nobody's checking the numbers. Money just… stopped meaning anything.",
+      "direction": "Thoughtful on the second half.",
+      "pause": 0.6
+    },
+    {
+      "id": "H6",
+      "text": "Hour six.",
+      "direction": "Calm chapter call.",
+      "pause": 1.0
+    },
+    {
+      "id": "L35",
+      "text": "Out in the park, the birds are still singing. The tide still comes in. The trees don't know.",
+      "direction": "Gentle, unhurried.",
+      "pause": 0.4
+    },
+    {
+      "id": "L36",
+      "text": "For the rest of the planet, it's just… a Tuesday.",
+      "direction": "Light smile.",
+      "pause": 0.4
+    },
+    {
+      "id": "L37",
+      "text": "And you realise you've never actually sat and watched the sky for this long.",
+      "direction": "Soft, reflective.",
+      "pause": 0.7
+    },
+    {
+      "id": "H7",
+      "text": "Hour seven.",
+      "direction": "Quieter chapter call.",
+      "pause": 1.0
+    },
+    {
+      "id": "L38",
+      "text": "Your battery is at *nine percent*. And you finally make the call.",
+      "direction": "Slower. Intimate.",
+      "pause": 0.5
+    },
+    {
+      "id": "L39",
+      "text": "A palliative carer who sat with dying patients for years wrote down the regret she heard most.",
+      "direction": "Soft, documentary tone.",
+      "pause": 0.3
+    },
+    {
+      "id": "L40",
+      "text": "It wasn't money. It wasn't work. It was: *I wish I'd had the courage*.",
+      "direction": "Slow. Let the quote land.",
+      "pause": 0.6
+    },
+    {
+      "id": "L41",
+      "text": "So you say it.",
+      "direction": "Almost a whisper. Warm.",
+      "pause": 1.2
+    },
+    {
+      "id": "H8",
+      "text": "Hour eight.",
+      "direction": "Warm chapter call.",
+      "pause": 1.0
+    },
+    {
+      "id": "L42",
+      "text": "Back on the street, Mr. Hale pours you the last cup of tea.",
+      "direction": "Warm.",
+      "pause": 0.3
+    },
+    {
+      "id": "L43",
+      "text": "He's eighty-one. And he tells you what he'd keep, if he could only keep one thing.",
+      "direction": "Gentle storytelling.",
+      "pause": 0.4
+    },
+    {
+      "id": "L44",
+      "text": "Not the house. Not the money. *The people*.",
+      "direction": "Slow, three beats.",
+      "pause": 0.6
+    },
+    {
+      "id": "L45",
+      "text": "He's not just being sentimental. Harvard has been following the same group of people since 1938.",
+      "direction": "Say 'nineteen thirty-eight'. Informative.",
+      "pause": 0.3
+    },
+    {
+      "id": "L46",
+      "text": "Their biggest finding? Good relationships keep us happier and healthier than money or fame.",
+      "direction": "Warm conviction.",
+      "pause": 0.7
+    },
+    {
+      "id": "H9",
+      "text": "Hour nine.",
+      "direction": "Chapter call, a touch of awe.",
+      "pause": 1.0
+    },
+    {
+      "id": "L47",
+      "text": "The whole street is up on the roof. Neighbours. Strangers. *You*.",
+      "direction": "Gentle wonder.",
+      "pause": 0.4
+    },
+    {
+      "id": "L48",
+      "text": "About *117 billion* humans have ever lived.",
+      "direction": "Say 'a hundred and seventeen billion'. Hushed.",
+      "pause": 0.4
+    },
+    {
+      "id": "L49",
+      "text": "And tonight, eight billion of them are looking up at the same sky, at the same time. For the first time ever.",
+      "direction": "Slow, emotional, but steady.",
+      "pause": 1.1
+    },
+    {
+      "id": "L50",
+      "text": "This has been The Last Broadcast. And if you're watching this… the world didn't end today.",
+      "direction": "Back in the studio. Warm sign-off with a small smile on the second half.",
+      "pause": 0.5
+    },
+    {
+      "id": "L51",
+      "text": "So. Who are you calling first?",
+      "direction": "Direct to camera, a real question.",
+      "pause": 0.9
+    },
+    {
+      "id": "L52",
+      "text": "Tomorrow's forecast: *time stops*. For everyone… except you.",
+      "direction": "Teaser read. Slightly mysterious.",
+      "pause": 0.4
+    }
   ]
 }
