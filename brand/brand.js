@@ -45,3 +45,27 @@ const BRAND = {
   'avatar-B-curious': { w: 800, h: 800, svg: () => avatar('shocked', [0.2, -0.5], PAL.rimCyan) },
   'banner': { w: 2560, h: 1440, svg: banner },
 };
+
+/* ---------- cast lineup + transparent cut-outs ---------- */
+const castLineup = () => SVG(1920, 1080, (() => {
+  let s = `<g transform="scale(1)">${cardBg(2, 1)}</g>` + sunburst(960, 560, 3, 22, 0.04);
+  s += `<ellipse cx="960" cy="1000" rx="1000" ry="60" fill="#000" opacity="0.35"/>`;
+  const L = (x, nm, role, col) => `<g transform="translate(${x},1010)"><rect x="-130" y="-30" width="260" height="62" rx="31" fill="#0B0A22" stroke="${col}" stroke-width="4"/>${T(0, 12, nm, 32, col, { ls: 4 })}</g>${T(x, 1064, role, 18, PAL.cream, { ls: 5, weight: 800, op: 0.75 })}`;
+  s += place(290, 930, 1.45, PIP({ expression: 'joyful', pose: 'wave', look: [0.4, 0], bounce: 0, t: 1, marker: false, rimLightColor: PAL.rimCyan }));
+  s += place(740, 935, 1.6, YOU({ expression: 'smug', pose: 'idle', look: [0.3, 0], t: 0.6, rimLightColor: '#FF7A5C', marker: { state: 'calm', t: 0.6 } }));
+  s += place(1220, 935, 1.5, VALE({ expression: 'happy', pose: 'present', look: [-0.3, 0], t: 1, marker: false, rimLightColor: PAL.rimCyan }), true);
+  s += place(1610, 935, 1.55, HALE({ expression: 'happy', pose: 'carry', look: [-0.5, 0], t: 1, marker: false, rimLightColor: PAL.rimCyan }), true) + teapotK(1580, 760, 1.2);
+  s += L(290, 'PIP', 'THE KID', '#3FE0D0') + L(740, 'YOU', 'THE VIEWER', '#FF7A5C') + L(1220, 'VALE', 'THE HOST', '#FF9A8A') + L(1610, 'MR. HALE', 'THE NEIGHBOUR', '#FFC94A');
+  s += popWords('MEET THE CAST', 960, 120, 92, 'url(#titleGrad)', 5, 0, { sw: 14, depth: 8 });
+  s += flareStreak(960, 205, 900, 0.5);
+  return s;
+})());
+const teapotK = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-40 -10 C -46 -50, 46 -50, 40 -10 C 36 10, -36 10, -40 -10Z" fill="${PAL.teal}" stroke="${PAL.ink}" stroke-width="5"/><path d="M38 -24 C 60 -30, 62 -50, 70 -56" stroke="${PAL.ink}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M38 -24 C 60 -30, 62 -50, 70 -56" stroke="${PAL.teal}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-44" rx="20" ry="6" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="4"/></g>`;
+const cut = (fn) => ({ w: 900, h: 1200, transparent: true, svg: () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200"><defs>${DEFS}</defs>${fn()}</svg>` });
+Object.assign(BRAND, {
+  'cast-lineup': { w: 1920, h: 1080, svg: castLineup },
+  'cutout-YOU': cut(() => place(450, 1150, 2.3, YOU({ expression: 'smug', pose: 'shrug', look: [0.2, 0], t: 0.6, marker: false }))),
+  'cutout-VALE': cut(() => place(450, 1150, 2.15, VALE({ expression: 'happy', pose: 'present', look: [0.2, 0], t: 1, marker: false }))),
+  'cutout-HALE': cut(() => place(450, 1150, 2.7, HALE({ expression: 'happy', pose: 'wave', look: [0.2, 0], t: 1, marker: false }))),
+  'cutout-PIP': cut(() => place(450, 1150, 3.0, PIP({ expression: 'joyful', pose: 'wave', look: [0.2, 0], bounce: 0, t: 1, marker: false }))),
+});
