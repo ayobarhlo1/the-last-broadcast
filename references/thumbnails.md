@@ -28,7 +28,7 @@ Everything is drawn with the rig; no AI images, no stock.
      - a cyan rim light (`PAL.rimCyan`, `rimSide: -1`)
 2. **Dialogue caption, top left**
    - Use `rich()`: the first line white, the second yellow `#FFD23F`, with a heavy ink stroke, tilted -4°.
-   - Write it as a line someone says in the middle of the moment: "IT'S ACTUALLY HAPPENING..".
+   - Write it as a line someone says in the middle of the moment: "IT'S ACTUALLY HAPPENING...".
    - Keep it to 2–4 words over at most two lines, and never repeat the video title.
 3. **Immersive lit environment**
    - Use the street, or the topic's set, lit by the topic's light. Never a flat dark background.

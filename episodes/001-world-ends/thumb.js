@@ -17,7 +17,7 @@ const THUMBS = {
   'thumbnail': () => {
     let s = cam(heroWorld(1.3), { x: 960, y: 540, z: 1 });
     s += sweatSet([[965, 415, 1.58], [1015, 585, 1.05], [105, 420, 1.28]]);
-    s += rich(70, 150, [["IT'S ACTUALLY", '#FFFFFF']], 112, { anchor: 'start', rot: -4, sw: 24 }) + rich(90, 280, [['HAPPENING..', '#FFD23F']], 136, { anchor: 'start', rot: -4, sw: 26 });
+    s += rich(70, 150, [["IT'S ACTUALLY", '#FFFFFF']], 112, { anchor: 'start', rot: -4, sw: 24 }) + rich(90, 280, [['HAPPENING...', '#FFD23F']], 136, { anchor: 'start', rot: -4, sw: 26 });
     s += countdownBadge(1300, 110, '9 HRS LEFT');
     return W2(s);
   },
