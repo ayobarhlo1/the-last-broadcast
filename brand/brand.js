@@ -32,7 +32,11 @@ const banner = () => SVG(2560, 1440, (() => {
   // title
   s += popWords('STORY', 1280, 600, 118, 'url(#titleGrad)', 5, 0, { sw: 16, depth: 10 });
   s += popWords('VOLTAGE', 1280, 735, 140, 'url(#coralGrad)', 5, 0, { sw: 18, glow: true, depth: 12 });
-  s += `<path d="M1010 860 H1110 M1450 860 H1550" stroke="#FFC94A" stroke-width="5" stroke-linecap="round"/>` + T(1280, 875, 'WHAT IF...', 44, '#FFC94A', { ls: 14, weight: 900 });
+  // SUBSCRIBE NOW button with a bell
+  s += `<g transform="translate(1280,862)"><rect x="-300" y="-46" width="600" height="92" rx="46" fill="#FF2D3A" opacity="0.5" filter="url(#blur14)"/>
+    <rect x="-290" y="-42" width="580" height="84" rx="42" fill="#E8202E" stroke="${PAL.ink}" stroke-width="7"/><rect x="-274" y="-34" width="548" height="26" rx="13" fill="#fff" opacity="0.16"/>
+    <g transform="translate(-228,2) rotate(-12)"><path d="M0 -24 C -15 -24, -19 -10, -19 2 L -24 12 H24 L19 2 C 19 -10, 15 -24, 0 -24Z" fill="#fff" stroke="${PAL.ink}" stroke-width="3.5" stroke-linejoin="round"/><circle cx="0" cy="17" r="5.5" fill="#fff" stroke="${PAL.ink}" stroke-width="3"/><path d="M-30 -18 q-7 9 0 18 M30 -18 q7 9 0 18" stroke="#FFD23F" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+    ${T(32, 15, 'SUBSCRIBE NOW', 42, '#FFFFFF', { ls: 4, stroke: PAL.ink, sw: 6 })}</g>`;
   s += flareStreak(1280, 540, 1400, 0.55);
   return s;
 })());
