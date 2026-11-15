@@ -57,7 +57,7 @@ The chapter card shows the progress dots (up to 9).
 
 ## Music (v4)
 
-The melancholy **piano** is the main score. It enters on the first calm beat (the "one minute earlier" forecast), drops out for shocks (the forecast breaking, the title hit, imagined panic) and comes back to carry the rest of the film. `tense` is only for short shock beats, and `silence` is for a single held breath.
+The melancholy **piano** is the main score. It plays softly (gain 0.75) under the moving hook from frame 1, comes in at full level on the first calm beat (the "one minute earlier" forecast), drops out for shocks (the forecast breaking, the title hit, imagined panic) and comes back to carry the rest of the film. `tense` is only for short shock beats, and `silence` is for a single held breath.
 
 ## Retention rules
 

@@ -123,8 +123,8 @@ function moneyGrid(lt) {
 
 /* ===================== v4: word-cut edit, piano score ===================== */
 const MOODS = [
-  { at: 'L04', mood: 'tense', gain: 0.7 },
-  { at: 'L01', mood: 'piano', gain: 1.25 },          // 0:17 — the piano enters under "one minute earlier"
+  { at: 'L04', mood: 'piano', gain: 0.75 },          // 0:00 — the same piano from the first frame, softer than the rest of the film
+  { at: 'L01', mood: 'piano', gain: 1.25 },          // 0:17 — full level under "one minute earlier"
   { at: 'L02', mood: 'silence' },                    // drops out when the forecast breaks
   { at: 'L03', mood: 'tense', gain: 0.5 },
   { at: 'H1', mood: 'piano', gain: 1.2 },            // back as the main score
@@ -157,14 +157,23 @@ const FLASH = [
 const SHOTS = [
   /* ======================= HOOK (hybrid) ======================= */
   { from: 'L04', cutSfx: false, noIntro: true, get sfx() { const L = TIMELINE.lines.find(l => l.id === 'L04'); const w = (L.words || [])[7] ?? (L.start + 2.2); return [[w - L.start, 'slam', 1.0], [w - L.start + 1.0, 'heartbeat', 0.6]]; },
-    draw: c => {                                                                   // frame 1: the street, everyone already there — the sky splits on "cracked"
-      const tc = c.w('L04', 7), cr = ease.inOut(seg(c.lt, tc - 0.05, tc + 0.7)), hit = c.lt > tc;
-      const ex = hit ? (c.lt > tc + 0.5 ? 'terrified' : 'shocked') : 'neutral', up = hit ? [0, -0.95] : [0, -0.6];
-      const chars = crowd([[230, 900, 1.05, 0, { expression: ex, pose: hit ? 'handsOnHead' : 'idle', look: up, t: c.t }], [700, 880, 0.95, 1, { expression: ex, look: up, t: c.t }], [1230, 885, 0.95, 2, { expression: ex, pose: hit ? 'pointing' : 'idle', look: up, t: c.t }], [1700, 895, 1.0, 4, { expression: ex, look: up, t: c.t }]], { far: true })
-        + place(470, 1000, 1.5, HALE({ expression: ex, pose: hit ? 'handsOnHead' : 'idle', look: [0.3, up[1]], t: c.t, squash: take(c.lt, tc + 0.05), rimLightColor: hit ? RIM : null, marker: { state: hit ? 'panic' : 'calm', icon: 'crack', t: c.t } }))
-        + place(1480, 1000, 1.35, PIP({ expression: hit ? 'crying' : 'neutral', pose: hit ? 'handsOnHead' : 'wave', look: [-0.3, up[1]], bounce: 0, t: c.t, squash: take(c.lt, tc + 0.1), rimLightColor: hit ? RIM : null, marker: { state: hit ? 'panic' : 'calm', icon: 'crack', t: c.t } }))
-        + place(960, 1060, 1.95, YOU({ expression: ex, pose: hit ? 'handsOnHead' : 'idle', look: [-0.1, up[1]], t: c.t, squash: take(c.lt, tc, 1.3), rimLightColor: hit ? PAL.rimRed : null, marker: { state: hit ? 'panic' : 'alert', icon: 'crack', t: c.t } }));
-      let s = street(c, camK([{ t: 0, y: 560, z: 1.0 }, { t: tc, y: 540, z: 1.08 }, { t: tc + 0.25, y: 520, z: 1.3, e: 'snap' }, { t: c.d, y: 520, z: 1.35 }], c.lt, { shake: hit ? Math.max(1.2, 12 - (c.lt - tc) * 10) : 0 }), { crack: cr, dawn: 0.05, lit: 0.6 }, chars) + flash(c.lt - tc, 0.3);
+    draw: c => {                                                                   // frame 1: a normal morning IN MOTION — YOU strolls in on the phone, Pip runs, Hale waves, neighbours walk; the sky splits on "cracked"
+      const tc = c.w('L04', 7), cr = ease.inOut(seg(c.lt, tc - 0.05, tc + 0.7)), hit = c.lt > tc, lt = Math.min(c.lt, tc), stop = hit ? ease.out(seg(c.lt, tc, tc + 0.4)) : 0;
+      const ex = hit ? (c.lt > tc + 0.5 ? 'terrified' : 'shocked') : null, up = [0, -0.95];
+      const walkPh = lt * 8.5, runPh = lt * 15;
+      // YOU: walks in from the left, scrolling the phone, lands at centre as the sky breaks
+      const yx = lerp(640, 960, ease.out(seg(c.lt, 0, tc))), yBob = hit ? 0 : Math.abs(Math.sin(walkPh)) * 7;
+      const you = place(yx, 1060 - yBob, 1.7, YOU({ expression: ex || 'happy', pose: hit ? gesture(YOU_POSES, [[tc, 'phone'], [tc + 0.25, 'handsOnHead']], c.lt) : 'phone', walk: hit ? null : walkPh, look: hit ? [-0.1, -0.95] : [0.3, 0.4], nod: hit ? 0 : nod(c.t, 2), t: c.t, squash: take(c.lt, tc, 1.3), rimLightColor: hit ? PAL.rimRed : null, marker: { state: hit ? 'panic' : 'calm', icon: hit ? 'crack' : 'dot', t: c.t } })) + (hit ? '' : phoneInHand(yx, 1060 - yBob, 1.7));
+      // PIP: runs in from the right chasing nothing in particular, skids to a stop
+      const px = lerp(2050, 1500, ease.out(seg(c.lt, 0, tc + 0.15))), pHop = hit ? 0 : Math.abs(Math.sin(runPh)) * 22;
+      const pip = place(px, 1000 - pHop, 1.35, PIP({ expression: hit ? 'crying' : 'joyful', pose: hit ? 'handsOnHead' : run(PIP_POSES, runPh), walk: hit ? null : runPh, lean: hit ? 6 * (1 - stop) : -9, look: hit ? [-0.3, -0.9] : [-1, 0], bounce: 0, t: c.t, squash: take(c.lt, tc + 0.1), rimLightColor: hit ? RIM : null, marker: { state: hit ? 'panic' : 'calm', icon: 'crack', t: c.t } }));
+      // MR. HALE: waves good morning, then freezes
+      const hale = place(290, 1000, 1.4, HALE({ expression: ex || 'happy', pose: hit ? 'handsOnHead' : gesture(HALE_POSES, [[0, 'idle'], [0.5, 'wave']], c.lt), look: hit ? [0.3, -0.9] : [0.6, 0], nod: hit ? 0 : nod(c.t, 3), t: c.t, squash: take(c.lt, tc + 0.05), rimLightColor: hit ? RIM : null, marker: { state: hit ? 'panic' : 'calm', icon: 'crack', t: c.t } }));
+      // neighbours walking across the back, then stopping to look up
+      const wk = (x0, dir, i, y, sc) => { const x = x0 + dir * 140 * lt; return [x, y, sc, i, { expression: ex || 'neutral', pose: hit ? (i % 2 ? 'handsOnHead' : 'pointing') : 'idle', walk: hit ? null : lt * 7 + i, look: hit ? up : [dir, 0], t: c.t, seed: i }]; };
+      const chars = crowd([wk(120, 1, 0, 900, 1.05), wk(820, -1, 1, 880, 0.95), wk(1180, 1, 2, 885, 0.95), wk(1820, -1, 4, 895, 1.0)], { far: true }) + hale + pip + you;
+      const camX = 780;
+      let s = street(c, camK([{ t: 0, x: camX, y: 560, z: 1.0 }, { t: tc, x: 960, y: 550, z: 1.04 }, { t: tc + 0.25, x: 960, y: 520, z: 1.25, e: 'snap' }, { t: c.d, x: 960, y: 520, z: 1.3 }], c.lt, { shake: hit ? Math.max(1.2, 12 - (c.lt - tc) * 10) : 0 }), { crack: cr, dawn: 0.05, lit: 0.6 }, chars) + flash(c.lt - tc, 0.3);
       s += `<g opacity="${seg(c.lt, 0.1, 0.4) * (1 - seg(c.lt, tc, tc + 0.3))}">${T(1480, 330, '06:13 AM', 64, PAL.coral, { mono: true, weight: 700, ls: 8, stroke: PAL.ink, sw: 8, glow: true })}</g>`;
       return s;
     }, hud: c => hudBug(NO, 1) + hudLive('06:13', c.t, 1) },
@@ -268,7 +277,7 @@ const SHOTS = [
   { from: 'L12', transType: 'zoomOut',                                                      // "And somehow, this little station…"
     draw: c => cam(setStation({ t: c.t }), camK([{ t: 0, x: 960, y: 540, z: 1.0 }, { t: c.d, x: 1000, y: 470, z: 1.45 }], c.lt)) + vig, hud: Hd(clk(1, 30), 1) },
   { from: 'L12', w: 9, transType: 'cut',                                                    // "…the last ones still on the air."
-    draw: c => cam(setStation({ t: c.t }), camK([{ t: 0, x: 1030, y: 300, z: 2.4 }, { t: c.d, x: 1030, y: 280, z: 2.8 }], c.lt)) + vig, hud: Hd(clk(1, 31), 1) },
+    draw: c => cam(setStation({ t: c.t }), camK([{ t: 0, x: 1080, y: 330, z: 1.9 }, { t: c.d, x: 1095, y: 250, z: 2.3 }], c.lt)) + vig, hud: Hd(clk(1, 31), 1) },
   { from: 'L12', w: 15, transType: 'dip', noBars: true, captionY: 862,                      // "So… stay with me."
     draw: c => cam(setStudio({ storm: 0.85, t: c.t, screen: 'signal' }) + valeAt(c, { ...E(c, [[0, 'determined'], [0.7, 'tearsHappy']]), pose: 'present', nod: nod(c.t, 2), look: [0, 0], rimLightColor: RIM }), SK([{ t: 0, x: 1250, y: 470, z: 1.7 }, { t: c.d, x: 1250, y: 440, z: 2.0 }], c.lt)) + stripStorm(c),
     hud: studioHud(clk(1, 40), 0.85) },

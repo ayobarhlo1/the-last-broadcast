@@ -78,3 +78,18 @@ VALE({...}) HALE({...}) PIP({...bounce: 0..1}) GUST({ expression, angle, flutter
 ## Thumbnail kit (`engine/thumbkit.js`)
 
 Loaded only by `tools/thumb.js`, after the engine: `W2`, `rich`, `doomSky`, `meteor`, `embers`, `alertScreen`, `sweatSet`, `countdownBadge`. Usage and the hero layout are in `references/thumbnails.md`.
+
+## Premium atmosphere kit (`engine/sets.js`, v6)
+
+| Helper | What it draws |
+|---|---|
+| `clouds(t, {y, n, seed, lit, op, spread, speed})` | soft drifting cloud banks; `lit` = crack under-light |
+| `crackRays(t, vis)` | light shafts falling from the crack |
+| `horizonHaze(y, h, vis)` | warm glow band at the horizon |
+| `bokeh(t, n, seed, {op, max})` | out-of-focus light motes drifting up |
+| `flareStreak(x, y, w, op)` | anamorphic lens flare |
+| `townSilhouette(y, col, rim, seed, scale)` | distant skyline with lit windows and a coral rim |
+| `grassFG(y, col, seed)` | dark foreground grass for depth |
+| `sunburst(cx, cy, t, n, op)` | slow rotating light rays behind a title |
+
+New gradients in `DEFS`: `cloudG`, `cloudLitG`, `horizonG`, `rayG`, `bokehG`, `nebA/B/C`, `flareG`, `hillG`, `wallG`, `winG`, `sphereShade`, `atmoG`. `popWords(..., {depth})` sets the extrusion depth.

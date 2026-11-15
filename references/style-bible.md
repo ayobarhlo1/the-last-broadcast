@@ -91,6 +91,8 @@ Extras: `extra(style, props)` in `film.js` reuses YOU's rig with different hoodi
 
 ## Hook (first 15 seconds)
 
+**Frame 1 is already in motion.** A character is moving the moment the video starts. In episode 01, YOU walks in on the phone while the camera tracks, Pip runs in, Mr. Hale waves and neighbours cross the street. Never open on a static pose or empty set. On the event word everyone stops dead, the camera snap-zooms and the expressions flip.
+
 Open on the most dramatic moment, never on the calm setup:
 1. The world-changing event with the deadline (a countdown clock).
 2. A silent 3–4 s flash-forward montage of the day's biggest beats, each stamped (`HOUR 02`, `HOUR 07`…).
@@ -107,7 +109,8 @@ A `{"id":"M1","silent":4.2}` line in `script.json` makes a music- and SFX-only b
   - `hopeful`: warm pads.
   - `piano`: a melancholy solo piano in A minor (Am–F–Dm–E, broken chords, a sparse melody, hall reverb).
   - `silence`: nothing.
-- **Piano is only for the emotional chapters** (the fear beat, the call, the elder's lesson, the finale and the sign-off). Never under comedy or facts.
+- **The piano starts under frame 1 at a softer level** (`gain 0.75` versus about 1.2 elsewhere), then comes in at full level after the rewind (0:17).
+- **Piano is otherwise only for the emotional chapters** (the fear beat, the call, the elder's lesson, the finale and the sign-off). Never under comedy or facts.
 - **SFX palette** (`tools/audio.py`): `impact` (sub drop + thump), `braam` (trailer brass), `slam` (impact + braam, automatic on SLAM words), `whoosh`, `riser`, `tick`, `buzz` (phone), `ring` (soft ring-back), `heartbeat`, `tape` (rewind), `swell` (chapter cards), `glitch`, `static`.
 - **Use few.** About 20–30 effects per 6-minute episode, only where something physically happens or a beat lands. No automatic whoosh on every cut (`cutSfx` is opt-in). No pops, chimes, beeps or crowd hiss. The old weak sounds are blocked in `audio.py`.
 - **Levels:** music about 7 dB under the effects, effects under the voice, music ducks under the voice, and the final mix is normalised to -14 LUFS.
@@ -118,6 +121,16 @@ A `{"id":"M1","silent":4.2}` line in `script.json` makes a music- and SFX-only b
 - **Grade:** warm highlights and teal shadows (soft-light), gentle bloom, film grain, vignette.
 - **Depth:** the far layer of `layers()` is softly blurred, and background extras use `crowd(..., {far:true})`.
 - **No emoji-style tears, sweat drops or floating sparkles in the film.** Sadness is glossy eyes plus brows plus posture. Joy is closed eyes and a grin. (Exception: thumbnails may use small floating sweat drops for panic; see `thumbnails.md`.)
+
+## Premium look (v6): no plain scenes
+
+Every shot needs depth, light and atmosphere, never one flat shape on a gradient. The engine does most of this automatically:
+
+- **`sky()`** draws layered cloud banks lit from below by the crack (`clouds`), a warm horizon haze (`horizonHaze`) and faint light shafts falling from the crack (`crackRays`). Pass `clouds:false` only for a deliberately empty sky.
+- **Cards** (`cardBg`, used by the title, chapter and fact cards) have nebula colour, light motes (`bokeh`) and a glowing town skyline on the horizon (`townSilhouette`).
+- **Display text** from `popWords` has a 3D extruded depth. The title card adds a slow sunburst and anamorphic lens flares (`flareStreak`).
+- **Location sets** are built in layers: sky, distant lit town, hill (`hillG`), the hero object with lit windows and glows, then foreground grass (`grassFG`) and drifting `bokeh`. `setStation`, `cellTower`, `setObservatory`, `earthSpace` and `setPinMap` are the references.
+- **When building a new set,** give it at least one light source (windows, a beacon, a sign, a beam), at least one glow, a foreground layer and a background layer. Use gradients rather than per-frame blur filters, which keeps renders fast.
 
 ## Framing: full bodies
 

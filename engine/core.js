@@ -52,6 +52,20 @@ const DEFS = `
 <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
 <radialGradient id="glowCoral" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF5A4F" stop-opacity="0.6"/><stop offset="1" stop-color="#FF5A4F" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowMustard" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F2B705" stop-opacity="0.55"/><stop offset="1" stop-color="#F2B705" stop-opacity="0"/></radialGradient>
+<radialGradient id="cloudG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5A4C9E" stop-opacity="0.75"/><stop offset="0.6" stop-color="#4A3D88" stop-opacity="0.35"/><stop offset="1" stop-color="#3A2F6B" stop-opacity="0"/></radialGradient>
+<radialGradient id="cloudLitG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF8A66" stop-opacity="0.55"/><stop offset="0.5" stop-color="#E0506A" stop-opacity="0.22"/><stop offset="1" stop-color="#E0506A" stop-opacity="0"/></radialGradient>
+<linearGradient id="horizonG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A5C" stop-opacity="0"/><stop offset="0.7" stop-color="#FF7A5C" stop-opacity="0.28"/><stop offset="1" stop-color="#FFB37A" stop-opacity="0.42"/></linearGradient>
+<linearGradient id="rayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A7A" stop-opacity="0.32"/><stop offset="1" stop-color="#FF9A7A" stop-opacity="0"/></linearGradient>
+<radialGradient id="bokehG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE2BF" stop-opacity="0.55"/><stop offset="0.7" stop-color="#FFD0A0" stop-opacity="0.18"/><stop offset="1" stop-color="#FFD0A0" stop-opacity="0"/></radialGradient>
+<radialGradient id="nebA" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8A3FD0" stop-opacity="0.38"/><stop offset="1" stop-color="#8A3FD0" stop-opacity="0"/></radialGradient>
+<radialGradient id="nebB" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF4F7A" stop-opacity="0.26"/><stop offset="1" stop-color="#FF4F7A" stop-opacity="0"/></radialGradient>
+<radialGradient id="nebC" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#22B7C9" stop-opacity="0.22"/><stop offset="1" stop-color="#22B7C9" stop-opacity="0"/></radialGradient>
+<linearGradient id="flareG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB49A" stop-opacity="0"/><stop offset="0.5" stop-color="#FFE9DA" stop-opacity="0.9"/><stop offset="1" stop-color="#FFB49A" stop-opacity="0"/></linearGradient>
+<linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2768"/><stop offset="1" stop-color="#110E30"/></linearGradient>
+<linearGradient id="wallG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B3690"/><stop offset="0.6" stop-color="#2A2672"/><stop offset="1" stop-color="#1D1A55"/></linearGradient>
+<radialGradient id="winG" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#FFF1C4"/><stop offset="0.6" stop-color="#FFC94A"/><stop offset="1" stop-color="#E89A1C"/></radialGradient>
+<radialGradient id="sphereShade" cx="0.32" cy="0.3" r="0.85"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="0.8" stop-color="#000016" stop-opacity="0.45"/><stop offset="1" stop-color="#000016" stop-opacity="0.75"/></radialGradient>
+<radialGradient id="atmoG" cx="0.5" cy="0.5" r="0.5"><stop offset="0.86" stop-color="#5FD8FF" stop-opacity="0"/><stop offset="0.93" stop-color="#5FD8FF" stop-opacity="0.55"/><stop offset="1" stop-color="#5FD8FF" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowTeal" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#0FA3A3" stop-opacity="0.5"/><stop offset="1" stop-color="#0FA3A3" stop-opacity="0"/></radialGradient>
 ` + (typeof MARKER_DEFS !== 'undefined' ? MARKER_DEFS : '');
 
