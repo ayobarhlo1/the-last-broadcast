@@ -77,4 +77,4 @@ VALE({...}) HALE({...}) PIP({...bounce: 0..1}) GUST({ expression, angle, flutter
 
 ## Thumbnail kit (`engine/thumbkit.js`)
 
-Loaded only by `tools/thumb.js`, after the engine: `W2`, `rich`, `burst`, `neon`, `arrowLab`, `doomSky`, `meteor`, `embers`, `alertScreen`, `sweatSet`, `countdownBadge`. Usage and the hero layout are in `references/thumbnails.md`.
+Loaded only by `tools/thumb.js`, after the engine: `W2`, `rich`, `doomSky`, `meteor`, `embers`, `alertScreen`, `sweatSet`, `countdownBadge`. Usage and the hero layout are in `references/thumbnails.md`.

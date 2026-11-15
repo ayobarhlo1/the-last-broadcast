@@ -73,7 +73,7 @@ Without voice files the timing is a natural ~150 wpm estimate, which makes a cap
 
 ## Step 7 — Deliver
 
-Render thumbnails (`node SKILL/tools/thumb.js SKILL/episodes/<ep>`, following `references/thumbnails.md`), always including a hero thumbnail plus two test variants. Send the MP4, the thumbnails and `VOICEOVER_ELEVENLABS.md`. Add titles and thumbnail ideas from `packaging.md` if they were asked for. Say plainly what is scratch timing and what is final.
+Render the thumbnail in the one "hero" style (`node SKILL/tools/thumb.js SKILL/episodes/<ep>`, following `references/thumbnails.md`). Send the MP4, the thumbnail and `VOICEOVER_ELEVENLABS.md`. Add titles from `packaging.md` if they were asked for. Say plainly what is scratch timing and what is final.
 
 ## The reference episode
 

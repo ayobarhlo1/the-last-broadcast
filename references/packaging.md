@@ -15,7 +15,7 @@ Patterns:
 
 ## Thumbnails
 
-Follow `references/thumbnails.md`. It holds the hero formula that won for episode 01, the niche styles to A/B test against it, the helper kit (`engine/thumbkit.js`), and the checklist. Render with `node SKILL/tools/thumb.js SKILL/episodes/<ep>`.
+Follow `references/thumbnails.md`. It holds the one thumbnail style used on every episode ("the hero", chosen for episode 01), the helper kit (`engine/thumbkit.js`) and the checklist. Render with `node SKILL/tools/thumb.js SKILL/episodes/<ep>`.
 
 ## Description template
 
