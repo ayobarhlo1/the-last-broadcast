@@ -84,3 +84,57 @@ Object.assign(THUMBS, {
     return W2(s);
   },
 });
+
+/* ---------- 5 — UPGRADED HERO: YOU panics in front, VALE points at the red alert screen ---------- */
+const doomSky = () => `<defs><radialGradient id="doomG" cx="0.55" cy="-0.05" r="0.9"><stop offset="0" stop-color="#FFB15A" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FF5A2B" stop-opacity="0.6"/><stop offset="0.75" stop-color="#8A1530" stop-opacity="0.25"/><stop offset="1" stop-color="#2A0A20" stop-opacity="0"/></radialGradient><linearGradient id="alertScr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3A"/><stop offset="1" stop-color="#9A0F22"/></linearGradient><radialGradient id="redPool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF3B30" stop-opacity="0.55"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></radialGradient></defs>
+<rect x="-600" y="-400" width="3120" height="1880" fill="#FF6A2B" opacity="0.30" style="mix-blend-mode:multiply"/>
+<rect x="-600" y="-400" width="3120" height="1500" fill="url(#doomG)" style="mix-blend-mode:screen"/>`;
+const meteor = (x, y, len, ang = 62) => { const a = ang * Math.PI / 180, x2 = x - Math.cos(a) * len, y2 = y - Math.sin(a) * len; return `<path d="M${x2} ${y2} L${x} ${y}" stroke="#FF8A3A" stroke-width="34" opacity="0.35" filter="url(#blur14)" stroke-linecap="round"/><path d="M${x2} ${y2} L${x} ${y}" stroke="#FFC46B" stroke-width="9" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="13" fill="#FFF3D6"/><circle cx="${x}" cy="${y}" r="40" fill="#FF7A2B" opacity="0.5" filter="url(#blur14)"/>`; };
+const embers = (n, seed = 5) => { const r = rng(seed); let s = ''; for (let i = 0; i < n; i++) { const x = r() * 1920, y = 120 + r() * 900, z = 3 + r() * 7; s += `<circle cx="${x}" cy="${y}" r="${z * 2.6}" fill="#FF7A2B" opacity="0.35" filter="url(#blur14)"/><circle cx="${x}" cy="${y}" r="${z * 0.6}" fill="#FFD9A0"/>`; } return s; };
+const alertScreen = (x, y, w, h) => `<g transform="translate(${x},${y})">
+  <rect x="-60" y="-60" width="${w + 120}" height="${h + 120}" fill="#FF3B30" opacity="0.45" filter="url(#blur30)"/>
+  <rect x="-22" y="-22" width="${w + 44}" height="${h + 44}" rx="14" fill="#0A0814"/>
+  <rect x="0" y="0" width="${w}" height="${h}" rx="6" fill="url(#alertScr)"/>
+  ${worldMap(20, 70, w - 40, h - 120, '#FFB3A8', 'none')}
+  <path d="M${w * 0.25} ${h * 0.1} L${w * 0.42} ${h * 0.45} L${w * 0.34} ${h * 0.55} L${w * 0.55} ${h * 0.95}" stroke="#FFF1D6" stroke-width="7" fill="none" stroke-linejoin="bevel"/>
+  <rect x="0" y="0" width="${w}" height="64" fill="#0A0814" opacity="0.55"/>
+  <path d="M34 50 L56 12 L78 50Z" fill="${PAL.mustard}" stroke="#0A0814" stroke-width="4" stroke-linejoin="round"/><text x="56" y="45" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="28" fill="#0A0814">!</text>
+  ${T(w / 2 + 40, 45, 'EMERGENCY ALERT', 31, '#FFF1D6', { ls: 4 })}
+  ${[...Array(9)].map((_, i) => `<rect x="0" y="${70 + i * ((h - 70) / 9)}" width="${w}" height="3" fill="#000" opacity="0.18"/>`).join('')}
+  <rect x="0" y="${h - 56}" width="${w}" height="56" fill="#0A0814" opacity="0.6"/>${T(w - 24, h - 14, 'T-09:00:00', 34, PAL.mustard, { ls: 4, anchor: 'end', mono: true, weight: 700 })}
+</g>`;
+const sweatSet = (pts) => pts.map(([x, y, s]) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 q22 36 0 54 q-22 -18 0 -54Z" fill="#9EE6FF" stroke="#0A0814" stroke-width="6" stroke-linejoin="round"/><path d="M-4 22 q-4 10 2 18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>`).join('');
+const countdownBadge = (x, y, label, t = 0.42) => `<g transform="translate(${x},${y})">
+  ${g(marker({ state: 'panic', icon: 'clock', t }), 'translate(0,10) scale(2.5)')}
+  <rect x="90" y="-62" width="${label.length * 46 + 70}" height="120" rx="60" fill="#FF3B30" opacity="0.55" filter="url(#blur14)"/>
+  <rect x="90" y="-56" width="${label.length * 46 + 70}" height="108" rx="54" fill="#E0202E" stroke="#0A0814" stroke-width="10"/>
+  <rect x="104" y="-46" width="${label.length * 46 + 42}" height="34" rx="17" fill="#fff" opacity="0.18"/>
+  ${T(90 + (label.length * 46 + 70) / 2, 26, label, 78, '#FFFFFF', { stroke: '#0A0814', sw: 8, ls: 3 })}
+</g>`;
+function heroWorld(t) {
+  let w = sky({ t, crack: 1, dawn: 0.25, stars: 0.6, noMoon: true }) + streetNear({ t, lit: 0.9 });
+  w += alertScreen(1420, 250, 440, 300);
+  w += `<ellipse cx="1640" cy="760" rx="520" ry="120" fill="url(#redPool)"/>`;
+  w += crowd([[230, 800, 0.85, 2, { expression: 'terrified', pose: 'runA', walk: 1, t, look: [-1, 0] }], [1780, 820, 0.85, 5, { expression: 'terrified', pose: 'handsOnHead', t, look: [0, -0.9] }], [960, 790, 0.8, 6, { expression: 'shocked', pose: 'runB', walk: 2, t, look: [1, 0] }]], { far: true });
+  w += meteor(560, 300, 420) + meteor(1180, 150, 300, 58) + meteor(300, 90, 200, 66);
+  w += place(1210, 990, 1.55, VALE({ expression: 'terrified', pose: 'pointing', look: [-0.7, -0.8], t: 1.1, marker: false, rimLightColor: PAL.rimCyan, rimSide: -1 }), true);
+  w += place(520, 1700, 3.5, YOU({ expression: 'terrified', pose: 'handsOnHead', look: [0.55, -0.75], t: 0.42, rimLightColor: PAL.rimRed, marker: false }));
+  w += doomSky() + embers(26);
+  return w;
+}
+Object.assign(THUMBS, {
+  'thumb-5-hero-happening': () => {
+    let s = cam(heroWorld(1.3), { x: 960, y: 540, z: 1 });
+    s += sweatSet([[870, 450, 2.1], [905, 620, 1.4], [170, 560, 1.7]]);
+    s += rich(70, 150, [["IT'S ACTUALLY", '#FFFFFF']], 112, { anchor: 'start', rot: -4, sw: 24 }) + rich(90, 280, [['HAPPENING..', '#FFD23F']], 136, { anchor: 'start', rot: -4, sw: 26 });
+    s += countdownBadge(1300, 110, '9 HRS LEFT');
+    return W2(s);
+  },
+  'thumb-6-hero-9hours': () => {
+    let s = cam(heroWorld(1.6), { x: 960, y: 540, z: 1 });
+    s += sweatSet([[870, 450, 2.1], [905, 620, 1.4], [170, 560, 1.7]]);
+    s += rich(70, 190, [['9 HOURS ', '#FFD23F'], ['LEFT?!', '#FFFFFF']], 126, { anchor: 'start', rot: -5, sw: 26 });
+    s += countdownBadge(1360, 110, '08:59:59', 1.6);
+    return W2(s);
+  },
+});
