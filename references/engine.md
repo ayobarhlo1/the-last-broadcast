@@ -74,3 +74,7 @@ VALE({...}) HALE({...}) PIP({...bounce: 0..1}) GUST({ expression, angle, flutter
 - A shot runs from its `from` line's start to the next shot's start. The last shot adds `pad` seconds for the end card.
 - `MOODS = [{ at:'L03', mood:'tense', gain:1 }, …]` sets the score: `sunny | tense | hopeful | silence`.
 - Anchor every beat to the lines (`c.at`, `c.line`). Hard-coded seconds break when the real voice arrives.
+
+## Thumbnail kit (`engine/thumbkit.js`)
+
+Loaded only by `tools/thumb.js`, after the engine: `W2`, `rich`, `burst`, `neon`, `arrowLab`, `doomSky`, `meteor`, `embers`, `alertScreen`, `sweatSet`, `countdownBadge`. Usage and the hero layout are in `references/thumbnails.md`.

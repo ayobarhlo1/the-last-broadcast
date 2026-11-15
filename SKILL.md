@@ -23,7 +23,7 @@ Paths below are relative to this skill's folder (call it `SKILL`).
 | Script / voiceover sheet only | Steps 2–3, then `build.py --vo-sheet`, deliver `VOICEOVER_ELEVENLABS.md` |
 | "Here are my ElevenLabs files" | Put them in `episodes/<ep>/voice/` as `L01.mp3`…, then Step 6 (everything re-times itself) |
 | Fix / re-render a shot | Edit `film.js`, check stills, render that range with `--from/--to`, then the full render |
-| Titles / thumbnails | `references/packaging.md` |
+| Titles / thumbnails | `references/packaging.md` and `references/thumbnails.md` (render with `tools/thumb.js`) |
 | Ideas | `references/topic-bank.md`. Give 5 numbered ideas, each with its forecast word and marker icon |
 
 ## Step 2 — Read before writing anything
@@ -73,7 +73,11 @@ Without voice files the timing is a natural ~150 wpm estimate, which makes a cap
 
 ## Step 7 — Deliver
 
-Send the MP4 and `VOICEOVER_ELEVENLABS.md`. Add titles and thumbnail ideas from `packaging.md` if they were asked for. Say plainly what is scratch timing and what is final.
+Render thumbnails (`node SKILL/tools/thumb.js SKILL/episodes/<ep>`, following `references/thumbnails.md`), always including a hero thumbnail plus two test variants. Send the MP4, the thumbnails and `VOICEOVER_ELEVENLABS.md`. Add titles and thumbnail ideas from `packaging.md` if they were asked for. Say plainly what is scratch timing and what is final.
+
+## The reference episode
+
+`examples/001-what-if-the-world-ended-today.mp4` is the finished episode 01 (5:54, 1080p) and `examples/001-thumbnail.png` its chosen thumbnail. Watch it before starting a new episode: it sets the bar for pacing, camera, music and full-body framing. Its source is `episodes/001-world-ends/`.
 
 ## Rules that never bend
 

@@ -117,7 +117,7 @@ A `{"id":"M1","silent":4.2}` line in `script.json` makes a music- and SFX-only b
 - **Full 16:9 frame, no letterbox bars.** The `bars` switch in `player.js` is off by request.
 - **Grade:** warm highlights and teal shadows (soft-light), gentle bloom, film grain, vignette.
 - **Depth:** the far layer of `layers()` is softly blurred, and background extras use `crowd(..., {far:true})`.
-- **No emoji-style tears, sweat drops or floating sparkles.** Sadness is glossy eyes plus brows plus posture. Joy is closed eyes and a grin.
+- **No emoji-style tears, sweat drops or floating sparkles in the film.** Sadness is glossy eyes plus brows plus posture. Joy is closed eyes and a grin. (Exception: thumbnails may use small floating sweat drops for panic; see `thumbnails.md`.)
 
 ## Framing: full bodies
 

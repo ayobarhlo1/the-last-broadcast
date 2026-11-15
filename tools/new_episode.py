@@ -9,6 +9,7 @@ ep = os.path.join(ROOT, 'episodes', slug)
 os.makedirs(os.path.join(ep, 'voice'), exist_ok=True)
 ref = os.path.join(ROOT, 'episodes', '001-world-ends')
 shutil.copy(os.path.join(ref, 'film.js'), os.path.join(ep, 'film.js'))
+shutil.copy(os.path.join(ref, 'thumb.js'), os.path.join(ep, 'thumb.js'))  # adapt captions/screen/badge to the new topic
 beats = [
   ('L01', "Good morning. It's six twelve, and today's forecast is sunny, with a light breeze from the—", 'Cold open: normal forecast, cut off.'),
   ('L02', '…hold on.', 'Off-guard.'),
