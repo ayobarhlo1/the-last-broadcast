@@ -1,0 +1,57 @@
+{
+  "title": "What If the Moon Disappeared Tonight?",
+  "series": "The Last Broadcast",
+  "no": "03",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "aspect": "16:9",
+  "tail_pad": 2.0,
+  "grade": {
+    "warmth": 0.035,
+    "cool_shadows": 0.04,
+    "contrast": 1.04,
+    "saturation": 1.03,
+    "bloom": 0.12,
+    "vignette": 0.3,
+    "grain": 4,
+    "cards": false
+  },
+  "moods": [
+    {
+      "at": "L01",
+      "mood": "piano",
+      "gain": 0.75
+    }
+  ],
+  "cast": [
+    "VALE",
+    "YOU",
+    "HALE",
+    "PIP",
+    "GUST"
+  ],
+  "notes": "fps, size and aspect are fixed for the whole production. Grade and moods can be overridden per scene/shot. character_scale: size of every character and extra (1 = rig size; 1.15 = the channel's default since v8.1). paths: the director's project layout (research/ script/ storyboard/ characters/ environments/ assets/ scenes/ audio/ renders/ final/); tools resolve every location through it.",
+  "character_scale": 1.15,
+  "paths": {
+    "script": "script/script.json",
+    "vo_sheet": "script/VOICEOVER_ELEVENLABS.md",
+    "voice": "audio/voice",
+    "edit": "renders/plan",
+    "brief": "storyboard",
+    "research": "research",
+    "storyboard": "storyboard",
+    "boards": "storyboard/boards",
+    "assets": [
+      "characters",
+      "environments",
+      "assets"
+    ],
+    "scenes": "scenes",
+    "previews": "renders/previews",
+    "delivery": "final",
+    "thumb": "final/thumb.js"
+  },
+  "studio_skill": "/root/.claude/skills/synced/7b22353c-b83b-43e1-a408-ef9c96eb702e_b55915b0-f561-48ee-b437-66abd543dda1/what-if-cinematic-studio",
+  "presenter_lines": []
+}

@@ -1,0 +1,31 @@
+{
+  "title": "What If the Moon Disappeared Tonight?",
+  "no": "03",
+  "lead_in": 0.4,
+  "voice": {
+    "voice": "VALE: warm, composed female news-anchor voice (30\u201340) with a hint of a smile. Same ElevenLabs voice every episode.",
+    "model": "Eleven v3 (most expressive) or Eleven Multilingual v2 (most consistent)",
+    "settings": "Stability 45\u201355%, Similarity 75%, Style 15\u201325%, Speaker boost on, Speed 1.0",
+    "direction": "Calm, professional, quietly amused. Never shouts; big words land through a pause, not volume."
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "text": "TODO cold-open line: the calm normal before the change.",
+      "direction": "",
+      "pause": 0.4
+    },
+    {
+      "id": "L02",
+      "text": "TODO the moment it changes. ^WORD^.",
+      "direction": "Beat before the SLAM word.",
+      "pause": 0.6
+    },
+    {
+      "id": "H1",
+      "text": "TODO chapter call.",
+      "direction": "Crisp chapter call.",
+      "pause": 1.0
+    }
+  ]
+}
