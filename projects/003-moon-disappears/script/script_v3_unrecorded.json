@@ -1,0 +1,421 @@
+{
+  "title": "What If the Moon Disappeared Tonight?",
+  "no": "03",
+  "lead_in": 0.4,
+  "voice": {
+    "voice": "THE OBSERVER: a warm, intimate documentary narrator (35–55), unhurried, with a storyteller's smile and a clear, neutral international English accent. In ElevenLabs Voice Library search 'documentary narrator' or 'storyteller'. Use this voice for every observer-style film.",
+    "model": "Eleven v3 (most expressive) or Eleven Multilingual v2 (most consistent)",
+    "settings": "Stability 50–60%, Similarity 75%, Style 15–20%, Speaker boost on, Speed 0.95–1.0",
+    "direction": "A gripping, intimate storyteller watching people with affection. Faster than a documentary: keep momentum, short pauses, no dead air. Urgent in the hook and the 9:20 panic, deadpan-funny in Week 1, hushed for the turtles and the grandmother, wonder at the end. Speed 1.0–1.05."
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "text": "At nine o'clock tonight, the *Moon* is going to vanish.",
+      "direction": "Fast, urgent, but quiet. A secret you can't keep. Land on 'vanish'.",
+      "pause": 0.15
+    },
+    {
+      "id": "L02",
+      "text": "Not for an hour. Not for a night. ^FOREVER^.",
+      "direction": "Three punches. Beat before 'forever'.",
+      "pause": 0.4
+    },
+    {
+      "id": "L03",
+      "text": "Within twenty minutes, a rumour empties every beach in the city.",
+      "direction": "Quick, building.",
+      "pause": 0.1
+    },
+    {
+      "id": "L04",
+      "text": "Within three nights, baby turtles crawl the wrong way.",
+      "direction": "Quick.",
+      "pause": 0.1
+    },
+    {
+      "id": "L05",
+      "text": "And years from now, a little girl will ask a question nobody can answer.",
+      "direction": "Slow down on the last four words.",
+      "pause": 0.5
+    },
+    {
+      "id": "M1",
+      "silent": 2.5,
+      "text": "",
+      "direction": "Title card, 2.5 s, music hit only."
+    },
+    {
+      "id": "L07",
+      "text": "Eight fifty-two p.m. A city by the sea. Eight minutes left.",
+      "direction": "Say 'eight fifty-two P M'. Calm, a storyteller's smile; the countdown is a hint.",
+      "pause": 0.2
+    },
+    {
+      "id": "L08",
+      "text": "A power cut has knocked out half the lights, so the full Moon is doing the work.",
+      "direction": "Dry, affectionate.",
+      "pause": 0.15
+    },
+    {
+      "id": "L09",
+      "text": "Rosa fries fritters by moonlight on the seafront.",
+      "direction": "Warm.",
+      "pause": 0.1
+    },
+    {
+      "id": "L10",
+      "text": "Her daughter is meant to be doing homework. She is not.",
+      "direction": "Deadpan on 'She is not.'",
+      "pause": 0.3
+    },
+    {
+      "id": "L11",
+      "text": "At the jetty, Tomas checks the tide. High. Right on time. Forty years, and it's never been late.",
+      "direction": "'TOH-mahs'. Easy, proud.",
+      "pause": 0.2
+    },
+    {
+      "id": "L12",
+      "text": "On the beach, Maya's turtle patrol sweeps the sand for nests.",
+      "direction": "Light, brisk.",
+      "pause": 0.1
+    },
+    {
+      "id": "L13",
+      "text": "On a rooftop, a birthday party counts down to cake.",
+      "direction": "Playful.",
+      "pause": 0.1
+    },
+    {
+      "id": "L14",
+      "text": "And at a bus stop downtown, scrolling your phone… is you.",
+      "direction": "Small smile on 'is you'.",
+      "pause": 0.2
+    },
+    {
+      "id": "L15",
+      "text": "Nobody looks up. Why would they? It's been there every night for four and a half billion years.",
+      "direction": "Soft, a little wistful.",
+      "pause": 0.4
+    },
+    {
+      "id": "L16",
+      "text": "Eight fifty-nine.",
+      "direction": "Quiet.",
+      "pause": 0.5
+    },
+    {
+      "id": "L17",
+      "text": "Nine.",
+      "direction": "Very quiet. Long beat after.",
+      "pause": 0.8
+    },
+    {
+      "id": "L18",
+      "text": "No flash. No sound. It's just… ^GONE^.",
+      "direction": "Pause before 'gone'; almost a whisper.",
+      "pause": 1.0
+    },
+    {
+      "id": "L19",
+      "text": "On the rooftop, the birthday song stops mid-word.",
+      "direction": "Quick.",
+      "pause": 0.1
+    },
+    {
+      "id": "L20",
+      "text": "On the avenue, a hundred drivers hit the brakes at once.",
+      "direction": "Quick.",
+      "pause": 0.2
+    },
+    {
+      "id": "L21",
+      "text": "And the city goes *dark*. Not power-cut dark. New-moon dark. The kind that never ends.",
+      "direction": "Build, then land on 'never ends'.",
+      "pause": 0.3
+    },
+    {
+      "id": "L22",
+      "text": "A full Moon lights the night about a *hundred times* brighter than starlight.",
+      "direction": "Clear, not lecturing.",
+      "pause": 0.1
+    },
+    {
+      "id": "L23",
+      "text": "Rosa can't see her oil. At the bus stop, phone torches click on, one by one.",
+      "direction": "Two quick pictures.",
+      "pause": 0.2
+    },
+    {
+      "id": "L24",
+      "text": "And you finally look up.",
+      "direction": "Soft, slow.",
+      "pause": 0.7
+    },
+    {
+      "id": "L25",
+      "text": "By nine twenty, the messages start.",
+      "direction": "Brisk.",
+      "pause": 0.1
+    },
+    {
+      "id": "L26",
+      "text": "*Tsunami* coming. Leave the beach. Forward to everyone.",
+      "direction": "Like a panicked group-chat message, clipped and fast.",
+      "pause": 0.1
+    },
+    {
+      "id": "L27",
+      "text": "In minutes, the beach is empty.",
+      "direction": "Fast.",
+      "pause": 0.2
+    },
+    {
+      "id": "L28",
+      "text": "Except for Tomas.",
+      "direction": "Slow, respectful.",
+      "pause": 0.3
+    },
+    {
+      "id": "L29",
+      "text": "Forty years on this water, and he knows something they don't.",
+      "direction": "Lean in.",
+      "pause": 0.3
+    },
+    {
+      "id": "L30",
+      "text": "The Moon was *pulling* on the sea. Take it away, and the ocean doesn't attack. It *relaxes*.",
+      "direction": "Explain like a secret.",
+      "pause": 0.2
+    },
+    {
+      "id": "L31",
+      "text": "No wave. Just water, sighing back down the sand.",
+      "direction": "Gentle, almost poetic.",
+      "pause": 0.4
+    },
+    {
+      "id": "L32",
+      "text": "The Moon pulled our tides about *twice* as hard as the Sun. Without it, on most coasts, the tide shrinks to *less than half*.",
+      "direction": "Clear, steady.",
+      "pause": 0.4
+    },
+    {
+      "id": "L33",
+      "text": "Six a.m. The Sun rises right on schedule. That part never changes.",
+      "direction": "Say 'six A M'. Relief.",
+      "pause": 0.1
+    },
+    {
+      "id": "L34",
+      "text": "Tomas drags his boat to the waterline. It's further than yesterday.",
+      "direction": "Observational.",
+      "pause": 0.1
+    },
+    {
+      "id": "L35",
+      "text": "Last night's high-tide line is drying in the sun. The sea will never reach it again.",
+      "direction": "Quiet, final.",
+      "pause": 0.5
+    },
+    {
+      "id": "L36",
+      "text": "Night three. A nest hatches.",
+      "direction": "Hushed.",
+      "pause": 0.2
+    },
+    {
+      "id": "L37",
+      "text": "For millions of years, hatchlings found the sea by crawling toward the brightest horizon: moonlight on water.",
+      "direction": "Gentle.",
+      "pause": 0.2
+    },
+    {
+      "id": "L38",
+      "text": "Tonight, the brightest thing is the *city*.",
+      "direction": "Beat before 'city'.",
+      "pause": 0.2
+    },
+    {
+      "id": "L39",
+      "text": "So they turn around.",
+      "direction": "Heavy, simple.",
+      "pause": 0.4
+    },
+    {
+      "id": "L40",
+      "text": "Maya sprints. One by one, into the bucket, and down to the waves.",
+      "direction": "Urgent, then warm.",
+      "pause": 0.3
+    },
+    {
+      "id": "L41",
+      "text": "It isn't just turtles. Corals that spawn after a full Moon. Beetles that steer by moonlight. Waiting for a signal that's never coming.",
+      "direction": "Wide, documentary; soft on the last sentence.",
+      "pause": 0.5
+    },
+    {
+      "id": "L42",
+      "text": "A week later, the city has done what cities do. It's *adjusted*.",
+      "direction": "Smile in the voice.",
+      "pause": 0.1
+    },
+    {
+      "id": "L43",
+      "text": "Rosa bought a rechargeable lamp. Business is booming.",
+      "direction": "Brisk, amused.",
+      "pause": 0.1
+    },
+    {
+      "id": "L44",
+      "text": "Her daughter hung a ring light in the old fig tree, and charges a dollar to see the new Moon.",
+      "direction": "Comic rhythm.",
+      "pause": 0.2
+    },
+    {
+      "id": "L45",
+      "text": "Mr. Hale says he was never scared of werewolves. He carries a frying pan anyway.",
+      "direction": "Deadpan.",
+      "pause": 0.2
+    },
+    {
+      "id": "L46",
+      "text": "And BringBackTheMoon has trended for seven straight days.",
+      "direction": "Say 'hashtag Bring Back The Moon'.",
+      "pause": 0.4
+    },
+    {
+      "id": "L47",
+      "text": "Day twenty-nine. Mr. Idris climbs to his roof at sunset, like every month, to look for the thin crescent that starts a new month.",
+      "direction": "Respectful, slower. 'ID-riss'.",
+      "pause": 0.2
+    },
+    {
+      "id": "L48",
+      "text": "For thousands of years, the Moon told billions of people when to fast, and when to feast.",
+      "direction": "Warm, reverent.",
+      "pause": 0.2
+    },
+    {
+      "id": "L49",
+      "text": "*Ramadan*. *Easter*. *Diwali*. *Lunar New Year*.",
+      "direction": "Four calm beats.",
+      "pause": 0.3
+    },
+    {
+      "id": "L50",
+      "text": "Tonight, there's nothing to find.",
+      "direction": "Quiet.",
+      "pause": 0.6
+    },
+    {
+      "id": "L51",
+      "text": "Years pass.",
+      "direction": "Very soft.",
+      "pause": 0.3
+    },
+    {
+      "id": "L52",
+      "text": "Rosa's mother tells the children the old story of the rabbit who lives on the Moon.",
+      "direction": "Storyteller's lilt.",
+      "pause": 0.2
+    },
+    {
+      "id": "L53",
+      "text": "The youngest, born after that night, frowns.",
+      "direction": "Slow.",
+      "pause": 0.3
+    },
+    {
+      "id": "L54",
+      "text": "'Grandma… what's a Moon?'",
+      "direction": "Gently, quoting a small child (no child voice).",
+      "pause": 1.0
+    },
+    {
+      "id": "L55",
+      "text": "Some things, you only notice when they're gone.",
+      "direction": "Whispered. The heart of the film.",
+      "pause": 1.0
+    },
+    {
+      "id": "L56",
+      "text": "But the Moon's absence keeps working, long after we stop talking about it.",
+      "direction": "Cooler, wider.",
+      "pause": 0.1
+    },
+    {
+      "id": "L57",
+      "text": "Its pull was a brake on our planet's spin. It made each day about *two thousandths of a second* longer every century.",
+      "direction": "Clear; enjoy the tiny number.",
+      "pause": 0.2
+    },
+    {
+      "id": "L58",
+      "text": "So no, our days won't get shorter. They just stop getting longer.",
+      "direction": "Myth-bust with a small smile.",
+      "pause": 0.3
+    },
+    {
+      "id": "L59",
+      "text": "The biggest change is the slowest.",
+      "direction": "Lean in.",
+      "pause": 0.2
+    },
+    {
+      "id": "L60",
+      "text": "The Moon held Earth's tilt steady. And that tilt gives us our seasons.",
+      "direction": "Steady.",
+      "pause": 0.1
+    },
+    {
+      "id": "L61",
+      "text": "Alone, the axis can drift. Over millions of years, monsoons, winters and harvests could all be rewritten.",
+      "direction": "Ominous, then slow.",
+      "pause": 0.5
+    },
+    {
+      "id": "L62",
+      "text": "But tonight, on the beach, it's just Maya and one last turtle.",
+      "direction": "Intimate, warm.",
+      "pause": 0.2
+    },
+    {
+      "id": "L63",
+      "text": "A red torch. A few steps. The water.",
+      "direction": "Three tender beats.",
+      "pause": 0.4
+    },
+    {
+      "id": "L64",
+      "text": "Above her, the Milky Way is blazing, brighter than she's ever seen it.",
+      "direction": "Wonder.",
+      "pause": 0.3
+    },
+    {
+      "id": "L65",
+      "text": "We lost the light that kept our time.",
+      "direction": "Slow.",
+      "pause": 0.3
+    },
+    {
+      "id": "L66",
+      "text": "But the dark gave us something back.",
+      "direction": "Slower.",
+      "pause": 0.4
+    },
+    {
+      "id": "L67",
+      "text": "*Everything else*.",
+      "direction": "Almost a whisper. Long silence after.",
+      "pause": 1.4
+    },
+    {
+      "id": "L68",
+      "text": "What would you miss most? Tell me below. And if you think losing the Moon is bad, see what happens when the Sun disappears.",
+      "direction": "Warm, direct, a little playful.",
+      "pause": 1.0
+    }
+  ]
+}

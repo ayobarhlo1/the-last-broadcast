@@ -13,7 +13,7 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L62",
+   "from": "L71",
    "type": "stage",
    "size": "WS",
    "purpose": "Maya and the last turtle.",
@@ -131,10 +131,10 @@
   },
   {
    "id": "SH020",
-   "from": "L63",
+   "from": "L72",
    "type": "stage",
    "size": "FS",
-   "purpose": "A red torch, a few steps, the water.",
+   "purpose": "The red torch; she walks it to the water.",
    "layers": [
     {
      "name": "sky",
@@ -244,7 +244,7 @@
   },
   {
    "id": "SH030",
-   "from": "L64",
+   "from": "L73",
    "type": "stage",
    "size": "EWS",
    "purpose": "Crane up to the Milky Way blazing.",
@@ -349,12 +349,12 @@
     "target": "mayaTiny"
    },
    "fstop": 8,
-   "development": "The Milky Way",
-   "reveal": "crane up into the sky"
+   "development": "Milky Way",
+   "reveal": "crane up"
   },
   {
    "id": "SH040",
-   "from": "L65",
+   "from": "L74",
    "type": "stage",
    "size": "CU",
    "purpose": "Maya looks up in awe.",
@@ -416,7 +416,7 @@
   },
   {
    "id": "SH050",
-   "from": "L66",
+   "from": "L75",
    "type": "stage",
    "size": "EWS",
    "purpose": "One tiny figure under all those stars.",
@@ -524,10 +524,10 @@
   },
   {
    "id": "SH060",
-   "from": "L67",
+   "from": "L76",
    "type": "flat",
    "size": "EWS",
-   "purpose": "Pull back to Earth alone: everything else.",
+   "purpose": "Earth alone: everything else.",
    "layers": [
     {
      "name": "earthFinal",
@@ -539,7 +539,7 @@
   },
   {
    "id": "SH070",
-   "from": "L68",
+   "from": "L77",
    "type": "flat",
    "size": "EWS",
    "purpose": "What would you miss most?",
@@ -552,15 +552,15 @@
    ],
    "transition_in": {
     "type": "dissolve",
-    "motivation": "final image to the question"
+    "motivation": "to the question"
    }
   },
   {
    "id": "SH080",
-   "from": "L68@8",
+   "from": "L78",
    "type": "flat",
    "size": "EWS",
-   "purpose": "End screen: No. 02 and subscribe.",
+   "purpose": "End screen: No. 02 + subscribe.",
    "layers": [
     {
      "name": "endScreen",

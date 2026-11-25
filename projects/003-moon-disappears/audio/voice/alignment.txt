@@ -1,0 +1,82 @@
+chunk-aligned split (149 speech chunks, cost 49.6): ab2f1b72-ElevenLabs_2026-11-25T18_37_02_Christian_-_Warm_Documentary_Narrator_eleven_v3.mp3 → 2446cb39-ElevenLabs_2026-11-25T18_38_42_Christian_-_Warm_Documentary_Narrator_eleven_v3.mp3 → cfd5bc98-ElevenLabs_2026-11-25T18_40_27_Christian_-_Warm_Documentary_Narrator_eleven_v3.mp3 → ab364adf-ElevenLabs_2026-11-25T18_53_34_Christian_-_Warm_Documentary_Narrator_eleven_v3.mp3 → c8303535-ElevenLabs_2026-11-25T18_57_40_Christian_-_Warm_Documentary_Narrator_eleven_v3.mp3 → 375478b3-ElevenLabs_2026-11-25T19_02_48_Christian_-_Warm_Documentary_Narrator_eleven_v3.mp3
+
+ L01 p1   0.00-  5.19  5.19s | Three nights from now, on a quiet beach, a baby  | heard: three nights from now on a quiet beach a baby turtle will cr
+ L02 p1   5.77-  9.21  3.44s | Away from the sea. Towards the city lights.      | heard: away from the sea towards the city lights
+ L03 p1  10.21- 12.48  2.27s | It isn't lost because of anything it did.        | heard: it isn't lost because of anything it did
+ L04 p1  13.21- 16.98  3.77s | It's lost because tonight, at exactly nine o'clo | heard: it's lost because tonight at exactly nine o'clock
+ L05 p1  17.80- 19.84  2.05s | the Moon is going to disappear.                  | heard: the moon is going to disappear
+  M1 p1  20.70- 22.54  1.84s |                                                  | heard: eight fifty two pm
+ L06 p1  23.13- 26.07  2.94s | Eight fifty-two p.m. A city by the sea, under a  | heard: the city by the sea hundred full moon
+ L07 p1  26.88- 33.07  6.19s | Tonight, a power cut has knocked out half the ci | heard: tonight a power cut has knocked out half the city's lights s
+ L08 p1  33.90- 39.17  5.27s | At her stall on the seafront, Rosa fries fritter | heard: at her stall on the seafront rows of fries figures by moonli
+ L09 p1  39.75- 43.41  3.66s | Her daughter is supposed to be doing homework. S | heard: her son is supposed to be doing homework speech he is not
+ L10 p1  44.34- 51.84  7.49s | Across the bay, an old fisherman named Tomas che | heard: across the bay an old fisherman named tomas checks the water
+ L11 p1  52.63- 58.38  5.75s | Out on the beach, Maya and two volunteers walk t | heard: out on the beach my and two volunteers walk the sand looking
+ L12 p2   0.00-  6.26  6.26s | And at a bus stop downtown, scrolling your phone | heard: the bus stop downtown schooling of under three minutes from 
+ L13 p2   7.36- 11.03  3.67s | Millions of people. Not one of them is looking u | heard: millions of people not one of them is looking up
+ L14 p2  11.60- 16.80  5.20s | Why would they? It's been up there every night f | heard: why would i it's been out there every night before the hof b
+ L15 p2  17.68- 18.60  0.92s | Nine o'clock.                                    | heard: nine o'clock
+ L16 p2  18.99- 24.13  5.14s | No flash. No sound. It's just… GONE.             | heard: no flash nice sound it's just gone on
+ L17 p2  25.01- 29.03  4.02s | And the city goes dark.                          | heard: and the city guys stock not how it got dark
+ L18 p2  29.27- 34.91  5.64s | Not power-cut dark. New-moon dark. Except this t | heard: new main doc except this time the main isn't coming back
+ L19 p2  36.36- 41.52  5.15s | A full Moon gives about a quarter of a lux. Star | heard: the full lane gives about a quarter of the locks starlight g
+ L20 p2  41.96- 45.16  3.20s | At the seafront, Rosa can no longer see her oil. | heard: at the seafront right is it can no longer see how oil
+ L21 p2  45.63- 49.38  3.76s | At the bus stop, a hundred phone torches click o | heard: at the bus stop huh hundred fun to watch is click on that wa
+ L22 p2  50.11- 52.23  2.12s | And you finally look up.                         | heard: and you finally look up
+ L23 p2  53.89- 56.47  2.58s | By nine twenty, the messages have started.       | heard: by knowing twenty the messages of started
+ L24 p2  56.76- 60.75  3.99s | Tsunami coming. Leave the beach. Forward to ever | heard: tsunami coming and leave the beach full woods to everyone in
+ L25 p2  61.15- 63.26  2.11s | The beach empties in minutes.                    | heard: the beach and dc in minutes
+ L26 p2  63.84- 70.09  6.25s | But Tomas doesn't run. He's been reading this wa | heard: but alas doesn't run he's been reading this war stuff of for
+ L27 p3   0.03-  1.56  1.54s | And here's the strange part.                     | heard: and here's the strange part
+ L28 p3   2.34-  6.17  3.83s | No wave comes. Nothing comes.                    | heard: no wave comes nothing comes
+ L29 p3   7.32- 15.03  7.71s | The Moon was the thing pulling on the sea. Take  | heard: the moon was the thing polling on the sea taken away the oce
+ L30 p3  15.89- 21.05  5.16s | The Moon's pull on our tides is about twice the  | heard: the moon's poll on our times is about twice the psalms so th
+ L31 p3  21.11- 26.46  5.35s | So the tide doesn't vanish. The Sun keeps a smal | heard: the son keeps us smaller wanna on most ghost it shrinks to l
+ L32 p3  27.37- 32.09  4.72s | Six a.m. The Sun comes up. Of course it does.    | heard: six am the sun comes out of course it goes
+ L33 p3  32.57- 38.31  5.74s | Tomas pushes his boat out at the usual time. But | heard: to mosque pushes his boat out of the usual time speech but t
+ L34 p3  38.99- 44.89  5.89s | On the sand, last night's high-tide line is alre | heard: on the sand last night's high tide line is already trying to
+ L35 p3  45.60- 51.67  6.07s | No more spring tides. No more king tides. Just a | heard: no more spring tides no more king tides just to see that bar
+ L36 p3  52.40- 56.18  3.78s | Night three. On the beach, a nest hatches.       | heard: ninety three on the beach and that statues
+ L37 p3  57.05- 62.22  5.17s | For millions of years, hatchlings have found the | heard: for millions of years have twins who found the sea by crawli
+ L38 p3  62.65- 65.32  2.67s | The horizon where moonlight shone on the water.  | heard: the horizon where moonlight shown on the water
+ L39 p3  66.04- 68.78  2.74s | Tonight, the brightest thing is the city.        | heard: tonight the brightest thing is the city
+ L40 p4   0.02-  1.11  1.09s | So they turn around.                             | heard: so they turn around
+ L41 p4   1.21-  6.77  5.56s | Maya runs. She gathers them in a bucket, one by  | heard: my runs she gathers them in a bucket on by won and carries t
+ L42 p4   6.98- 11.75  4.77s | All over the world, the dark is confusing creatu | heard: all over the world the dark is confusing creatures they use 
+ L43 p4  12.24- 16.60  4.35s | Corals that spawn after a full Moon. Beetles tha | heard: corals that spawn after a full moon beatles that steer by mo
+ L44 p4  16.77- 18.93  2.16s | Some may never get the signal again.             | heard: some may never get the signal again
+ L45 p4  19.56- 22.29  2.74s | A week later, the city has done what cities do.  | heard: week later the city has done with cities do
+ L46 p4  22.47- 23.54  1.08s | It's adjusted.                                   | heard: it suggested
+ L47 p4  23.75- 27.40  3.65s | Rosa has bought a rechargeable lamp. Business is | heard: roses bought rechargeable lamp businesses find
+ L48 p4  27.53- 33.39  5.86s | Her daughter has hung a ring light in the old fi | heard: her son has hollow ring late in the old fig tree and is char
+ L49 p4  33.64- 36.95  3.31s | Mr. Hale insists he was never afraid of werewolv | heard: mr hale insists he was never afraid of werewolves anyway
+ L50 p4  36.94- 40.52  3.59s | And BringBackTheMoon has been trending for seven | heard: and bring back the moon has been trending for seven days str
+ L51 p4  41.37- 48.16  6.79s | Day twenty-nine. Across town, Mr. Idris climbs t | heard: to a twenty nine across town speech mistreated risk lines to
+ L52 p5   0.05-  3.54  3.49s | He's looking for the thin crescent that begins a | heard: he's looking for the thin crescent that begins anew month
+ L53 p5   4.26- 10.07  5.80s | For thousands of years, the Moon has told billio | heard: for thousands of years the moon is told billions of people w
+L531 p5  10.30- 14.07  3.76s | Ramadan. Easter. Diwali. Lunar New Year.         | heard: ramadan easter to wally lunar new year
+ L54 p5  14.46- 17.02  2.56s | Tonight, the sky is empty.                       | heard: tonight this guy is empty
+ L55 p5  17.48- 22.71  5.24s | Even the word month comes from the Moon. And now | heard: even the word month comes from the moon and now there's noth
+ L56 p5  23.28- 24.72  1.45s | Years pass.                                      | heard: years pass
+ L57 p5  25.52- 30.52  5.00s | On a balcony across the street, Rosa's mother ga | heard: on a balcony across the street speech roses mother gathers t
+ L58 p5  30.80- 34.68  3.88s | She tells them the old story of the rabbit who l | heard: she tells them the old story of the rabbit who lives on the 
+ L59 p5  34.96- 38.34  3.38s | But the youngest, born after that night, stops h | heard: but the youngest born after that night stops her
+ L60 p5  38.97- 41.49  2.53s | 'Grandma… what's a Moon?'                        | heard: grandma what's in milan
+ L61 p5  42.10- 45.22  3.12s | Some things, you only notice when they're gone.  | heard: some things you only notice when they're gone
+ L62 p5  45.66- 50.70  5.04s | And the Moon's absence keeps working, long after | heard: and the moon's absence keeps working long after we stopped t
+ L63 p5  51.11- 56.08  4.96s | For billions of years, its pull has been slowly  | heard: for billions of years it's paul has been slowly breaking our
+ L64 p5  56.45- 62.17  5.72s | That's why each day grows longer, by nearly two  | heard: that's why each day grows longer by nearly two thousand so t
+ L65 p5  62.62- 67.41  4.79s | Without the Moon, our days don't get shorter. Th | heard: without the moon our days don't get shorter speech they just
+ L66 p6   0.01-  2.18  2.17s | But the biggest change is the slowest.           | heard: but the biggest change is the slowest
+ L67 p6   2.53- 10.26  7.73s | The Moon has been holding Earth's tilt steady, a | heard: the moon has been holding earth's tilt steady at about twent
+ L68 p6  10.60- 13.42  2.82s | Alone, Earth's axis is free to drift.            | heard: alone earth's axis is free to draft
+ L69 p6  13.85- 21.28  7.43s | Scientists still argue about how far. But over m | heard: scientists still argue about how far that over millions of y
+ L70 p6  21.25- 26.65  5.40s | Monsoons. Winters. Harvests. The whole calendar  | heard: winters harvests the whole calendar of life rewritten
+ L71 p6  27.16- 31.31  4.15s | But tonight, on the beach, it's just Maya, and o | heard: but tonight on the beach it's just my own and one last hurdl
+ L72 p6  31.68- 34.90  3.22s | She switches on a red torch, and walks it to the | heard: she switches are red torch and walks into the water
+ L73 p6  35.12- 39.44  4.32s | Above her, the Milky Way is blazing, brighter th | heard: above her at the milky way is blazing brighter than she is e
+ L74 p6  39.86- 42.10  2.24s | We lost the light that kept our time.            | heard: we lost politely kept our time
+ L75 p6  42.31- 44.42  2.11s | But the dark gave us something back.             | heard: but the dark gave us something back
+ L76 p6  44.66- 45.87  1.20s | Everything else.                                 | heard: everything else
+ L77 p6  46.41- 50.39  3.98s | What would you miss most if the Moon was gone? T | heard: would you miss most of the moon was gonna tell me in the com
+ L78 p6  50.86- 56.86  6.00s | And if you think losing the Moon is bad, see wha | heard: and if you think losing the moon is bad see what happens whe

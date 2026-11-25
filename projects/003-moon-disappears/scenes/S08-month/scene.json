@@ -1,7 +1,7 @@
 {
  "id": "S08",
- "title": "Day 29: nothing to find",
- "purpose": "Day 29: nothing to find",
+ "title": "Day 29: no new month",
+ "purpose": "Day 29: no new month",
  "lights": "dusk",
  "atmos": {
   "haze": 0.003
@@ -13,7 +13,7 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L47",
+   "from": "L51",
    "type": "stage",
    "size": "FS",
    "purpose": "Mr. Idris climbs to his roof at sunset.",
@@ -84,15 +84,14 @@
     "motivation": "a month passes"
    },
    "fstop": 5.6,
-   "development": "Day 29",
-   "board": "L47@8"
+   "development": "Day 29"
   },
   {
    "id": "SH020",
-   "from": "L47@13",
+   "from": "L52",
    "type": "stage",
    "size": "MCU",
-   "purpose": "He shades his eyes and scans for the crescent.",
+   "purpose": "He shades his eyes, looking for the crescent.",
    "layers": [
     {
      "name": "sky",
@@ -145,7 +144,7 @@
   },
   {
    "id": "SH030",
-   "from": "L48",
+   "from": "L53",
    "type": "stage",
    "size": "EWS",
    "purpose": "Across the city, rooftops of people looking too.",
@@ -210,7 +209,7 @@
   },
   {
    "id": "SH040",
-   "from": "L49",
+   "from": "L531",
    "type": "flat",
    "size": "INSERT",
    "purpose": "Four festivals set by the Moon.",
@@ -221,14 +220,14 @@
      "screen": true
     }
    ],
-   "development": "The festivals"
+   "development": "Festivals"
   },
   {
    "id": "SH050",
-   "from": "L50",
+   "from": "L54",
    "type": "stage",
    "size": "OTS",
-   "purpose": "Over his shoulder: the empty sunset sky.",
+   "purpose": "Over his shoulder: the empty sky.",
    "layers": [
     {
      "name": "sky",
@@ -276,6 +275,20 @@
     {
      "t": 0,
      "layer": "mid"
+    }
+   ]
+  },
+  {
+   "id": "SH060",
+   "from": "L55",
+   "type": "flat",
+   "size": "INSERT",
+   "purpose": "MOON → MONTH.",
+   "layers": [
+    {
+     "name": "month",
+     "draw": "month",
+     "screen": true
     }
    ]
   }

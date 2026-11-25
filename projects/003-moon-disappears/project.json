@@ -6,7 +6,7 @@
   "width": 1920,
   "height": 1080,
   "aspect": "16:9",
-  "tail_pad": 2.0,
+  "tail_pad": 14,
   "grade": {
     "warmth": 0.035,
     "cool_shadows": 0.04,

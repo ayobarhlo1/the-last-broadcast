@@ -16,8 +16,8 @@ const LAYERS = {
     + place(w.x - 40, 1010, 1.05, person(6, { t: c.t + 2, walk: w.walk + 1, pose: 'phone', seed: 2 })) + place(w.x - 260, 1020, 1.0, person(8, { t: c.t + 4, walk: w.walk + 2, seed: 4 })); },
   busStopProp: c => busStop(250, 1080, 1.1),
   busCrowd: c => { let s = pavementFG(990); [[560, 1080, 0], [1380, 1090, 9], [1620, 1070, 11]].forEach(([x, y, i]) => s += place(x, y, 1.25, person(i, { t: c.t + i, pose: 'phone', look: [0.3, 0.5], seed: i }))); return s; },
-  youPhone: c => { const isYou = seg(c.lt, c.w('L14', 9) - 0.1, c.w('L14', 9) + 0.3);
-    return place(1000, 1100, 1.55, YOU({ t: c.t, pose: 'phone', ...PF({ expr: [[0, 'neutral'], [c.w('L14', 9), 'happy']], look: [[0, [0.4, 0.5]], [c.w('L14', 9), [0, 0]]] }, c.t, 1), marker: isYou > 0 ? { state: 'calm', label: 'YOU', t: c.t } : false, squash: take(c.lt, c.w('L14', 9), 0.6) })) + place(1000, 1100, 1.55, `<g transform="translate(76,-262)">${PROP.phone(1)}</g>`); },
+  youPhone: c => { const isYou = seg(c.lt, c.w('L12', 13) - 0.1, c.w('L12', 13) + 0.3);
+    return place(1000, 1100, 1.55, YOU({ t: c.t, pose: 'phone', ...PF({ expr: [[0, 'neutral'], [c.w('L12', 13), 'happy']], look: [[0, [0.4, 0.5]], [c.w('L12', 13), [0, 0]]] }, c.t, 1), marker: isYou > 0 ? { state: 'calm', label: 'YOU', t: c.t } : false, squash: take(c.lt, c.w('L12', 13), 0.6) })) + place(1000, 1100, 1.55, `<g transform="translate(76,-262)">${PROP.phone(1)}</g>`); },
   lookDown: c => { let s = ''; for (let i = 0; i < 5; i++) s += place(200 + i * 380, 1330 + (i % 2) * 50, 1.45, person(i * 2 + 1, { t: c.t + i, pose: 'phone', look: [0, 0.8], seed: i })); return s; },
   moonUp: c => MOON03.moon(1180, 300, 150 + c.lt * 4, 1, c.t),
 };

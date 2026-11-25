@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L16",
+   "from": "L15",
    "type": "flat",
    "size": "INSERT",
-   "purpose": "Countdown: the phone clock at 8:59.",
+   "purpose": "Nine o’clock: the phone flips 8:59 → 9:00.",
    "layers": [
     {
      "name": "lock",
@@ -26,7 +26,7 @@
    ],
    "sfx": [
     [
-     "L17",
+     "L15+0.3",
      "tick",
      0.6
     ]
@@ -34,61 +34,21 @@
   },
   {
    "id": "SH020",
-   "from": "L17",
-   "type": "stage",
-   "size": "ECU",
-   "purpose": "Hold on the Moon for the last time.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "seafront.sky",
-     "depth": 90,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "moonAt": false
-     }
-    },
-    {
-     "name": "moonECU9",
-     "draw": "moonECU9",
-     "depth": 60,
-     "lit": 0,
-     "update": "full"
-    }
-   ],
-   "camera": {
-    "move": "push_in",
-    "handheld": 0.05,
-    "amount": 0.12,
-    "target": "moonECU9"
-   },
-   "fstop": 8
-  },
-  {
-   "id": "SH030",
-   "from": "L18",
+   "from": "L16",
    "type": "flat",
    "size": "EWS",
-   "purpose": "From space, the last seconds: Earth and its Moon.",
+   "purpose": "From space, the last seconds.",
    "layers": [
     {
      "name": "spaceLast",
      "draw": "spaceLast",
      "screen": true
     }
-   ],
-   "development": "From space"
+   ]
   },
   {
-   "id": "SH040",
-   "from": "L18@4",
+   "id": "SH030",
+   "from": "L16@4",
    "type": "stage",
    "size": "WS",
    "purpose": "The event: the Moon over the skyline goes out on \"gone\".",
@@ -205,168 +165,20 @@
    },
    "fstop": 8,
    "development": "The Moon vanishes",
-   "board": "L18@3",
    "sfx": [
     [
-     "L18@6",
+     "L16@6",
      "impact",
-     0.4
+     0.45
     ]
    ]
   },
   {
-   "id": "SH050",
-   "from": "L19",
-   "type": "stage",
-   "size": "MS",
-   "purpose": "React: the birthday song stops mid-word; everyone freezes.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "rooftop.sky",
-     "depth": 70,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "lightState": {
-       "light": 0.03,
-       "warmth": 0.1,
-       "stars": 1
-      }
-     }
-    },
-    {
-     "name": "mid",
-     "env": "rooftop.mid",
-     "depth": 12,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "lightState": {
-       "light": 0.03,
-       "warmth": 0.1,
-       "stars": 1
-      }
-     }
-    },
-    {
-     "name": "fg",
-     "env": "rooftop.fg",
-     "depth": 5,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "lightState": {
-       "light": 0.03,
-       "warmth": 0.1,
-       "stars": 1
-      }
-     }
-    },
-    {
-     "name": "partyStop",
-     "draw": "partyStop",
-     "depth": 12,
-     "lit": 0.45,
-     "update": "full"
-    }
-   ],
-   "camera": {
-    "move": "orbit_left",
-    "handheld": 0.2,
-    "amount": 10,
-    "target": "partyStop"
-   },
-   "lights": "dark",
-   "fstop": 4
-  },
-  {
-   "id": "SH060",
-   "from": "L20",
-   "type": "stage",
-   "size": "WS",
-   "purpose": "React: a hundred brake lights flare at once.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "city.sky",
-     "depth": 90,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.25,
-       "stars": 1
-      }
-     }
-    },
-    {
-     "name": "far",
-     "env": "city.far",
-     "depth": 55,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.25,
-       "stars": 1
-      }
-     }
-    },
-    {
-     "name": "mid",
-     "env": "city.mid",
-     "depth": 16,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.25,
-       "stars": 1
-      }
-     }
-    },
-    {
-     "name": "fg",
-     "env": "city.fg",
-     "depth": 4.5,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.25,
-       "stars": 1
-      }
-     }
-    },
-    {
-     "name": "brakes",
-     "draw": "brakes",
-     "depth": 16,
-     "lit": 0.4,
-     "update": "full"
-    }
-   ],
-   "camera": {
-    "move": "dolly_in",
-    "handheld": 0.25,
-    "amount": 0.25,
-    "target": "brakes"
-   },
-   "lights": "dark",
-   "fstop": 5.6,
-   "development": "Brake lights"
-  },
-  {
-   "id": "SH070",
-   "from": "L21",
+   "id": "SH040",
+   "from": "L17",
    "type": "stage",
    "size": "EWS",
-   "purpose": "The city goes dark: the silver drains from the seafront.",
+   "purpose": "And the city goes dark.",
    "layers": [
     {
      "name": "sky",
@@ -496,14 +308,81 @@
     "target": "strollGone"
    },
    "lights": "dark",
-   "fstop": 8
+   "fstop": 8,
+   "development": "Moonless dark"
   },
   {
-   "id": "SH080",
-   "from": "L21@6",
+   "id": "SH050",
+   "from": "L18",
+   "type": "stage",
+   "size": "MS",
+   "purpose": "Not power-cut dark: the party freezes mid-song.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "rooftop.sky",
+     "depth": 70,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.03,
+       "warmth": 0.1,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "rooftop.mid",
+     "depth": 12,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.03,
+       "warmth": 0.1,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "fg",
+     "env": "rooftop.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.03,
+       "warmth": 0.1,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "partyStop",
+     "draw": "partyStop",
+     "depth": 12,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "orbit_left",
+    "handheld": 0.2,
+    "amount": 10,
+    "target": "partyStop"
+   },
+   "lights": "dark",
+   "fstop": 4
+  },
+  {
+   "id": "SH060",
+   "from": "L18@5",
    "type": "stage",
    "size": "WS",
-   "purpose": "People on the dark street stop and look around.",
+   "purpose": "Except this time it never comes back: a hundred brake lights flare on the avenue.",
    "layers": [
     {
      "name": "sky",
@@ -548,20 +427,6 @@
      }
     },
     {
-     "name": "near",
-     "env": "city.near",
-     "depth": 10,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.25,
-       "stars": 1
-      }
-     }
-    },
-    {
      "name": "fg",
      "env": "city.fg",
      "depth": 4.5,
@@ -576,28 +441,29 @@
      }
     },
     {
-     "name": "streetStop",
-     "draw": "streetStop",
+     "name": "brakes",
+     "draw": "brakes",
      "depth": 16,
-     "lit": 0.45,
+     "lit": 0.4,
      "update": "full"
     }
    ],
    "camera": {
-    "move": "push_in",
+    "move": "dolly_in",
     "handheld": 0.25,
-    "amount": 0.18,
-    "target": "streetStop"
+    "amount": 0.25,
+    "target": "brakes"
    },
    "lights": "dark",
-   "fstop": 5.6
+   "fstop": 5.6,
+   "development": "Brake lights"
   },
   {
-   "id": "SH090",
-   "from": "L22",
+   "id": "SH080",
+   "from": "L19",
    "type": "flat",
    "size": "DIAGRAM",
-   "purpose": "Inform: a full Moon is ~100× brighter than starlight.",
+   "purpose": "Full Moon ≈ 0.25 lux; starlight ≈ 0.002 lux.",
    "layers": [
     {
      "name": "lux",
@@ -608,11 +474,11 @@
    "development": "Brightness"
   },
   {
-   "id": "SH100",
-   "from": "L23",
+   "id": "SH090",
+   "from": "L20",
    "type": "stage",
    "size": "CU",
-   "purpose": "Rosa squints at her pan in the dark.",
+   "purpose": "Rosa can no longer see her oil.",
    "layers": [
     {
      "name": "sky",
@@ -691,11 +557,11 @@
    "fstop": 2
   },
   {
-   "id": "SH110",
-   "from": "L23@5",
+   "id": "SH100",
+   "from": "L21",
    "type": "stage",
    "size": "WS",
-   "purpose": "Phone torches click on at the bus stop, one by one.",
+   "purpose": "Phone torches click on, one by one.",
    "layers": [
     {
      "name": "sky",
@@ -768,12 +634,11 @@
     "target": "torches"
    },
    "lights": "dark",
-   "fstop": 5.6,
-   "board": "L23@10"
+   "fstop": 5.6
   },
   {
-   "id": "SH120",
-   "from": "L24",
+   "id": "SH110",
+   "from": "L22",
    "type": "stage",
    "size": "CU",
    "purpose": "And you finally look up.",

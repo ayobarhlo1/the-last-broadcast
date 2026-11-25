@@ -100,7 +100,11 @@ function ROSA(p = {}) {
   return _build('VALE', { mic: false, blazer: PAL.teal, shirt: PAL.cream, trousers: PAL.indigo, skin: SKIN.c, hair: '#2A1B14' }, p,
     { head: ACC.headscarf(PAL.mustard), body: ACC.apronVale(PAL.cream) });
 }
-function DAUGHTER(p = {}) { return _build('PIP', { hoodie: PAL.teal, pants: PAL.indigo, skin: SKIN.c, hair: '#2A1B14' }, p, {}); }
+function SON(p = {}) {   // the recorded narration says "her son": Pip's rig, buns removed, short boy's hair (palette only)
+  const hair = '#2A1B14'; let s = _build('PIP', { hoodie: PAL.teal, pants: PAL.indigo, skin: SKIN.c, hair }, p, {
+    head: `<path d="M-54 -18 C -60 -62, -20 -78, 6 -74 C 34 -78, 62 -60, 54 -16 C 44 -40, 26 -46, 10 -40 C -8 -48, -36 -42, -54 -18Z" fill="${hair}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M-20 -70 l -8 -14 l 18 8 M8 -74 l 2 -16 l 12 14 M30 -70 l 12 -10 l 0 16" fill="${hair}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>` });
+  return s.replace(/<circle cx="-46" cy="-52" r="22"[^>]*\/>/g, '').replace(/<circle cx="46" cy="-52" r="22"[^>]*\/>/g, ''); }
+const DAUGHTER = SON;
 function TOMAS(p = {}) {
   return _build('HALE', { skin: SKIN.b, cardigan: PAL.indigo, shirt: PAL.cream, trousers: '#3A3A4A', shoe: '#5A3A2A', grey: '#E6E1D6' }, p,
     { head: ACC.knitCap(PAL.mustard) + ACC.stubble() });
@@ -117,4 +121,4 @@ function GRANDMA(p = {}) {
   return _build('VALE', { mic: false, blazer: PAL.indigo, shirt: PAL.cream, trousers: '#3A3A4A', skin: SKIN.b, hair: '#CFC8BA' }, p,
     { head: `<circle cx="4" cy="-64" r="22" fill="#E6E1D6" stroke="${K}" stroke-width="5"/>` + ACC.glasses() });
 }
-const NEWCAST = { ROSA, DAUGHTER, TOMAS, MAYA, IDRIS, GRANDMA };
+const NEWCAST = { ROSA, SON, TOMAS, MAYA, IDRIS, GRANDMA };

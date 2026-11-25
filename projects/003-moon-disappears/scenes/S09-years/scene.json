@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L51",
+   "from": "L56",
    "type": "flat",
    "size": "EWS",
-   "purpose": "Years pass in a blur of days and nights.",
+   "purpose": "Years pass.",
    "layers": [
     {
      "name": "timelapse",
@@ -37,10 +37,10 @@
   },
   {
    "id": "SH020",
-   "from": "L52",
+   "from": "L57",
    "type": "stage",
    "size": "WS",
-   "purpose": "Grandma and the children around the lamp.",
+   "purpose": "Grandma gathers the children.",
    "layers": [
     {
      "name": "window",
@@ -103,7 +103,7 @@
   },
   {
    "id": "SH030",
-   "from": "L52@9",
+   "from": "L58",
    "type": "stage",
    "size": "MS",
    "purpose": "The rabbit on the Moon, as a hand shadow.",
@@ -140,10 +140,10 @@
   },
   {
    "id": "SH040",
-   "from": "L53",
+   "from": "L59",
    "type": "stage",
    "size": "MS",
-   "purpose": "The youngest frowns and raises a hand.",
+   "purpose": "The youngest stops her.",
    "layers": [
     {
      "name": "room",
@@ -182,7 +182,7 @@
   },
   {
    "id": "SH050",
-   "from": "L54",
+   "from": "L60",
    "type": "stage",
    "size": "CU",
    "purpose": "\"Grandma… what's a Moon?\"",
@@ -224,7 +224,7 @@
   },
   {
    "id": "SH060",
-   "from": "L55",
+   "from": "L61",
    "type": "stage",
    "size": "CU",
    "purpose": "Grandma has no answer.",

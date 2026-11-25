@@ -18,3 +18,8 @@ LAYERS.stampede = c => { let s = ''; const r = rng(31); for (let i = 0; i < 10; 
 LAYERS.hookTurtles = c => { let s = ''; for (let i = 0; i < 5; i++) s += hatchling(1500 - c.lt * 110 - i * 220, 980 + (i % 2) * 50, 3.4 - (i % 2) * 0.5, c.t + i, -1); return s; };
 LAYERS.hookKid = c => place(960, 1430, 3.4, PIP({ t: c.t, marker: false, bounce: 0, style: { hoodie: PAL.coral, skin: SKIN.b }, ...PF({ expr: [[0, 'neutral'], [1.2, 'sad']], look: [[0, [0.5, -0.6]]], headTilt: [[0, 0], [0.6, 8]] }, c.t, 9) }));
 LAYERS.hookDim = c => c.lt < c.w('L01', 9) ? '' : dimRamp(c, 0.55, 0.7, c.w('L01', 9), c.w('L01', 9) + 0.6);
+/* v4 (recorded v2 narration): cold flash before the first word, and the vanish on "disappear" */
+LAYERS.moonFlash = c => MOON03.moon(960, 520, 250 + c.lt * 40, c.lt < 0.9 ? 1 : 0, c.t);
+LAYERS.flashDim = c => c.lt < 0.9 ? '' : dimRamp(c, 0.55, 0.75, 0.9, 1.3);
+LAYERS.moonVanish5 = c => MOON03.moon(960, 520, 230 + c.lt * 30, c.lt < c.w('L05', 5) ? 1 : 0, c.t);
+LAYERS.vanishDim5 = c => c.lt < c.w('L05', 5) ? '' : dimRamp(c, 0.55, 0.75, c.w('L05', 5), c.w('L05', 5) + 0.5);

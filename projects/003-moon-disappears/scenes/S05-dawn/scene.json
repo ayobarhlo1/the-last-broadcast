@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L33",
+   "from": "L32",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Relief: sunrise over the bay.",
+   "purpose": "Sunrise over the bay.",
    "layers": [
     {
      "name": "sky",
@@ -141,10 +141,10 @@
   },
   {
    "id": "SH020",
-   "from": "L34",
+   "from": "L33",
    "type": "stage",
    "size": "FS",
-   "purpose": "Tomas drags his boat to a waterline further away.",
+   "purpose": "Tomas pushes his boat to a waterline further away.",
    "layers": [
     {
      "name": "sky",
@@ -254,10 +254,10 @@
   },
   {
    "id": "SH030",
-   "from": "L35",
+   "from": "L34",
    "type": "stage",
    "size": "INSERT",
-   "purpose": "Last night's high-tide line drying in the sun.",
+   "purpose": "Last night's high-tide line drying.",
    "layers": [
     {
      "name": "sky",
@@ -347,10 +347,10 @@
   },
   {
    "id": "SH040",
-   "from": "L35@9",
+   "from": "L35",
    "type": "stage",
    "size": "WS",
-   "purpose": "Breathe: a flat sea, Tomas a speck in his boat.",
+   "purpose": "A sea that barely breathes; Tomas a speck.",
    "layers": [
     {
      "name": "sky",

@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L42",
+   "from": "L45",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Comic release: bright busy seafront a week later.",
+   "purpose": "A bright, busy seafront a week later.",
    "layers": [
     {
      "name": "sky",
@@ -143,10 +143,10 @@
   },
   {
    "id": "SH020",
-   "from": "L42@10",
+   "from": "L46",
    "type": "stage",
    "size": "MS",
-   "purpose": "Rosa, adjusted, serving.",
+   "purpose": "It's adjusted: Rosa serving, all smiles.",
    "layers": [
     {
      "name": "sky",
@@ -261,7 +261,7 @@
   },
   {
    "id": "SH030",
-   "from": "L43",
+   "from": "L47",
    "type": "stage",
    "size": "MS",
    "purpose": "Her rechargeable lamp and a queue at night.",
@@ -394,10 +394,10 @@
   },
   {
    "id": "SH040",
-   "from": "L44",
+   "from": "L48",
    "type": "stage",
    "size": "WS",
-   "purpose": "The ring-light \"new Moon\" in the fig tree, one dollar.",
+   "purpose": "The ring-light \"new Moon\" in the fig tree.",
    "layers": [
     {
      "name": "sky",
@@ -493,10 +493,10 @@
   },
   {
    "id": "SH050",
-   "from": "L44@11",
+   "from": "L48@12",
    "type": "stage",
    "size": "CU",
-   "purpose": "She takes the dollar, very pleased with herself.",
+   "purpose": "He takes the dollar, very pleased with himself.",
    "layers": [
     {
      "name": "sky",
@@ -574,10 +574,10 @@
   },
   {
    "id": "SH060",
-   "from": "L45",
+   "from": "L49",
    "type": "stage",
    "size": "MS",
-   "purpose": "Mr. Hale, never scared of werewolves, frying pan raised.",
+   "purpose": "Mr. Hale, never afraid of werewolves, frying pan raised.",
    "layers": [
     {
      "name": "sky",
@@ -656,10 +656,10 @@
      "layer": "halePan"
     }
    ],
-   "development": "Hale and the pan",
+   "development": "Hale",
    "sfx": [
     [
-     "L45+2.2",
+     "L49+2.2",
      "whoosh",
      0.3
     ]
@@ -667,7 +667,7 @@
   },
   {
    "id": "SH070",
-   "from": "L46",
+   "from": "L50",
    "type": "flat",
    "size": "INSERT",
    "purpose": "#BringBackTheMoon trending.",

@@ -13,7 +13,7 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L56",
+   "from": "L62",
    "type": "flat",
    "size": "EWS",
    "purpose": "Earth alone in space.",
@@ -37,10 +37,10 @@
   },
   {
    "id": "SH020",
-   "from": "L57",
+   "from": "L63",
    "type": "flat",
    "size": "DIAGRAM",
-   "purpose": "The Moon as a brake on our spin.",
+   "purpose": "The brake on our spin.",
    "layers": [
     {
      "name": "spin",
@@ -50,11 +50,11 @@
    ]
   },
   {
-   "id": "SH025",
-   "from": "L57@9",
+   "id": "SH030",
+   "from": "L64",
    "type": "flat",
    "size": "DIAGRAM",
-   "purpose": "Each day +1.8 ms per century.",
+   "purpose": "+1.8 ms per century.",
    "layers": [
     {
      "name": "spinCount",
@@ -64,11 +64,11 @@
    ]
   },
   {
-   "id": "SH030",
-   "from": "L58",
+   "id": "SH040",
+   "from": "L65",
    "type": "flat",
    "size": "DIAGRAM",
-   "purpose": "Myth bust: days stop growing.",
+   "purpose": "Myth bust.",
    "layers": [
     {
      "name": "myth",
@@ -79,8 +79,8 @@
    "development": "Myth bust"
   },
   {
-   "id": "SH040",
-   "from": "L59",
+   "id": "SH050",
+   "from": "L66",
    "type": "flat",
    "size": "EWS",
    "purpose": "The biggest change is the slowest.",
@@ -93,8 +93,8 @@
    ]
   },
   {
-   "id": "SH050",
-   "from": "L60",
+   "id": "SH060",
+   "from": "L67",
    "type": "flat",
    "size": "DIAGRAM",
    "purpose": "The tilt gives us seasons.",
@@ -107,8 +107,8 @@
    ]
   },
   {
-   "id": "SH060",
-   "from": "L61",
+   "id": "SH070",
+   "from": "L68",
    "type": "flat",
    "size": "DIAGRAM",
    "purpose": "Alone, the axis drifts.",
@@ -121,11 +121,120 @@
    ]
   },
   {
-   "id": "SH070",
-   "from": "L61@9",
+   "id": "SH080",
+   "from": "L69",
    "type": "stage",
    "size": "WS",
-   "purpose": "Monsoons, winters, harvests sweep through the park.",
+   "purpose": "A park where the seasons could change.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "park.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "far",
+     "env": "park.far",
+     "depth": 55,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "treeline",
+     "env": "park.treeline",
+     "depth": 30,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "lawn",
+     "env": "park.lawn",
+     "depth": 16,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "near",
+     "env": "park.near",
+     "depth": 9,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "wall",
+     "env": "park.wall",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "parkPeople",
+     "draw": "parkPeople",
+     "depth": 16,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "track_right",
+    "handheld": 0.08,
+    "amount": 0.14,
+    "target": "parkPeople"
+   },
+   "lights": "day_warm",
+   "fstop": 8,
+   "development": "The park"
+  },
+  {
+   "id": "SH090",
+   "from": "L70",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Monsoons, winters, harvests sweep through.",
    "layers": [
     {
      "name": "sky",
@@ -231,8 +340,7 @@
     "target": "parkPeople"
    },
    "lights": "day_warm",
-   "fstop": 8,
-   "development": "Seasons shift"
+   "fstop": 8
   }
  ]
 }

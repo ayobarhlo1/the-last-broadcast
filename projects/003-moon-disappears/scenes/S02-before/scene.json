@@ -1,7 +1,7 @@
 {
  "id": "S02",
- "title": "8:52 PM: eight minutes left",
- "purpose": "8:52 PM: eight minutes left",
+ "title": "8:52 PM: the city under a full Moon",
+ "purpose": "8:52 PM: the city under a full Moon",
  "lights": "night_cool",
  "atmos": {
   "haze": 0.003
@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L07",
+   "from": "L06",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Establish: the city by the sea under the full Moon; the observer cranes down into it.",
+   "purpose": "The city by the sea, moonlit; crane down into it.",
    "layers": [
     {
      "name": "sky",
@@ -128,8 +128,8 @@
      "update": "full"
     },
     {
-     "name": "stamp852v3",
-     "draw": "stamp852v3",
+     "name": "stamp852",
+     "draw": "stamp852",
      "screen": true
     }
    ],
@@ -148,10 +148,10 @@
   },
   {
    "id": "SH020",
-   "from": "L08",
+   "from": "L07",
    "type": "stage",
    "size": "WS",
-   "purpose": "Inform: a power cut; the Moon lights the avenue.",
+   "purpose": "A power cut on the avenue; people carry on.",
    "layers": [
     {
      "name": "sky",
@@ -272,10 +272,94 @@
   },
   {
    "id": "SH030",
-   "from": "L09",
+   "from": "L07@11",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "So the Moon does the work: a rooftop birthday party dancing under it.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "rooftop.sky",
+     "depth": 70,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.06,
+       "warmth": 0.2,
+       "stars": 0.6,
+       "moon": {
+        "x": 1500,
+        "y": 170,
+        "r": 46,
+        "lit": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "rooftop.mid",
+     "depth": 12,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.06,
+       "warmth": 0.2,
+       "stars": 0.6,
+       "moon": {
+        "x": 1500,
+        "y": 170,
+        "r": 46,
+        "lit": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "fg",
+     "env": "rooftop.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.06,
+       "warmth": 0.2,
+       "stars": 0.6,
+       "moon": {
+        "x": 1500,
+        "y": 170,
+        "r": 46,
+        "lit": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "party",
+     "draw": "party",
+     "depth": 12,
+     "lit": 0.35,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "crane_down",
+    "handheld": 0.15,
+    "amount": 0.2,
+    "target": "party"
+   },
+   "fstop": 4,
+   "development": "The rooftop party"
+  },
+  {
+   "id": "SH040",
+   "from": "L08",
    "type": "stage",
    "size": "MS",
-   "purpose": "Establish Rosa frying fritters by moonlight.",
+   "purpose": "Rosa fries fritters by moonlight.",
    "layers": [
     {
      "name": "sky",
@@ -402,11 +486,11 @@
    "development": "Rosa"
   },
   {
-   "id": "SH040",
-   "from": "L10",
+   "id": "SH050",
+   "from": "L09",
    "type": "stage",
    "size": "FS",
-   "purpose": "Comedy: her daughter sneaks away behind her back.",
+   "purpose": "Her son sneaks away from homework behind her back.",
    "layers": [
     {
      "name": "sky",
@@ -541,11 +625,11 @@
    "fstop": 4
   },
   {
-   "id": "SH050",
-   "from": "L10@6",
+   "id": "SH060",
+   "from": "L09@8",
    "type": "stage",
    "size": "CU",
-   "purpose": "Punchline: she is not doing homework (gaming, grinning).",
+   "purpose": "Punchline: he is not (gaming, grinning).",
    "layers": [
     {
      "name": "sky",
@@ -620,11 +704,11 @@
    ]
   },
   {
-   "id": "SH060",
-   "from": "L11",
+   "id": "SH070",
+   "from": "L10",
    "type": "stage",
    "size": "OTS",
-   "purpose": "New angle: over Tomas's shoulder to the moonlit sea and his jetty.",
+   "purpose": "Past Tomas to the moonlit sea and his jetty.",
    "layers": [
     {
      "name": "sky",
@@ -736,105 +820,28 @@
      "layer": "sea"
     }
    ],
-   "development": "Tomas and the jetty"
+   "development": "Tomas"
   },
   {
-   "id": "SH070",
-   "from": "L11@7",
+   "id": "SH080",
+   "from": "L10@11",
    "type": "flat",
    "size": "INSERT",
-   "purpose": "Inform: the tide post, water high, right on time.",
+   "purpose": "The tide post: high, right on time.",
    "layers": [
     {
      "name": "tideHigh",
      "draw": "tideHigh",
      "screen": true
     }
-   ],
-   "development": "Tide post"
-  },
-  {
-   "id": "SH080",
-   "from": "L11@10",
-   "type": "stage",
-   "size": "MCU",
-   "purpose": "React: Tomas, proud: forty years, never late.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "beach.sky",
-     "depth": 90,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "tide": 0.85
-     }
-    },
-    {
-     "name": "far",
-     "env": "beach.far",
-     "depth": 45,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "tide": 0.85
-     }
-    },
-    {
-     "name": "sea",
-     "env": "beach.sea",
-     "depth": 26,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "tide": 0.85
-     }
-    },
-    {
-     "name": "tomasMCU",
-     "draw": "tomasMCU",
-     "depth": 12,
-     "lit": 0.35,
-     "update": "full"
-    }
-   ],
-   "camera": {
-    "move": "dolly_in",
-    "handheld": 0.1,
-    "amount": 0.18
-   },
-   "focus": [
-    {
-     "t": 0,
-     "layer": "tomasMCU"
-    }
-   ],
-   "fstop": 2.4
+   ]
   },
   {
    "id": "SH090",
-   "from": "L12",
+   "from": "L11",
    "type": "stage",
    "size": "FS",
-   "purpose": "Establish Maya's turtle patrol sweeping the sand.",
+   "purpose": "Maya's turtle patrol sweeping the sand.",
    "layers": [
     {
      "name": "sky",
@@ -940,95 +947,10 @@
   },
   {
    "id": "SH100",
-   "from": "L13",
-   "type": "stage",
-   "size": "WS",
-   "purpose": "New location: a rooftop birthday party dancing toward cake.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "rooftop.sky",
-     "depth": 70,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "lightState": {
-       "light": 0.06,
-       "warmth": 0.2,
-       "stars": 0.6,
-       "moon": {
-        "x": 1500,
-        "y": 170,
-        "r": 46,
-        "lit": 1
-       }
-      }
-     }
-    },
-    {
-     "name": "mid",
-     "env": "rooftop.mid",
-     "depth": 12,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "lightState": {
-       "light": 0.06,
-       "warmth": 0.2,
-       "stars": 0.6,
-       "moon": {
-        "x": 1500,
-        "y": 170,
-        "r": 46,
-        "lit": 1
-       }
-      }
-     }
-    },
-    {
-     "name": "fg",
-     "env": "rooftop.fg",
-     "depth": 5,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "lightState": {
-       "light": 0.06,
-       "warmth": 0.2,
-       "stars": 0.6,
-       "moon": {
-        "x": 1500,
-        "y": 170,
-        "r": 46,
-        "lit": 1
-       }
-      }
-     }
-    },
-    {
-     "name": "party",
-     "draw": "party",
-     "depth": 12,
-     "lit": 0.35,
-     "update": "full"
-    }
-   ],
-   "camera": {
-    "move": "crane_down",
-    "handheld": 0.15,
-    "amount": 0.2,
-    "target": "party"
-   },
-   "fstop": 4,
-   "development": "The rooftop party",
-   "board": "L13@5"
-  },
-  {
-   "id": "SH110",
-   "from": "L14",
+   "from": "L12",
    "type": "stage",
    "size": "MS",
-   "purpose": "Reveal: at the bus stop, scrolling a phone… is you.",
+   "purpose": "At the bus stop, scrolling a phone… is you.",
    "layers": [
     {
      "name": "sky",
@@ -1143,7 +1065,7 @@
      "layer": "busCrowd"
     },
     {
-     "t": "L14@5",
+     "t": "L12@6",
      "layer": "youPhone"
     }
    ],
@@ -1152,11 +1074,11 @@
    "reveal": "rack focus to YOU"
   },
   {
-   "id": "SH120",
-   "from": "L15",
+   "id": "SH110",
+   "from": "L13",
    "type": "stage",
    "size": "CU",
-   "purpose": "Nobody looks up: the Moon above bowed heads and glowing phones.",
+   "purpose": "Nobody looks up: the Moon over bowed heads.",
    "layers": [
     {
      "name": "sky",
@@ -1195,20 +1117,14 @@
     "amount": 0.16,
     "target": "lookDown"
    },
-   "focus": [
-    {
-     "t": 0,
-     "layer": "moonUp"
-    }
-   ],
    "fstop": 4
   },
   {
-   "id": "SH130",
-   "from": "L15@5",
+   "id": "SH120",
+   "from": "L14",
    "type": "flat",
    "size": "EWS",
-   "purpose": "Scale: from space, the Moon circling Earth as it has for 4.5 billion years.",
+   "purpose": "From space: the Moon circling Earth, every night for 4.5 billion years.",
    "layers": [
     {
      "name": "spaceBoth",
@@ -1216,7 +1132,7 @@
      "screen": true
     }
    ],
-   "development": "Earth and Moon from space"
+   "development": "Earth and Moon"
   }
  ]
 }

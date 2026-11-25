@@ -1,7 +1,7 @@
 /* S03 — 9:00 PM: gone */
-const GONE = c => c.w('L18', 6) - 0.05;   // the Moon vanishes on "GONE"
+const GONE = c => c.w('L16', 6) - 0.05;   // the Moon vanishes on "GONE"
 const LAYERS = {
-  lock: c => `<rect x="0" y="0" width="1920" height="1080" fill="#0A0920"/>` + phoneFrame(960, 560 + 10 * Math.sin(c.t), 1.15, lockScreen(c.lt, '8:59', '9:00', c.at('L17') + 0.25)) + stamp(c.lt, '9:00 PM', '', { hold: 9 }),
+  lock: c => `<rect x="0" y="0" width="1920" height="1080" fill="#0A0920"/>` + phoneFrame(960, 560 + 10 * Math.sin(c.t), 1.15, lockScreen(c.lt, '8:59', '9:00', c.at('L15') + 0.25)) + stamp(c.lt, '9:00 PM', '', { hold: 9 }),
   moonGone: c => MOON03.moon(1420, 220, 62, c.lt < GONE(c) ? 1 : 0, c.t),
   glitter: c => { if (c.lt >= GONE(c)) return ''; const r2 = rng(17); let s = ''; for (let i = 0; i < 26; i++) { const yy = 706 + i * 10, k = i / 26, w = (20 + k * 130) * (0.5 + r2() * 0.9); s += `<rect x="${(1420 - w / 2 + (r2() - 0.5) * 60 * k).toFixed(0)}" y="${yy}" width="${w.toFixed(0)}" height="${(2 + k * 3).toFixed(1)}" rx="2" fill="#F4F1FF" opacity="${(0.7 - k * 0.3).toFixed(2)}"/>`; } return s; },
   moonWash: c => `<rect x="0" y="0" width="1920" height="1080" fill="#3A4C94" opacity="${c.lt < GONE(c) ? 0.16 : 0}"/>`,

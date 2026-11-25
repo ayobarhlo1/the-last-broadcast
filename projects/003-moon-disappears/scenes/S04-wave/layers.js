@@ -8,9 +8,9 @@ const LAYERS = {
     s += place(x, y, 0.95 + (i % 4) * 0.05, person(i + 2, { t: c.t + i, pose: poseMix(YOU_POSES.runA, YOU_POSES.runB, 0.5 + 0.5 * Math.sin(ph)), walk: ph, expression: 'panicked', look: [1, 0], seed: i, lean: -8 }), true) + torchBeam(x - 60, y - 300, 200 + (i % 3) * 8, 260, 0.6); } return s; },
   tomasStand: c => place(1180, 1000, 1.3, TOMAS({ t: c.t, ...PF({ expr: [[0, 'neutral']], look: [[0, [0.9, -0.1]], [2.4, [0.9, 0.1]]] }, c.t, 3) }), false),
   tomasEyes: c => place(960, 1420, 3.4, TOMAS({ t: c.t, ...PF({ expr: [[0, 'neutral'], [0.4, 'determined']], look: [[0, [0.9, 0]], [1.2, [0.95, -0.05]]], lids: [[0, 0], [0.4, 0.3]] }, c.t, 3) })),
-  tide: c => diagTide(c.lt, c.w('L30', 7)),
+  tide: c => diagTide(c.lt, c.w('L29', 9)),
   pull: c => diagPull(c.lt),
-  gauge: c => diagGauge(c.lt, c.w('L32', 19) - 0.4),
+  gauge: c => diagGauge(c.lt, c.w('L31', 15) - 0.4),
   tomasWatch: c => place(1500, 960, 1.0, TOMAS({ t: c.t, ...PF({ expr: [[0, 'neutral']], look: [[0, [-0.9, 0.2]]] }, c.t, 3) }), true),
 };
 /* v3 */
