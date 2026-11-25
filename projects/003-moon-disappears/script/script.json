@@ -3,15 +3,15 @@
   "no": "03",
   "lead_in": 0.4,
   "voice": {
-    "voice": "THE OBSERVER: a warm, intimate documentary narrator (35–55), unhurried, with a storyteller's smile. A Nigerian-accented English narrator is recommended (authentic to Lagos, and the names land naturally); a neutral warm narrator also works. In ElevenLabs Voice Library search 'documentary narrator', 'storyteller', 'Nigerian narrator'. Use this voice for every observer-style film.",
+    "voice": "THE OBSERVER: a warm, intimate documentary narrator (35–55), unhurried, with a storyteller's smile and a clear, neutral international English accent. In ElevenLabs Voice Library search 'documentary narrator' or 'storyteller'. Use this voice for every observer-style film.",
     "model": "Eleven v3 (most expressive) or Eleven Multilingual v2 (most consistent)",
     "settings": "Stability 50–60%, Similarity 75%, Style 15–20%, Speaker boost on, Speed 0.95–1.0",
-    "direction": "A nature documentary about people. The narrator watches life with affection and dry humour, never panics, never sells. Big moments land through quiet and pauses, not volume. Brisk and funny in the WAVE and WEEK 1 sections; hushed for the turtles and the grandmother; wonder at the end."
+    "direction": "A nature documentary about people. The narrator watches life with affection and dry humour, never panics, never sells. Big moments land through quiet and pauses, not volume. Brisk and funny in the 9:20 PM and WEEK 1 sections; hushed for the turtles and the grandmother; wonder at the end."
   },
   "lines": [
     {
       "id": "L01",
-      "text": "Three nights from now, on a beach in Lekki, a baby turtle will crawl the wrong way.",
+      "text": "Three nights from now, on a quiet beach, a baby turtle will crawl the wrong way.",
       "direction": "Hushed, intimate. A storyteller leaning close.",
       "pause": 0.4
     },
@@ -47,20 +47,20 @@
     },
     {
       "id": "L06",
-      "text": "Eight fifty-two p.m. Lagos, under a full Moon.",
+      "text": "Eight fifty-two p.m. A city by the sea, under a full Moon.",
       "direction": "Say 'eight fifty-two P M'. Calm, observational, like opening a nature documentary.",
       "pause": 0.4
     },
     {
       "id": "L07",
-      "text": "The light has gone off again in Surulere. Nobody is surprised.",
+      "text": "Tonight, a power cut has knocked out half the city's lights. So the Moon is doing the work.",
       "direction": "Dry, affectionate humour.",
       "pause": 0.35
     },
     {
       "id": "L08",
-      "text": "On a corner, Iya Bisi fries akara by moonlight, the way her mother did.",
-      "direction": "Warm. 'EE-ya BEE-see', 'ah-KAH-rah'.",
+      "text": "At her stall on the seafront, Rosa fries fritters by moonlight, the way her mother did.",
+      "direction": "Warm.",
       "pause": 0.3
     },
     {
@@ -71,20 +71,20 @@
     },
     {
       "id": "L10",
-      "text": "Across the lagoon, a fisherman named Bayo checks the water. The tide is high, right on time.",
-      "direction": "'BAH-yo'. Easy, unhurried.",
+      "text": "Across the bay, an old fisherman named Tomas checks the water. The tide is high, right on time.",
+      "direction": "'TOH-mahs'. Easy, unhurried.",
       "pause": 0.3
     },
     {
       "id": "L11",
-      "text": "On Lekki beach, Ada and two volunteers walk the sand, looking for turtle nests.",
-      "direction": "'AH-dah'. Light.",
+      "text": "Out on the beach, Maya and two volunteers walk the sand, looking for turtle nests.",
+      "direction": "Light.",
       "pause": 0.3
     },
     {
       "id": "L12",
-      "text": "And at Ojuelegba bus stop, scrolling your phone, three minutes from home… is you.",
-      "direction": "'oh-jweh-LEH-gbah'. Small smile on 'is you'.",
+      "text": "And at a bus stop downtown, scrolling your phone, three minutes from home… is you.",
+      "direction": "Small smile on 'is you'.",
       "pause": 0.5
     },
     {
@@ -113,7 +113,7 @@
     },
     {
       "id": "L17",
-      "text": "And Lagos goes *dark*.",
+      "text": "And the city goes *dark*.",
       "direction": "Low.",
       "pause": 0.4
     },
@@ -131,7 +131,7 @@
     },
     {
       "id": "L20",
-      "text": "On the corner, Iya Bisi can no longer see her oil.",
+      "text": "At the seafront, Rosa can no longer see her oil.",
       "direction": "Close and concerned.",
       "pause": 0.3
     },
@@ -149,25 +149,25 @@
     },
     {
       "id": "L23",
-      "text": "By nine twenty, the voice notes have started.",
+      "text": "By nine twenty, the messages have started.",
       "direction": "Brisk; the pace picks up here.",
       "pause": 0.2
     },
     {
       "id": "L24",
       "text": "*Tsunami* coming. Leave the beach. Forward to everyone.",
-      "direction": "Read like a panicked WhatsApp message, but still in the narrator's voice: quick, clipped.",
+      "direction": "Read like a panicked group-chat message, but in the narrator's voice: quick, clipped.",
       "pause": 0.3
     },
     {
       "id": "L25",
-      "text": "Bar Beach empties in minutes.",
+      "text": "The beach empties in minutes.",
       "direction": "Fast.",
       "pause": 0.3
     },
     {
       "id": "L26",
-      "text": "But Bayo doesn't run. He's been reading this water for thirty years. He just watches.",
+      "text": "But Tomas doesn't run. He's been reading this water for forty years. He just watches.",
       "direction": "Slow back down. Respect in the voice.",
       "pause": 0.5
     },
@@ -197,7 +197,7 @@
     },
     {
       "id": "L31",
-      "text": "So the tide doesn't vanish. The Sun keeps a smaller one. Here in Lagos, it shrinks to *less than half*.",
+      "text": "So the tide doesn't vanish. The Sun keeps a smaller one. On most coasts, it shrinks to *less than half*.",
       "direction": "Steady.",
       "pause": 0.6
     },
@@ -209,7 +209,7 @@
     },
     {
       "id": "L33",
-      "text": "Bayo pushes his canoe out at the usual time. But the water hasn't come in as far as it used to.",
+      "text": "Tomas pushes his boat out at the usual time. But the water hasn't come in as far as it used to.",
       "direction": "Observational, slightly puzzled.",
       "pause": 0.3
     },
@@ -227,7 +227,7 @@
     },
     {
       "id": "L36",
-      "text": "Night three. On Lekki beach, a nest hatches.",
+      "text": "Night three. On the beach, a nest hatches.",
       "direction": "Hushed, tender.",
       "pause": 0.3
     },
@@ -245,8 +245,8 @@
     },
     {
       "id": "L39",
-      "text": "Tonight, the brightest thing is *Lagos*.",
-      "direction": "Beat before 'Lagos'.",
+      "text": "Tonight, the brightest thing is the *city*.",
+      "direction": "Beat before 'city'.",
       "pause": 0.3
     },
     {
@@ -257,7 +257,7 @@
     },
     {
       "id": "L41",
-      "text": "Ada runs. She gathers them in a bucket, one by one, and carries them to the waves.",
+      "text": "Maya runs. She gathers them in a bucket, one by one, and carries them to the waves.",
       "direction": "Urgent, then warm on 'to the waves'.",
       "pause": 0.4
     },
@@ -281,7 +281,7 @@
     },
     {
       "id": "L45",
-      "text": "A week later, Lagos has done what Lagos does.",
+      "text": "A week later, the city has done what cities do.",
       "direction": "Turn: warm humour returns. Smile in the voice.",
       "pause": 0.25
     },
@@ -293,14 +293,14 @@
     },
     {
       "id": "L47",
-      "text": "Iya Bisi has bought a rechargeable lamp. Business is fine.",
+      "text": "Rosa has bought a rechargeable lamp. Business is fine.",
       "direction": "Brisk, amused.",
       "pause": 0.25
     },
     {
       "id": "L48",
-      "text": "Her son has hung a ring light in the mango tree, and is charging the neighbours fifty naira to see the new Moon.",
-      "direction": "Building comic rhythm; 'fifty naira' crisp.",
+      "text": "Her son has hung a ring light in the old fig tree, and is charging the neighbours a dollar to see the new Moon.",
+      "direction": "Building comic rhythm; 'a dollar' crisp.",
       "pause": 0.3
     },
     {
@@ -317,8 +317,8 @@
     },
     {
       "id": "L51",
-      "text": "Day twenty-nine. On a rooftop in Agege, Baba Sule climbs up at sunset, as he does every month.",
-      "direction": "Respectful, slower. 'BAH-bah SOO-leh', 'ah-GEH-geh'.",
+      "text": "Day twenty-nine. Across town, Mr. Idris climbs to his rooftop at sunset, as he does every month.",
+      "direction": "Respectful, slower. 'ID-riss'.",
       "pause": 0.3
     },
     {
@@ -329,8 +329,14 @@
     },
     {
       "id": "L53",
-      "text": "For fourteen hundred years, that sliver of light has told millions when to fast, and when to feast.",
+      "text": "For thousands of years, the Moon has told billions of people when to fast, and when to feast.",
       "direction": "Warm, reverent.",
+      "pause": 0.4
+    },
+    {
+      "id": "L53b",
+      "text": "*Ramadan*. *Easter*. *Diwali*. *Lunar New Year*.",
+      "direction": "Four calm beats, a small pause between each.",
       "pause": 0.4
     },
     {
@@ -353,13 +359,13 @@
     },
     {
       "id": "L57",
-      "text": "In a compound in Surulere, Iya Bisi's mother gathers the children, the way she always has.",
+      "text": "On a balcony across the street, Rosa's mother gathers the children, the way she always has.",
       "direction": "Warm, nostalgic.",
       "pause": 0.3
     },
     {
       "id": "L58",
-      "text": "She tells them the old story of why the Sun and the Moon live in the sky.",
+      "text": "She tells them the old story of the rabbit who lives on the Moon.",
       "direction": "Storyteller's lilt.",
       "pause": 0.3
     },
@@ -431,13 +437,13 @@
     },
     {
       "id": "L70",
-      "text": "Rainy season. Harmattan. The whole calendar of life… rewritten.",
+      "text": "Monsoons. Winters. Harvests. The whole calendar of life… rewritten.",
       "direction": "Three beats, then slow.",
       "pause": 0.8
     },
     {
       "id": "L71",
-      "text": "But tonight, on Lekki beach, it's just Ada, and one last turtle.",
+      "text": "But tonight, on the beach, it's just Maya, and one last turtle.",
       "direction": "Back to intimate. Warm.",
       "pause": 0.3
     },
