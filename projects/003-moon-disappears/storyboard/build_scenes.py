@@ -51,7 +51,7 @@ scenes = []
 # ================================================================ S01 HOOK (0–~18 s)
 scenes.append({'id': 'S01', 'dir': 'S01-coldopen', 'title': 'Hook: the Moon vanishes in the first 3 seconds', 'lights': 'night_cool', 'shots': [
     stage('SH010', 'L01', 'ECU', 'Hook: the full Moon fills the frame and vanishes on "vanish".',
-          SET('seafront', {**MOONLIT, 'moonAt': False}, only=('sky',), upd={'sky': 'static'}) + [ch('moonVanish', 60, 0)], C('dolly_in', 0.3, 0.1), fstop=8,
+          SET('seafront', {**MOONLIT, 'moonAt': False}, only=('sky',), upd={'sky': 'static'}) + [ch('moonVanish', 60, 0), scr('hookDim')], C('dolly_in', 0.3, 0.1), fstop=8,
           development='The Moon vanishes', sfx=[['L01@9', 'impact', 0.6]], board='L01@5'),
     stage('SH020', 'L02', 'MS', 'React: a rooftop party freezes, faces up at the empty sky.',
           SET('rooftop', ROOF_DARK) + [ch('partyLook', 12, 0.45)], C('orbit_right', 10, 0.2), lights='dark', fstop=4, transition_in=WHIP('energy: the world reacts'), development='Flash-forward montage'),

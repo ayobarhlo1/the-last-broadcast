@@ -17,3 +17,4 @@ LAYERS.stampede = c => { let s = ''; const r = rng(31); for (let i = 0; i < 10; 
   s += place(x, y, 1.0 + (i % 4) * 0.05, person(i + 2, { t: c.t + i, pose: poseMix(YOU_POSES.runA, YOU_POSES.runB, 0.5 + 0.5 * Math.sin(ph)), walk: ph, expression: 'panicked', look: [1, 0], seed: i, lean: -10 }), true) + torchBeam(x - 60, y - 300, 200 + (i % 3) * 8, 260, 0.6); } return s; };
 LAYERS.hookTurtles = c => { let s = ''; for (let i = 0; i < 5; i++) s += hatchling(1500 - c.lt * 110 - i * 220, 980 + (i % 2) * 50, 3.4 - (i % 2) * 0.5, c.t + i, -1); return s; };
 LAYERS.hookKid = c => place(960, 1430, 3.4, PIP({ t: c.t, marker: false, bounce: 0, style: { hoodie: PAL.coral, skin: SKIN.b }, ...PF({ expr: [[0, 'neutral'], [1.2, 'sad']], look: [[0, [0.5, -0.6]]], headTilt: [[0, 0], [0.6, 8]] }, c.t, 9) }));
+LAYERS.hookDim = c => c.lt < c.w('L01', 9) ? '' : dimRamp(c, 0.55, 0.7, c.w('L01', 9), c.w('L01', 9) + 0.6);

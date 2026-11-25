@@ -40,6 +40,11 @@
      "depth": 60,
      "lit": 0,
      "update": "full"
+    },
+    {
+     "name": "hookDim",
+     "draw": "hookDim",
+     "screen": true
     }
    ],
    "camera": {
