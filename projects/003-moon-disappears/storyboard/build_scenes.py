@@ -55,7 +55,7 @@ scenes.append({'id': 'S01', 'dir': 'S01-coldopen', 'title': 'Cold open: the turt
     stage('SH050', 'L05', 'ECU', 'Emphasise: the full Moon itself, the subject of the film, held before the title.',
           SET('beach', {**MOONLIT, 'moonAt': False}, only=('sky',), upd={'sky': 'static'}) + [ch('moonECU', 60, 0, 'slow')], {'move': 'dolly_in', 'amount': 0.12, 'handheld': 0.08}, fstop=8, lights='night_cool'),
     {'id': 'SH060', 'from': 'M1', 'type': 'card', 'size': 'CARD', 'purpose': 'Title: the question.', 'development': 'Title card',
-     'card': {'comp': 'TitleCard', 'props': {'lines': ['WHAT IF THE MOON', 'DISAPPEARED TONIGHT?'], 'kicker': 'THE LAST BROADCAST · No. 03'}}, 'transition_in': tr('dip', 'title break after the hook'), 'sfx': [[0, 'braam', 0.6]]},
+     'card': {'comp': 'TitleCard', 'props': {'lines': ['WHAT IF THE MOON', 'DISAPPEARED TONIGHT?'], 'kicker': 'No. 03'}}, 'transition_in': tr('dip', 'title break after the hook'), 'sfx': [[0, 'braam', 0.6]]},
 ]})
 # ---------------------------------------------------------------- S02 8:52 PM
 scenes.append({'id': 'S02', 'dir': 'S02-before', 'title': '8:52 PM: the city under a full Moon', 'lights': 'night_cool', 'shots': [
