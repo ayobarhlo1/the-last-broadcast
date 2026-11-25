@@ -22,4 +22,4 @@ LAYERS.hookDim = c => c.lt < c.w('L01', 9) ? '' : dimRamp(c, 0.55, 0.7, c.w('L01
 LAYERS.moonFlash = c => MOON03.moon(960, 520, 250 + c.lt * 40, c.lt < 0.9 ? 1 : 0, c.t);
 LAYERS.flashDim = c => c.lt < 0.9 ? '' : dimRamp(c, 0.55, 0.75, 0.9, 1.3);
 LAYERS.moonVanish5 = c => MOON03.moon(960, 520, 230 + c.lt * 30, c.lt < c.w('L05', 5) ? 1 : 0, c.t);
-LAYERS.vanishDim5 = c => c.lt < c.w('L05', 5) ? '' : dimRamp(c, 0.55, 0.75, c.w('L05', 5), c.w('L05', 5) + 0.5);
+LAYERS.vanishDim5 = c => c.lt < c.w('L05', 5) ? '' : dimRamp(c, 0.3, 0.42, c.w('L05', 5), c.w('L05', 5) + 0.5);

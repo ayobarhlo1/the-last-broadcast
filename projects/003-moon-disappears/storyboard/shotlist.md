@@ -17,7 +17,7 @@
 | 11 | 00:34.24 | 5.5s | S02_SH040 | MS | dolly_in | Rosa fries fritters by moonlight. | Rosa | cut |
 | 12 | 00:40.09 | 2.5s | S02_SH050 | FS | track_left | Her son sneaks away from homework behind her back. |  | cut |
 | 13 | 00:42.23 | 1.2s | S02_SH060 | CU | push_in | Punchline: he is not (gaming, grinning). |  | cut |
-| 14 | 00:44.00 | 4.6s | S02_SH070 | OTS | push_in | Past Tomas to the moonlit sea and his jetty. | Tomas | cut |
+| 14 | 00:44.00 | 4.6s | S02_SH070 | OTS | track_right | Past Tomas to the moonlit sea and his jetty. | Tomas | cut |
 | 15 | 00:48.18 | 2.9s | S02_SH080 | INSERT | card | The tide post: high, right on time. |  | cut |
 | 16 | 00:51.14 | 5.8s | S02_SH090 | FS | track_right | Maya's turtle patrol sweeping the sand. | Maya | cut |
 | 17 | 00:57.08 | 6.6s | S02_SH100 | MS | dolly_in + rack focus | At the bus stop, scrolling a phone… is you. | YOU / rack focus to YOU | cut |

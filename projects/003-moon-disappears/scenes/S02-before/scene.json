@@ -809,9 +809,9 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "handheld": 0.1,
-    "amount": 0.16
+    "move": "track_right",
+    "handheld": 0.08,
+    "amount": 0.05
    },
    "fstop": 4,
    "focus": [
