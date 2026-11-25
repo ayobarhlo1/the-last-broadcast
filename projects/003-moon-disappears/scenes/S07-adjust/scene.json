@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L45",
+   "from": "L42",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Establish the comic release: a bright, busy seafront a week later.",
+   "purpose": "Comic release: bright busy seafront a week later.",
    "layers": [
     {
      "name": "sky",
@@ -123,8 +123,8 @@
    ],
    "camera": {
     "move": "crane_down",
-    "amount": 0.12,
     "handheld": 0.08,
+    "amount": 0.22,
     "target": "strollDay"
    },
    "transition_in": {
@@ -132,7 +132,7 @@
     "motivation": "a week passes"
    },
    "fstop": 8,
-   "development": "Week 1: daylight, life goes on",
+   "development": "Week 1",
    "sfx": [
     [
      0,
@@ -143,10 +143,10 @@
   },
   {
    "id": "SH020",
-   "from": "L46",
+   "from": "L42@10",
    "type": "stage",
    "size": "MS",
-   "purpose": "React: Rosa, adjusted, serving a happy customer.",
+   "purpose": "Rosa, adjusted, serving.",
    "layers": [
     {
      "name": "sky",
@@ -247,9 +247,9 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.1,
-    "handheld": 0.1
+    "move": "dolly_in",
+    "handheld": 0.1,
+    "amount": 0.18
    },
    "fstop": 5.6,
    "focus": [
@@ -261,10 +261,10 @@
   },
   {
    "id": "SH030",
-   "from": "L47",
+   "from": "L43",
    "type": "stage",
    "size": "MS",
-   "purpose": "Inform: at night, her new rechargeable lamp lights the stall; there is a queue.",
+   "purpose": "Her rechargeable lamp and a queue at night.",
    "layers": [
     {
      "name": "sky",
@@ -384,8 +384,8 @@
    ],
    "camera": {
     "move": "track_left",
-    "amount": 0.08,
     "handheld": 0.1,
+    "amount": 0.16,
     "target": "rosaLamp"
    },
    "lights": "dark",
@@ -394,10 +394,10 @@
   },
   {
    "id": "SH040",
-   "from": "L48",
+   "from": "L44",
    "type": "stage",
    "size": "WS",
-   "purpose": "Comedy: her daughter has hung a ring light in the old fig tree: the new Moon, one dollar.",
+   "purpose": "The ring-light \"new Moon\" in the fig tree, one dollar.",
    "layers": [
     {
      "name": "sky",
@@ -460,36 +460,6 @@
      }
     },
     {
-     "name": "near",
-     "env": "park.near",
-     "depth": 9,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.08,
-       "lamps": 0.6,
-       "stars": 0.8
-      },
-      "picnic": false
-     }
-    },
-    {
-     "name": "wall",
-     "env": "park.wall",
-     "depth": 5,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.08,
-       "lamps": 0.6,
-       "stars": 0.8
-      },
-      "picnic": false
-     }
-    },
-    {
      "name": "ringTree",
      "draw": "ringTree",
      "depth": 12,
@@ -513,21 +483,20 @@
    ],
    "camera": {
     "move": "pull_out",
-    "amount": 0.1,
     "handheld": 0.12,
+    "amount": 0.18,
     "target": "ringTree"
    },
    "lights": "dark",
    "fstop": 5.6,
-   "development": "The ring-light Moon",
-   "board": "L48@6"
+   "development": "Ring-light Moon"
   },
   {
    "id": "SH050",
-   "from": "L48@12",
+   "from": "L44@11",
    "type": "stage",
    "size": "CU",
-   "purpose": "Pay off the gag: she takes the dollar, very pleased with herself.",
+   "purpose": "She takes the dollar, very pleased with herself.",
    "layers": [
     {
      "name": "sky",
@@ -591,8 +560,8 @@
    ],
    "camera": {
     "move": "push_in",
-    "amount": 0.1,
-    "handheld": 0.12
+    "handheld": 0.12,
+    "amount": 0.18
    },
    "lights": "dark",
    "fstop": 2.4,
@@ -605,10 +574,10 @@
   },
   {
    "id": "SH060",
-   "from": "L49",
+   "from": "L45",
    "type": "stage",
    "size": "MS",
-   "purpose": "Comedy: Mr. Hale insists he was never afraid of werewolves, then glances over his shoulder.",
+   "purpose": "Mr. Hale, never scared of werewolves, frying pan raised.",
    "layers": [
     {
      "name": "sky",
@@ -667,29 +636,30 @@
      }
     },
     {
-     "name": "hale",
-     "draw": "hale",
+     "name": "halePan",
+     "draw": "halePan",
      "depth": 13,
      "lit": 0.4,
      "update": "full"
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.08,
-    "handheld": 0.12
+    "move": "dolly_in",
+    "handheld": 0.15,
+    "amount": 0.2
    },
    "lights": "dark",
    "fstop": 2.8,
    "focus": [
     {
      "t": 0,
-     "layer": "hale"
+     "layer": "halePan"
     }
    ],
+   "development": "Hale and the pan",
    "sfx": [
     [
-     "L49+1.6",
+     "L45+2.2",
      "whoosh",
      0.3
     ]
@@ -697,10 +667,10 @@
   },
   {
    "id": "SH070",
-   "from": "L50",
+   "from": "L46",
    "type": "flat",
    "size": "INSERT",
-   "purpose": "Inform: #BringBackTheMoon trending for a week.",
+   "purpose": "#BringBackTheMoon trending.",
    "layers": [
     {
      "name": "trend",

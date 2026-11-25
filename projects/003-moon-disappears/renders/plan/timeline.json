@@ -5,565 +5,481 @@
  "lines": [
   {
    "id": "L01",
-   "text": "Three nights from now, on a quiet beach, a baby turtle will crawl the wrong way.",
+   "text": "At nine o'clock tonight, the *Moon* is going to vanish.",
    "start": 0.4,
-   "end": 7.98,
-   "gap": 0.4
+   "end": 5.19,
+   "gap": 0.15
   },
   {
    "id": "L02",
-   "text": "Away from the sea. Towards the city lights.",
-   "start": 7.98,
-   "end": 12.43,
-   "gap": 0.5
-  },
-  {
-   "id": "L03",
-   "text": "It isn't lost because of anything it did.",
-   "start": 12.43,
-   "end": 16.43,
-   "gap": 0.3
-  },
-  {
-   "id": "L04",
-   "text": "It's lost because tonight, at exactly nine o'clock\u2026",
-   "start": 16.43,
-   "end": 20.67,
+   "text": "Not for an hour. Not for a night. ^FOREVER^.",
+   "start": 5.19,
+   "end": 10.19,
    "gap": 0.4
   },
   {
+   "id": "L03",
+   "text": "Within twenty minutes, a rumour empties every beach in the city.",
+   "start": 10.19,
+   "end": 15.33,
+   "gap": 0.1
+  },
+  {
+   "id": "L04",
+   "text": "Within three nights, baby turtles crawl the wrong way.",
+   "start": 15.33,
+   "end": 19.67,
+   "gap": 0.1
+  },
+  {
    "id": "L05",
-   "text": "the *Moon* is going to disappear.",
-   "start": 20.67,
-   "end": 24.57,
-   "gap": 1.0
+   "text": "And years from now, a little girl will ask a question nobody can answer.",
+   "start": 19.67,
+   "end": 26.41,
+   "gap": 0.5
   },
   {
    "id": "M1",
    "text": "",
-   "start": 24.57,
-   "end": 28.57,
+   "start": 26.41,
+   "end": 28.91,
    "gap": 0
   },
   {
-   "id": "L06",
-   "text": "Eight fifty-two p.m. A city by the sea, under a full Moon.",
-   "start": 28.57,
-   "end": 34.91,
-   "gap": 0.4
-  },
-  {
    "id": "L07",
-   "text": "Tonight, a power cut has knocked out half the city's lights. So the Moon is doing the work.",
-   "start": 34.91,
-   "end": 43.35,
-   "gap": 0.35
+   "text": "Eight fifty-two p.m. A city by the sea. Eight minutes left.",
+   "start": 28.91,
+   "end": 34.76,
+   "gap": 0.2
   },
   {
    "id": "L08",
-   "text": "At her stall on the seafront, Rosa fries fritters by moonlight, the way her mother did.",
-   "start": 43.35,
-   "end": 50.83,
-   "gap": 0.3
+   "text": "A power cut has knocked out half the lights, so the full Moon is doing the work.",
+   "start": 34.76,
+   "end": 42.35,
+   "gap": 0.15
   },
   {
    "id": "L09",
-   "text": "Her daughter is supposed to be doing homework. She is not.",
-   "start": 50.83,
-   "end": 56.38,
-   "gap": 0.4
+   "text": "Rosa fries fritters by moonlight on the seafront.",
+   "start": 42.35,
+   "end": 46.15,
+   "gap": 0.1
   },
   {
    "id": "L10",
-   "text": "Across the bay, an old fisherman named Tomas checks the water. The tide is high, right on time.",
-   "start": 56.38,
-   "end": 64.91,
+   "text": "Her daughter is meant to be doing homework. She is not.",
+   "start": 46.15,
+   "end": 51.6,
    "gap": 0.3
   },
   {
    "id": "L11",
-   "text": "Out on the beach, Maya and two volunteers walk the sand, looking for turtle nests.",
-   "start": 64.91,
-   "end": 71.99,
-   "gap": 0.3
+   "text": "At the jetty, Tomas checks the tide. High. Right on time. Forty years, and it's never been late.",
+   "start": 51.6,
+   "end": 60.53,
+   "gap": 0.2
   },
   {
    "id": "L12",
-   "text": "And at a bus stop downtown, scrolling your phone, three minutes from home\u2026 is you.",
-   "start": 71.99,
-   "end": 79.52,
-   "gap": 0.5
+   "text": "On the beach, Maya's turtle patrol sweeps the sand for nests.",
+   "start": 60.53,
+   "end": 65.67,
+   "gap": 0.1
   },
   {
    "id": "L13",
-   "text": "Millions of people. Not one of them is looking up.",
-   "start": 79.52,
-   "end": 84.57,
-   "gap": 0.3
+   "text": "On a rooftop, a birthday party counts down to cake.",
+   "start": 65.67,
+   "end": 70.41,
+   "gap": 0.1
   },
   {
    "id": "L14",
-   "text": "Why would they? It's been up there every night for four and a half billion years.",
-   "start": 84.57,
-   "end": 92.32,
-   "gap": 0.6
+   "text": "And at a bus stop downtown, scrolling your phone\u2026 is you.",
+   "start": 70.41,
+   "end": 75.9,
+   "gap": 0.2
   },
   {
    "id": "L15",
-   "text": "Nine o'clock.",
-   "start": 92.32,
-   "end": 94.62,
-   "gap": 1.0
+   "text": "Nobody looks up. Why would they? It's been there every night for four and a half billion years.",
+   "start": 75.9,
+   "end": 84.5,
+   "gap": 0.4
   },
   {
    "id": "L16",
-   "text": "No flash. No sound. It's just\u2026 ^GONE^.",
-   "start": 94.62,
-   "end": 99.87,
-   "gap": 1.2
+   "text": "Eight fifty-nine.",
+   "start": 84.5,
+   "end": 86.3,
+   "gap": 0.5
   },
   {
    "id": "L17",
-   "text": "And the city goes *dark*.",
-   "start": 99.87,
-   "end": 102.77,
-   "gap": 0.4
+   "text": "Nine.",
+   "start": 86.3,
+   "end": 88.0,
+   "gap": 0.8
   },
   {
    "id": "L18",
-   "text": "Not power-cut dark. New-moon dark. Except this time, the Moon isn't coming back.",
-   "start": 102.77,
-   "end": 109.51,
-   "gap": 0.4
+   "text": "No flash. No sound. It's just\u2026 ^GONE^.",
+   "start": 88.0,
+   "end": 93.05,
+   "gap": 1.0
   },
   {
    "id": "L19",
-   "text": "A full Moon gives about a *quarter of a lux*. Starlight gives a hundred times less.",
-   "start": 109.51,
-   "end": 116.96,
-   "gap": 0.3
+   "text": "On the rooftop, the birthday song stops mid-word.",
+   "start": 93.05,
+   "end": 96.99,
+   "gap": 0.1
   },
   {
    "id": "L20",
-   "text": "At the seafront, Rosa can no longer see her oil.",
-   "start": 116.96,
-   "end": 121.9,
-   "gap": 0.3
+   "text": "On the avenue, a hundred drivers hit the brakes at once.",
+   "start": 96.99,
+   "end": 102.23,
+   "gap": 0.2
   },
   {
    "id": "L21",
-   "text": "At the bus stop, a hundred phone torches click on at once.",
-   "start": 121.9,
-   "end": 127.64,
+   "text": "And the city goes *dark*. Not power-cut dark. New-moon dark. The kind that never ends.",
+   "start": 102.23,
+   "end": 109.78,
    "gap": 0.3
   },
   {
    "id": "L22",
-   "text": "And you finally look up.",
-   "start": 127.64,
-   "end": 130.94,
-   "gap": 0.8
+   "text": "A full Moon lights the night about a *hundred times* brighter than starlight.",
+   "start": 109.78,
+   "end": 115.58,
+   "gap": 0.1
   },
   {
    "id": "L23",
-   "text": "By nine twenty, the messages have started.",
-   "start": 130.94,
-   "end": 134.58,
+   "text": "Rosa can't see her oil. At the bus stop, phone torches click on, one by one.",
+   "start": 115.58,
+   "end": 123.21,
    "gap": 0.2
   },
   {
    "id": "L24",
-   "text": "*Tsunami* coming. Leave the beach. Forward to everyone.",
-   "start": 134.58,
-   "end": 139.08,
-   "gap": 0.3
+   "text": "And you finally look up.",
+   "start": 123.21,
+   "end": 126.41,
+   "gap": 0.7
   },
   {
    "id": "L25",
-   "text": "The beach empties in minutes.",
-   "start": 139.08,
-   "end": 141.88,
-   "gap": 0.3
+   "text": "By nine twenty, the messages start.",
+   "start": 126.41,
+   "end": 129.55,
+   "gap": 0.1
   },
   {
    "id": "L26",
-   "text": "But Tomas doesn't run. He's been reading this water for forty years. He just watches.",
-   "start": 141.88,
-   "end": 149.38,
-   "gap": 0.5
+   "text": "*Tsunami* coming. Leave the beach. Forward to everyone.",
+   "start": 129.55,
+   "end": 133.85,
+   "gap": 0.1
   },
   {
    "id": "L27",
-   "text": "And here's the strange part.",
-   "start": 149.38,
-   "end": 152.28,
-   "gap": 0.4
+   "text": "In minutes, the beach is empty.",
+   "start": 133.85,
+   "end": 137.09,
+   "gap": 0.2
   },
   {
    "id": "L28",
-   "text": "No wave comes. Nothing comes.",
-   "start": 152.28,
-   "end": 155.53,
-   "gap": 0.5
+   "text": "Except for Tomas.",
+   "start": 137.09,
+   "end": 139.09,
+   "gap": 0.3
   },
   {
    "id": "L29",
-   "text": "The Moon was the thing *pulling* on the sea. Take it away, and the ocean doesn't attack. It *relaxes*.",
-   "start": 155.53,
-   "end": 164.57,
+   "text": "Forty years on this water, and he knows something they don't.",
+   "start": 139.09,
+   "end": 144.43,
    "gap": 0.3
   },
   {
    "id": "L30",
-   "text": "The Moon's pull on our tides is about *twice* the Sun's.",
-   "start": 164.57,
-   "end": 169.72,
-   "gap": 0.25
+   "text": "The Moon was *pulling* on the sea. Take it away, and the ocean doesn't attack. It *relaxes*.",
+   "start": 144.43,
+   "end": 152.57,
+   "gap": 0.2
   },
   {
    "id": "L31",
-   "text": "So the tide doesn't vanish. The Sun keeps a smaller one. On most coasts, it shrinks to *less than half*.",
-   "start": 169.72,
-   "end": 179.46,
-   "gap": 0.6
+   "text": "No wave. Just water, sighing back down the sand.",
+   "start": 152.57,
+   "end": 157.46,
+   "gap": 0.4
   },
   {
    "id": "L32",
-   "text": "Six a.m. The Sun comes up. Of course it does.",
-   "start": 179.46,
-   "end": 185.01,
-   "gap": 0.3
+   "text": "The Moon pulled our tides about *twice* as hard as the Sun. Without it, on most coasts, the tide shrinks to *less than half*.",
+   "start": 157.46,
+   "end": 168.49,
+   "gap": 0.4
   },
   {
    "id": "L33",
-   "text": "Tomas pushes his boat out at the usual time. But the water hasn't come in as far as it used to.",
-   "start": 185.01,
-   "end": 194.46,
-   "gap": 0.3
+   "text": "Six a.m. The Sun rises right on schedule. That part never changes.",
+   "start": 168.49,
+   "end": 174.64,
+   "gap": 0.1
   },
   {
    "id": "L34",
-   "text": "On the sand, last night's high-tide line is already drying. The sea won't reach it again.",
-   "start": 194.46,
-   "end": 202.05,
-   "gap": 0.3
+   "text": "Tomas drags his boat to the waterline. It's further than yesterday.",
+   "start": 174.64,
+   "end": 179.89,
+   "gap": 0.1
   },
   {
    "id": "L35",
-   "text": "No more spring tides. No more king tides. Just a sea that barely breathes.",
-   "start": 202.05,
-   "end": 209.45,
-   "gap": 0.8
+   "text": "Last night's high-tide line is drying in the sun. The sea will never reach it again.",
+   "start": 179.89,
+   "end": 187.54,
+   "gap": 0.5
   },
   {
    "id": "L36",
-   "text": "Night three. On the beach, a nest hatches.",
-   "start": 209.45,
-   "end": 213.84,
-   "gap": 0.3
+   "text": "Night three. A nest hatches.",
+   "start": 187.54,
+   "end": 190.49,
+   "gap": 0.2
   },
   {
    "id": "L37",
-   "text": "For millions of years, hatchlings have found the sea by crawling towards the brightest horizon.",
-   "start": 213.84,
-   "end": 220.73,
-   "gap": 0.25
+   "text": "For millions of years, hatchlings found the sea by crawling toward the brightest horizon: moonlight on water.",
+   "start": 190.49,
+   "end": 198.27,
+   "gap": 0.2
   },
   {
    "id": "L38",
-   "text": "The horizon where moonlight shone on the water.",
-   "start": 220.73,
-   "end": 224.83,
-   "gap": 0.4
+   "text": "Tonight, the brightest thing is the *city*.",
+   "start": 198.27,
+   "end": 201.91,
+   "gap": 0.2
   },
   {
    "id": "L39",
-   "text": "Tonight, the brightest thing is the *city*.",
-   "start": 224.83,
-   "end": 228.57,
-   "gap": 0.3
-  },
-  {
-   "id": "L40",
    "text": "So they turn around.",
-   "start": 228.57,
-   "end": 231.27,
-   "gap": 0.6
-  },
-  {
-   "id": "L41",
-   "text": "Maya runs. She gathers them in a bucket, one by one, and carries them to the waves.",
-   "start": 231.27,
-   "end": 239.5,
+   "start": 201.91,
+   "end": 204.41,
    "gap": 0.4
   },
   {
+   "id": "L40",
+   "text": "Maya sprints. One by one, into the bucket, and down to the waves.",
+   "start": 204.41,
+   "end": 210.94,
+   "gap": 0.3
+  },
+  {
+   "id": "L41",
+   "text": "It isn't just turtles. Corals that spawn after a full Moon. Beetles that steer by moonlight. Waiting for a signal that's never coming.",
+   "start": 210.94,
+   "end": 221.89,
+   "gap": 0.5
+  },
+  {
    "id": "L42",
-   "text": "All over the world, the dark is confusing creatures that used the Moon as a clock.",
-   "start": 239.5,
-   "end": 246.79,
-   "gap": 0.25
+   "text": "A week later, the city has done what cities do. It's *adjusted*.",
+   "start": 221.89,
+   "end": 227.68,
+   "gap": 0.1
   },
   {
    "id": "L43",
-   "text": "Corals that spawn after a full Moon. Beetles that steer by moonlight.",
-   "start": 246.79,
-   "end": 252.59,
-   "gap": 0.25
+   "text": "Rosa bought a rechargeable lamp. Business is booming.",
+   "start": 227.68,
+   "end": 231.73,
+   "gap": 0.1
   },
   {
    "id": "L44",
-   "text": "Some may never get the signal again.",
-   "start": 252.59,
-   "end": 256.69,
-   "gap": 0.8
+   "text": "Her daughter hung a ring light in the old fig tree, and charges a dollar to see the new Moon.",
+   "start": 231.73,
+   "end": 240.57,
+   "gap": 0.2
   },
   {
    "id": "L45",
-   "text": "A week later, the city has done what cities do.",
-   "start": 256.69,
-   "end": 261.58,
-   "gap": 0.25
+   "text": "Mr. Hale says he was never scared of werewolves. He carries a frying pan anyway.",
+   "start": 240.57,
+   "end": 247.77,
+   "gap": 0.2
   },
   {
    "id": "L46",
-   "text": "It's *adjusted*.",
-   "start": 261.58,
-   "end": 263.18,
-   "gap": 0.3
+   "text": "And BringBackTheMoon has trended for seven straight days.",
+   "start": 247.77,
+   "end": 251.87,
+   "gap": 0.4
   },
   {
    "id": "L47",
-   "text": "Rosa has bought a rechargeable lamp. Business is fine.",
-   "start": 263.18,
-   "end": 267.78,
-   "gap": 0.25
+   "text": "Day twenty-nine. Mr. Idris climbs to his roof at sunset, like every month, to look for the thin crescent that starts a new month.",
+   "start": 251.87,
+   "end": 262.95,
+   "gap": 0.2
   },
   {
    "id": "L48",
-   "text": "Her daughter has hung a ring light in the old fig tree, and is charging the neighbours a dollar to see the new Moon.",
-   "start": 267.78,
-   "end": 278.32,
-   "gap": 0.3
+   "text": "For thousands of years, the Moon told billions of people when to fast, and when to feast.",
+   "start": 262.95,
+   "end": 270.73,
+   "gap": 0.2
   },
   {
    "id": "L49",
-   "text": "Mr. Hale insists he was never afraid of werewolves anyway.",
-   "start": 278.32,
-   "end": 283.32,
-   "gap": 0.25
+   "text": "*Ramadan*. *Easter*. *Diwali*. *Lunar New Year*.",
+   "start": 270.73,
+   "end": 274.68,
+   "gap": 0.3
   },
   {
    "id": "L50",
-   "text": "And BringBackTheMoon has been trending for seven days straight.",
-   "start": 283.32,
-   "end": 288.02,
+   "text": "Tonight, there's nothing to find.",
+   "start": 274.68,
+   "end": 277.92,
    "gap": 0.6
   },
   {
    "id": "L51",
-   "text": "Day twenty-nine. Across town, Mr. Idris climbs to his rooftop at sunset, as he does every month.",
-   "start": 288.02,
-   "end": 296.4,
+   "text": "Years pass.",
+   "start": 277.92,
+   "end": 279.52,
    "gap": 0.3
   },
   {
    "id": "L52",
-   "text": "He's looking for the thin crescent that begins a new month.",
-   "start": 296.4,
-   "end": 301.55,
-   "gap": 0.25
+   "text": "Rosa's mother tells the children the old story of the rabbit who lives on the Moon.",
+   "start": 279.52,
+   "end": 286.62,
+   "gap": 0.2
   },
   {
    "id": "L53",
-   "text": "For thousands of years, the Moon has told billions of people when to fast, and when to feast.",
-   "start": 301.55,
-   "end": 309.93,
-   "gap": 0.4
-  },
-  {
-   "id": "L531",
-   "text": "*Ramadan*. *Easter*. *Diwali*. *Lunar New Year*.",
-   "start": 309.93,
-   "end": 313.98,
-   "gap": 0.4
-  },
-  {
-   "id": "L54",
-   "text": "Tonight, the sky is empty.",
-   "start": 313.98,
-   "end": 317.02,
-   "gap": 0.4
-  },
-  {
-   "id": "L55",
-   "text": "Even the word *month* comes from the Moon. And now there's nothing left to count.",
-   "start": 317.02,
-   "end": 324.57,
-   "gap": 0.8
-  },
-  {
-   "id": "L56",
-   "text": "Years pass.",
-   "start": 324.57,
-   "end": 326.37,
-   "gap": 0.5
-  },
-  {
-   "id": "L57",
-   "text": "On a balcony across the street, Rosa's mother gathers the children, the way she always has.",
-   "start": 326.37,
-   "end": 333.85,
+   "text": "The youngest, born after that night, frowns.",
+   "start": 286.62,
+   "end": 290.5,
    "gap": 0.3
   },
   {
+   "id": "L54",
+   "text": "'Grandma\u2026 what's a Moon?'",
+   "start": 290.5,
+   "end": 293.85,
+   "gap": 1.0
+  },
+  {
+   "id": "L55",
+   "text": "Some things, you only notice when they're gone.",
+   "start": 293.85,
+   "end": 298.69,
+   "gap": 1.0
+  },
+  {
+   "id": "L56",
+   "text": "But the Moon's absence keeps working, long after we stop talking about it.",
+   "start": 298.69,
+   "end": 304.63,
+   "gap": 0.1
+  },
+  {
+   "id": "L57",
+   "text": "Its pull was a brake on our planet's spin. It made each day about *two thousandths of a second* longer every century.",
+   "start": 304.63,
+   "end": 314.38,
+   "gap": 0.2
+  },
+  {
    "id": "L58",
-   "text": "She tells them the old story of the rabbit who lives on the Moon.",
-   "start": 333.85,
-   "end": 340.25,
+   "text": "So no, our days won't get shorter. They just stop getting longer.",
+   "start": 314.38,
+   "end": 320.37,
    "gap": 0.3
   },
   {
    "id": "L59",
-   "text": "But the youngest, born after that night, stops her.",
-   "start": 340.25,
-   "end": 345.03,
-   "gap": 0.4
+   "text": "The biggest change is the slowest.",
+   "start": 320.37,
+   "end": 323.47,
+   "gap": 0.2
   },
   {
    "id": "L60",
-   "text": "'Grandma\u2026 what's a Moon?'",
-   "start": 345.03,
-   "end": 348.58,
-   "gap": 1.2
+   "text": "The Moon held Earth's tilt steady. And that tilt gives us our seasons.",
+   "start": 323.47,
+   "end": 329.52,
+   "gap": 0.1
   },
   {
    "id": "L61",
-   "text": "Some things, you only notice when they're gone.",
-   "start": 348.58,
-   "end": 353.62,
-   "gap": 1.2
+   "text": "Alone, the axis can drift. Over millions of years, monsoons, winters and harvests could all be rewritten.",
+   "start": 329.52,
+   "end": 337.99,
+   "gap": 0.5
   },
   {
    "id": "L62",
-   "text": "And the Moon's absence keeps working, long after we stop talking about it.",
-   "start": 353.62,
-   "end": 359.71,
-   "gap": 0.25
+   "text": "But tonight, on the beach, it's just Maya and one last turtle.",
+   "start": 337.99,
+   "end": 343.77,
+   "gap": 0.2
   },
   {
    "id": "L63",
-   "text": "For billions of years, its pull has been slowly braking our planet's spin.",
-   "start": 359.71,
-   "end": 365.8,
-   "gap": 0.25
+   "text": "A red torch. A few steps. The water.",
+   "start": 343.77,
+   "end": 348.37,
+   "gap": 0.4
   },
   {
    "id": "L64",
-   "text": "That's why each day grows longer, by nearly *two thousandths of a second* every century.",
-   "start": 365.8,
-   "end": 372.74,
+   "text": "Above her, the Milky Way is blazing, brighter than she's ever seen it.",
+   "start": 348.37,
+   "end": 354.65,
    "gap": 0.3
   },
   {
    "id": "L65",
-   "text": "Without the Moon, our days don't get shorter. They just stop getting longer.",
-   "start": 372.74,
-   "end": 379.33,
-   "gap": 0.5
+   "text": "We lost the light that kept our time.",
+   "start": 354.65,
+   "end": 358.65,
+   "gap": 0.3
   },
   {
    "id": "L66",
-   "text": "But the biggest change is the slowest.",
-   "start": 379.33,
-   "end": 382.93,
-   "gap": 0.3
+   "text": "But the dark gave us something back.",
+   "start": 358.65,
+   "end": 362.35,
+   "gap": 0.4
   },
   {
    "id": "L67",
-   "text": "The Moon has been holding Earth's tilt steady, at about *twenty-three and a half degrees*. That tilt gives us our seasons.",
-   "start": 382.93,
-   "end": 392.47,
-   "gap": 0.25
+   "text": "*Everything else*.",
+   "start": 362.35,
+   "end": 365.05,
+   "gap": 1.4
   },
   {
    "id": "L68",
-   "text": "Alone, Earth's axis is free to *drift*.",
-   "start": 392.47,
-   "end": 396.21,
-   "gap": 0.3
-  },
-  {
-   "id": "L69",
-   "text": "Scientists still argue about how far. But over millions of years, the seasons themselves could change.",
-   "start": 396.21,
-   "end": 403.75,
-   "gap": 0.25
-  },
-  {
-   "id": "L70",
-   "text": "Monsoons. Winters. Harvests. The whole calendar of life\u2026 rewritten.",
-   "start": 403.75,
-   "end": 409.65,
-   "gap": 0.8
-  },
-  {
-   "id": "L71",
-   "text": "But tonight, on the beach, it's just Maya, and one last turtle.",
-   "start": 409.65,
-   "end": 415.67,
-   "gap": 0.3
-  },
-  {
-   "id": "L72",
-   "text": "She switches on a red torch, and walks it to the water.",
-   "start": 415.67,
-   "end": 421.51,
-   "gap": 0.4
-  },
-  {
-   "id": "L73",
-   "text": "Above her, the Milky Way is blazing, brighter than she has ever seen it.",
-   "start": 421.51,
-   "end": 428.29,
-   "gap": 0.4
-  },
-  {
-   "id": "L74",
-   "text": "We lost the light that kept our time.",
-   "start": 428.29,
-   "end": 432.39,
-   "gap": 0.4
-  },
-  {
-   "id": "L75",
-   "text": "But the dark gave us something back.",
-   "start": 432.39,
-   "end": 436.19,
-   "gap": 0.5
-  },
-  {
-   "id": "L76",
-   "text": "*Everything else*.",
-   "start": 436.19,
-   "end": 439.09,
-   "gap": 1.6
-  },
-  {
-   "id": "L77",
-   "text": "What would you miss most if the Moon was gone? Tell me in the comments.",
-   "start": 439.09,
-   "end": 446.24,
-   "gap": 0.4
-  },
-  {
-   "id": "L78",
-   "text": "And if you think losing the Moon is bad, see what happens when the Sun disappears. It's right here.",
-   "start": 446.24,
-   "end": 455.73,
+   "text": "What would you miss most? Tell me below. And if you think losing the Moon is bad, see what happens when the Sun disappears.",
+   "start": 365.05,
+   "end": 376.79,
    "gap": 1.0
   }
  ],
  "voiced": 0,
- "total": 455.73
+ "total": 376.79
 }

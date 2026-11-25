@@ -1,7 +1,7 @@
 {
  "id": "S02",
- "title": "8:52 PM: the city under a full Moon",
- "purpose": "8:52 PM: the city under a full Moon",
+ "title": "8:52 PM: eight minutes left",
+ "purpose": "8:52 PM: eight minutes left",
  "lights": "night_cool",
  "atmos": {
   "haze": 0.003
@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L06",
+   "from": "L07",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Establish the city by the sea under a full Moon; the observer drifts down into it.",
+   "purpose": "Establish: the city by the sea under the full Moon; the observer cranes down into it.",
    "layers": [
     {
      "name": "sky",
@@ -128,31 +128,30 @@
      "update": "full"
     },
     {
-     "name": "stamp852",
-     "draw": "stamp852",
+     "name": "stamp852v3",
+     "draw": "stamp852v3",
      "screen": true
     }
    ],
    "camera": {
     "move": "crane_down",
-    "amount": 0.12,
-    "handheld": 0.1,
+    "handheld": 0.08,
+    "amount": 0.22,
     "target": "strollWide"
    },
-   "development": "8:52 PM: the seafront, moonlit",
    "fstop": 5.6,
-   "board": "L06@6",
+   "development": "8:52 PM",
    "transition_in": {
     "type": "dip",
-    "motivation": "out of the title into the story"
+    "motivation": "out of the title"
    }
   },
   {
    "id": "SH020",
-   "from": "L07",
+   "from": "L08",
    "type": "stage",
    "size": "WS",
-   "purpose": "Inform: a power cut has knocked out half the street; the Moon lights it. People carry on.",
+   "purpose": "Inform: a power cut; the Moon lights the avenue.",
    "layers": [
     {
      "name": "sky",
@@ -163,7 +162,7 @@
      "opts": {
       "ls": {
        "light": 0.05,
-       "lamps": 0.25,
+       "lamps": 0.3,
        "stars": 0.4,
        "moon": {
         "x": 1500,
@@ -183,7 +182,7 @@
      "opts": {
       "ls": {
        "light": 0.05,
-       "lamps": 0.25,
+       "lamps": 0.3,
        "stars": 0.4,
        "moon": {
         "x": 1500,
@@ -203,7 +202,7 @@
      "opts": {
       "ls": {
        "light": 0.05,
-       "lamps": 0.25,
+       "lamps": 0.3,
        "stars": 0.4,
        "moon": {
         "x": 1500,
@@ -223,7 +222,7 @@
      "opts": {
       "ls": {
        "light": 0.05,
-       "lamps": 0.25,
+       "lamps": 0.3,
        "stars": 0.4,
        "moon": {
         "x": 1500,
@@ -243,7 +242,7 @@
      "opts": {
       "ls": {
        "light": 0.05,
-       "lamps": 0.25,
+       "lamps": 0.3,
        "stars": 0.4,
        "moon": {
         "x": 1500,
@@ -264,19 +263,19 @@
    ],
    "camera": {
     "move": "track_right",
-    "amount": 0.1,
     "handheld": 0.15,
+    "amount": 0.2,
     "target": "streetPeople"
    },
-   "development": "The downtown street in a power cut",
-   "fstop": 5.6
+   "fstop": 5.6,
+   "development": "The avenue"
   },
   {
    "id": "SH030",
-   "from": "L08",
+   "from": "L09",
    "type": "stage",
    "size": "MS",
-   "purpose": "Establish Rosa at work: frying fritters by moonlight at her seafront stall.",
+   "purpose": "Establish Rosa frying fritters by moonlight.",
    "layers": [
     {
      "name": "sky",
@@ -389,9 +388,9 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.12,
-    "handheld": 0.12
+    "move": "dolly_in",
+    "handheld": 0.12,
+    "amount": 0.22
    },
    "focus": [
     {
@@ -400,15 +399,14 @@
     }
    ],
    "fstop": 2.8,
-   "development": "Rosa and her stall",
-   "board": "L08@6"
+   "development": "Rosa"
   },
   {
    "id": "SH040",
-   "from": "L09",
+   "from": "L10",
    "type": "stage",
    "size": "FS",
-   "purpose": "Comedy beat: her daughter sneaks away from homework behind her back.",
+   "purpose": "Comedy: her daughter sneaks away behind her back.",
    "layers": [
     {
      "name": "sky",
@@ -531,8 +529,8 @@
    ],
    "camera": {
     "move": "track_left",
-    "amount": 0.1,
-    "handheld": 0.12
+    "handheld": 0.12,
+    "amount": 0.18
    },
    "focus": [
     {
@@ -540,15 +538,93 @@
      "layer": "daughterSneak"
     }
    ],
-   "fstop": 4,
-   "development": "Rosa's daughter"
+   "fstop": 4
   },
   {
    "id": "SH050",
-   "from": "L10",
+   "from": "L10@6",
    "type": "stage",
-   "size": "WS",
-   "purpose": "Establish Tomas, an old fisherman on his jetty, reading the water.",
+   "size": "CU",
+   "purpose": "Punchline: she is not doing homework (gaming, grinning).",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "seafront.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.04,
+       "lamps": 0.55,
+       "moon": 1,
+       "stars": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "skyline",
+     "env": "seafront.skyline",
+     "depth": 60,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.04,
+       "lamps": 0.55,
+       "moon": 1,
+       "stars": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "water",
+     "env": "seafront.water",
+     "depth": 30,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.04,
+       "lamps": 0.55,
+       "moon": 1,
+       "stars": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "daughterGame",
+     "draw": "daughterGame",
+     "depth": 9,
+     "lit": 0.35,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "handheld": 0.1,
+    "amount": 0.15
+   },
+   "fstop": 2,
+   "focus": [
+    {
+     "t": 0,
+     "layer": "daughterGame"
+    }
+   ]
+  },
+  {
+   "id": "SH060",
+   "from": "L11",
+   "type": "stage",
+   "size": "OTS",
+   "purpose": "New angle: over Tomas's shoulder to the moonlit sea and his jetty.",
    "layers": [
     {
      "name": "sky",
@@ -641,29 +717,48 @@
      }
     },
     {
-     "name": "tomasJetty",
-     "draw": "tomasJetty",
-     "depth": 14,
-     "lit": 0.35,
+     "name": "tomasOTS",
+     "draw": "tomasOTS",
+     "depth": 6,
+     "lit": 0.4,
      "update": "full"
     }
    ],
    "camera": {
     "move": "push_in",
-    "amount": 0.08,
     "handheld": 0.1,
-    "target": "tomasJetty"
+    "amount": 0.16
    },
-   "fstop": 5.6,
-   "development": "Tomas and the jetty",
-   "board": "L10@6"
+   "fstop": 4,
+   "focus": [
+    {
+     "t": 0,
+     "layer": "sea"
+    }
+   ],
+   "development": "Tomas and the jetty"
   },
   {
-   "id": "SH060",
-   "from": "L10@11",
+   "id": "SH070",
+   "from": "L11@7",
+   "type": "flat",
+   "size": "INSERT",
+   "purpose": "Inform: the tide post, water high, right on time.",
+   "layers": [
+    {
+     "name": "tideHigh",
+     "draw": "tideHigh",
+     "screen": true
+    }
+   ],
+   "development": "Tide post"
+  },
+  {
+   "id": "SH080",
+   "from": "L11@10",
    "type": "stage",
    "size": "MCU",
-   "purpose": "React: Tomas checks his old watch and nods, the tide is high, right on time.",
+   "purpose": "React: Tomas, proud: forty years, never late.",
    "layers": [
     {
      "name": "sky",
@@ -722,9 +817,9 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.1,
-    "handheld": 0.12
+    "move": "dolly_in",
+    "handheld": 0.1,
+    "amount": 0.18
    },
    "focus": [
     {
@@ -735,11 +830,11 @@
    "fstop": 2.4
   },
   {
-   "id": "SH070",
-   "from": "L11",
+   "id": "SH090",
+   "from": "L12",
    "type": "stage",
    "size": "FS",
-   "purpose": "Establish Maya and the turtle patrol walking the sand with red torches.",
+   "purpose": "Establish Maya's turtle patrol sweeping the sand.",
    "layers": [
     {
      "name": "sky",
@@ -831,8 +926,8 @@
    ],
    "camera": {
     "move": "track_right",
-    "amount": 0.12,
-    "handheld": 0.15
+    "handheld": 0.15,
+    "amount": 0.22
    },
    "focus": [
     {
@@ -841,14 +936,99 @@
     }
    ],
    "fstop": 4,
-   "development": "Maya and the turtle patrol"
+   "development": "Maya"
   },
   {
-   "id": "SH080",
-   "from": "L12",
+   "id": "SH100",
+   "from": "L13",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "New location: a rooftop birthday party dancing toward cake.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "rooftop.sky",
+     "depth": 70,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.06,
+       "warmth": 0.2,
+       "stars": 0.6,
+       "moon": {
+        "x": 1500,
+        "y": 170,
+        "r": 46,
+        "lit": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "rooftop.mid",
+     "depth": 12,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.06,
+       "warmth": 0.2,
+       "stars": 0.6,
+       "moon": {
+        "x": 1500,
+        "y": 170,
+        "r": 46,
+        "lit": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "fg",
+     "env": "rooftop.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.06,
+       "warmth": 0.2,
+       "stars": 0.6,
+       "moon": {
+        "x": 1500,
+        "y": 170,
+        "r": 46,
+        "lit": 1
+       }
+      }
+     }
+    },
+    {
+     "name": "party",
+     "draw": "party",
+     "depth": 12,
+     "lit": 0.35,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "crane_down",
+    "handheld": 0.15,
+    "amount": 0.2,
+    "target": "party"
+   },
+   "fstop": 4,
+   "development": "The rooftop party",
+   "board": "L13@5"
+  },
+  {
+   "id": "SH110",
+   "from": "L14",
    "type": "stage",
    "size": "MS",
-   "purpose": "Reveal: in the crowd at a downtown bus stop, scrolling a phone… is you.",
+   "purpose": "Reveal: at the bus stop, scrolling a phone… is you.",
    "layers": [
     {
      "name": "sky",
@@ -953,9 +1133,9 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.14,
-    "handheld": 0.12
+    "move": "dolly_in",
+    "handheld": 0.12,
+    "amount": 0.24
    },
    "focus": [
     {
@@ -963,145 +1143,20 @@
      "layer": "busCrowd"
     },
     {
-     "t": "L12@6",
+     "t": "L14@5",
      "layer": "youPhone"
     }
    ],
    "fstop": 2.4,
    "development": "YOU",
-   "reveal": "rack focus from the crowd to YOU"
+   "reveal": "rack focus to YOU"
   },
   {
-   "id": "SH090",
-   "from": "L13",
-   "type": "stage",
-   "size": "EWS",
-   "purpose": "Pay off the setup: millions of people, nobody looks up; pull out over the whole seafront.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "seafront.sky",
-     "depth": 90,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "skyline",
-     "env": "seafront.skyline",
-     "depth": 60,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "water",
-     "env": "seafront.water",
-     "depth": 30,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "promenade",
-     "env": "seafront.promenade",
-     "depth": 14,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "stall",
-     "env": "seafront.stall",
-     "depth": 13,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "fg",
-     "env": "seafront.fg",
-     "depth": 5,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "strollWide",
-     "draw": "strollWide",
-     "depth": 14,
-     "lit": 0.35,
-     "update": "full"
-    }
-   ],
-   "camera": {
-    "move": "pull_out",
-    "amount": 0.12,
-    "handheld": 0.08,
-    "target": "strollWide"
-   },
-   "fstop": 8
-  },
-  {
-   "id": "SH100",
-   "from": "L14",
+   "id": "SH120",
+   "from": "L15",
    "type": "stage",
    "size": "CU",
-   "purpose": "Breathe: the Moon above bowed heads and glowing phones; it has always been there.",
+   "purpose": "Nobody looks up: the Moon above bowed heads and glowing phones.",
    "layers": [
     {
      "name": "sky",
@@ -1136,8 +1191,9 @@
    ],
    "camera": {
     "move": "crane_up",
-    "amount": 0.08,
-    "handheld": 0.08
+    "handheld": 0.08,
+    "amount": 0.16,
+    "target": "lookDown"
    },
    "focus": [
     {
@@ -1145,8 +1201,22 @@
      "layer": "moonUp"
     }
    ],
-   "fstop": 4,
-   "board": "L14@6"
+   "fstop": 4
+  },
+  {
+   "id": "SH130",
+   "from": "L15@5",
+   "type": "flat",
+   "size": "EWS",
+   "purpose": "Scale: from space, the Moon circling Earth as it has for 4.5 billion years.",
+   "layers": [
+    {
+     "name": "spaceBoth",
+     "draw": "spaceBoth",
+     "screen": true
+    }
+   ],
+   "development": "Earth and Moon from space"
   }
  ]
 }

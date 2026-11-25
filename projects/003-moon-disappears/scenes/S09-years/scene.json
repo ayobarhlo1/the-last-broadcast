@@ -2,7 +2,7 @@
  "id": "S09",
  "title": "Years later: what is a Moon?",
  "purpose": "Years later: what is a Moon?",
- "lights": "night_cool",
+ "lights": "studio",
  "atmos": {
   "haze": 0.003
  },
@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L56",
+   "from": "L51",
    "type": "flat",
    "size": "EWS",
-   "purpose": "Time passes: the city cycles through days and nights, no Moon in any of them.",
+   "purpose": "Years pass in a blur of days and nights.",
    "layers": [
     {
      "name": "timelapse",
@@ -37,10 +37,10 @@
   },
   {
    "id": "SH020",
-   "from": "L57",
+   "from": "L52",
    "type": "stage",
    "size": "WS",
-   "purpose": "Establish: Rosa's mother gathers the children around the lamp, the way she always has.",
+   "purpose": "Grandma and the children around the lamp.",
    "layers": [
     {
      "name": "window",
@@ -94,21 +94,19 @@
    ],
    "camera": {
     "move": "push_in",
-    "amount": 0.08,
     "handheld": 0.08,
+    "amount": 0.16,
     "target": "storyKids"
    },
    "fstop": 4,
-   "lights": "studio",
-   "development": "Grandma and the children",
-   "board": "L57@6"
+   "development": "Grandma"
   },
   {
    "id": "SH030",
-   "from": "L58",
+   "from": "L52@9",
    "type": "stage",
    "size": "MS",
-   "purpose": "Inform/emotion: the story of the rabbit on the Moon, as a hand shadow on the wall.",
+   "purpose": "The rabbit on the Moon, as a hand shadow.",
    "layers": [
     {
      "name": "room",
@@ -134,19 +132,18 @@
    ],
    "camera": {
     "move": "track_left",
-    "amount": 0.06,
     "handheld": 0.08,
+    "amount": 0.14,
     "target": "shadowRabbit"
    },
-   "fstop": 4,
-   "lights": "studio"
+   "fstop": 4
   },
   {
    "id": "SH040",
-   "from": "L59",
+   "from": "L53",
    "type": "stage",
    "size": "MS",
-   "purpose": "Turn: the youngest, born after that night, raises a hand.",
+   "purpose": "The youngest frowns and raises a hand.",
    "layers": [
     {
      "name": "room",
@@ -171,12 +168,11 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.1,
-    "handheld": 0.08
+    "move": "dolly_in",
+    "handheld": 0.08,
+    "amount": 0.18
    },
    "fstop": 2.8,
-   "lights": "studio",
    "focus": [
     {
      "t": 0,
@@ -186,10 +182,10 @@
   },
   {
    "id": "SH050",
-   "from": "L60",
+   "from": "L54",
    "type": "stage",
    "size": "CU",
-   "purpose": "The question: \"Grandma… what's a Moon?\"",
+   "purpose": "\"Grandma… what's a Moon?\"",
    "layers": [
     {
      "name": "room",
@@ -215,25 +211,23 @@
    ],
    "camera": {
     "move": "dolly_in",
-    "amount": 0.08,
-    "handheld": 0.06
+    "handheld": 0.05,
+    "amount": 0.14
    },
    "fstop": 2,
-   "lights": "studio",
    "focus": [
     {
      "t": 0,
      "layer": "kidCU"
     }
-   ],
-   "board": "L60@3"
+   ]
   },
   {
    "id": "SH060",
-   "from": "L61",
+   "from": "L55",
    "type": "stage",
    "size": "CU",
-   "purpose": "React: Grandma has no answer; a sad smile. The emotional heart of the film.",
+   "purpose": "Grandma has no answer.",
    "layers": [
     {
      "name": "room",
@@ -259,11 +253,10 @@
    ],
    "camera": {
     "move": "push_in",
-    "amount": 0.08,
-    "handheld": 0.05
+    "handheld": 0.04,
+    "amount": 0.12
    },
    "fstop": 2,
-   "lights": "studio",
    "focus": [
     {
      "t": 0,

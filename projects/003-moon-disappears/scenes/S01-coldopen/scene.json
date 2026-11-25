@@ -1,8 +1,8 @@
 {
  "id": "S01",
- "title": "Cold open: the turtle that crawls the wrong way",
- "purpose": "Cold open: the turtle that crawls the wrong way",
- "lights": "dark",
+ "title": "Hook: the Moon vanishes in the first 3 seconds",
+ "purpose": "Hook: the Moon vanishes in the first 3 seconds",
+ "lights": "night_cool",
  "atmos": {
   "haze": 0.003
  },
@@ -15,461 +15,12 @@
    "id": "SH010",
    "from": "L01",
    "type": "stage",
-   "size": "EWS",
-   "purpose": "Establish the hook: a dark beach three nights from now, a nest of hatchlings, the city glowing on the left.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "beach.sky",
-     "depth": 90,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "far",
-     "env": "beach.far",
-     "depth": 45,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "sea",
-     "env": "beach.sea",
-     "depth": 26,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "sand",
-     "env": "beach.sand",
-     "depth": 14,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "fg",
-     "env": "beach.fg",
-     "depth": 5,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "hatchWide",
-     "draw": "hatchWide",
-     "depth": 14,
-     "lit": 0.4,
-     "update": "full"
-    },
-    {
-     "name": "stampN3",
-     "draw": "stampN3",
-     "screen": true
-    }
-   ],
-   "camera": {
-    "move": "crane_down",
-    "amount": 0.12,
-    "handheld": 0.12
-   },
-   "development": "Cold open: night 3 on the beach under the Milky Way",
-   "board": "L01@8",
-   "focus": [
-    {
-     "t": 0,
-     "layer": "hatchWide"
-    }
-   ],
-   "fstop": 4
-  },
-  {
-   "id": "SH020",
-   "from": "L02",
-   "type": "stage",
-   "size": "MACRO",
-   "purpose": "Emphasise: one hatchling crawling away from the sea, toward the city lights.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "beach.sky",
-     "depth": 90,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "far",
-     "env": "beach.far",
-     "depth": 45,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "sea",
-     "env": "beach.sea",
-     "depth": 26,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "sand",
-     "env": "beach.sand",
-     "depth": 14,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "hatchMacro",
-     "draw": "hatchMacro",
-     "depth": 9,
-     "lit": 0.45,
-     "update": "full"
-    }
-   ],
-   "camera": {
-    "move": "track_left",
-    "amount": 0.1,
-    "handheld": 0.2
-   },
-   "focus": [
-    {
-     "t": 0,
-     "layer": "hatchMacro"
-    }
-   ],
-   "fstop": 1.8,
-   "board": "L02@4"
-  },
-  {
-   "id": "SH030",
-   "from": "L03",
-   "type": "stage",
-   "size": "CU",
-   "purpose": "React: the hatchling, small and lost, city bokeh behind it.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "beach.sky",
-     "depth": 90,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "far",
-     "env": "beach.far",
-     "depth": 45,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "sea",
-     "env": "beach.sea",
-     "depth": 26,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "sand",
-     "env": "beach.sand",
-     "depth": 14,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.4,
-       "moon": 0,
-       "stars": 1,
-       "milky": 1
-      },
-      "tide": 0.2
-     }
-    },
-    {
-     "name": "hatchCU",
-     "draw": "hatchCU",
-     "depth": 9,
-     "lit": 0.45,
-     "update": "full"
-    }
-   ],
-   "camera": {
-    "move": "push_in",
-    "amount": 0.1,
-    "handheld": 0.15
-   },
-   "focus": [
-    {
-     "t": 0,
-     "layer": "hatchCU"
-    }
-   ],
-   "fstop": 1.6
-  },
-  {
-   "id": "SH040",
-   "from": "L04",
-   "type": "stage",
-   "size": "WS",
-   "purpose": "Connect: rewind to tonight, the full Moon over the seafront, people strolling, nobody knows.",
+   "size": "ECU",
+   "purpose": "Hook: the full Moon fills the frame and vanishes on \"vanish\".",
    "layers": [
     {
      "name": "sky",
      "env": "seafront.sky",
-     "depth": 90,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "skyline",
-     "env": "seafront.skyline",
-     "depth": 60,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "water",
-     "env": "seafront.water",
-     "depth": 30,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "promenade",
-     "env": "seafront.promenade",
-     "depth": 14,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "stall",
-     "env": "seafront.stall",
-     "depth": 13,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "fg",
-     "env": "seafront.fg",
-     "depth": 5,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.04,
-       "lamps": 0.55,
-       "moon": 1,
-       "stars": 0.5
-      },
-      "powerCut": true,
-      "fire": 1
-     }
-    },
-    {
-     "name": "stroll",
-     "draw": "stroll",
-     "depth": 14,
-     "lit": 0.35,
-     "update": "full"
-    },
-    {
-     "name": "stampTonight",
-     "draw": "stampTonight",
-     "screen": true
-    }
-   ],
-   "camera": {
-    "move": "push_in",
-    "amount": 0.08,
-    "handheld": 0.1,
-    "target": "stroll"
-   },
-   "transition_in": {
-    "type": "dissolve",
-    "motivation": "time jumps back from night 3 to tonight"
-   },
-   "development": "Tonight: the full Moon over the city",
-   "lights": "night_cool",
-   "fstop": 5.6
-  },
-  {
-   "id": "SH050",
-   "from": "L05",
-   "type": "stage",
-   "size": "ECU",
-   "purpose": "Emphasise: the full Moon itself, the subject of the film, held before the title.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "beach.sky",
      "depth": 90,
      "update": "static",
      "lit": 0,
@@ -484,28 +35,452 @@
      }
     },
     {
-     "name": "moonECU",
-     "draw": "moonECU",
+     "name": "moonVanish",
+     "draw": "moonVanish",
      "depth": 60,
      "lit": 0,
-     "update": "slow"
+     "update": "full"
     }
    ],
    "camera": {
     "move": "dolly_in",
-    "amount": 0.12,
-    "handheld": 0.08,
-    "target": "moonECU"
+    "handheld": 0.1,
+    "amount": 0.3,
+    "target": "moonVanish"
    },
    "fstop": 8,
-   "lights": "night_cool"
+   "development": "The Moon vanishes",
+   "sfx": [
+    [
+     "L01@9",
+     "impact",
+     0.6
+    ]
+   ],
+   "board": "L01@5"
+  },
+  {
+   "id": "SH020",
+   "from": "L02",
+   "type": "stage",
+   "size": "MS",
+   "purpose": "React: a rooftop party freezes, faces up at the empty sky.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "rooftop.sky",
+     "depth": 70,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.03,
+       "warmth": 0.1,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "rooftop.mid",
+     "depth": 12,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.03,
+       "warmth": 0.1,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "fg",
+     "env": "rooftop.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.03,
+       "warmth": 0.1,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "partyLook",
+     "draw": "partyLook",
+     "depth": 12,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "orbit_right",
+    "handheld": 0.2,
+    "amount": 10,
+    "target": "partyLook"
+   },
+   "lights": "dark",
+   "fstop": 4,
+   "transition_in": {
+    "type": "whip",
+    "motivation": "energy: the world reacts"
+   },
+   "development": "Flash-forward montage"
+  },
+  {
+   "id": "SH030",
+   "from": "L02@4",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "React: on the avenue, drivers out of their cars, staring up.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "city.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.25,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "far",
+     "env": "city.far",
+     "depth": 55,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.25,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "city.mid",
+     "depth": 16,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.25,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "fg",
+     "env": "city.fg",
+     "depth": 4.5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.25,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "driversHook",
+     "draw": "driversHook",
+     "depth": 16,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "handheld": 0.3,
+    "amount": 0.22,
+    "target": "driversHook"
+   },
+   "lights": "dark",
+   "fstop": 5.6
+  },
+  {
+   "id": "SH040",
+   "from": "L02@8",
+   "type": "flat",
+   "size": "EWS",
+   "purpose": "Emphasise \"forever\": Earth alone, a dotted ring where the Moon was.",
+   "layers": [
+    {
+     "name": "spaceGone",
+     "draw": "spaceGone",
+     "screen": true
+    }
+   ]
+  },
+  {
+   "id": "SH050",
+   "from": "L03",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Promise 1: a rumour empties the beach (stampede).",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.6
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.6
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.6
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.6
+     }
+    },
+    {
+     "name": "fg",
+     "env": "beach.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.6
+     }
+    },
+    {
+     "name": "stampede",
+     "draw": "stampede",
+     "depth": 14,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "track_left",
+    "handheld": 0.45,
+    "amount": 0.2,
+    "target": "stampede"
+   },
+   "fstop": 5.6,
+   "transition_in": {
+    "type": "whip",
+    "motivation": "rapid flash-forward"
+   }
   },
   {
    "id": "SH060",
+   "from": "L04",
+   "type": "stage",
+   "size": "MACRO",
+   "purpose": "Promise 2: hatchlings crawl toward the city.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "hookTurtles",
+     "draw": "hookTurtles",
+     "depth": 9,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "track_left",
+    "handheld": 0.2,
+    "amount": 0.16
+   },
+   "fstop": 1.8,
+   "focus": [
+    {
+     "t": 0,
+     "layer": "hookTurtles"
+    }
+   ]
+  },
+  {
+   "id": "SH070",
+   "from": "L05",
+   "type": "stage",
+   "size": "CU",
+   "purpose": "Promise 3: a little girl with a question nobody can answer.",
+   "layers": [
+    {
+     "name": "room",
+     "env": "home.room",
+     "depth": 9,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.0,
+       "lamps": 1
+      },
+      "tv": false
+     }
+    },
+    {
+     "name": "hookKid",
+     "draw": "hookKid",
+     "depth": 7,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "dolly_in",
+    "handheld": 0.06,
+    "amount": 0.2
+   },
+   "lights": "studio",
+   "fstop": 2,
+   "focus": [
+    {
+     "t": 0,
+     "layer": "hookKid"
+    }
+   ]
+  },
+  {
+   "id": "SH080",
    "from": "M1",
    "type": "card",
    "size": "CARD",
-   "purpose": "Title: the question.",
+   "purpose": "Title.",
    "development": "Title card",
    "card": {
     "comp": "TitleCard",

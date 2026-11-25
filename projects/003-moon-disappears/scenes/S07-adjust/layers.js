@@ -15,3 +15,6 @@ const LAYERS = {
   hale: c => place(960, 1100, 1.6, HALE({ t: c.t, ...PF({ set: HALE_POSES, pose: [[0, 'idle'], [0.4, 'wave'], [2.2, 'idle']], expr: [[0, 'smug'], [2.6, 'shocked']], look: [[0, [0, 0]], [2.6, [-1, 0]], [3.4, [1, 0]]], take: 2.6 }, c.t, 4), marker: false })),
   trend: c => `<rect x="0" y="0" width="1920" height="1080" fill="#0A0920"/>` + phoneFrame(960, 560, 1.15 - c.lt * 0.01, trendScreen(c.lt)),
 };
+/* v3 */
+LAYERS.halePan = c => place(960, 1100, 1.6, HALE({ t: c.t, pose: { head: [14, 4, 8], L: [[-52, -190], [-74, -146], [-44, -118], 'hip', 160, 'back'], R: [[54, -184], [92, -230], [96, -300], 'fist', -90], legs: 'bent' },
+  ...PF({ expr: [[0, 'smug'], [2.2, 'shocked']], look: [[0, [0, 0]], [2.2, [-1, 0]], [2.9, [1, 0]]], take: 2.2 }, c.t, 4), marker: false })) + place(960, 1100, 1.6 * 1.15, `<g transform="translate(96,-300)">${PAN}</g>`);

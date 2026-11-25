@@ -1,7 +1,7 @@
 {
  "id": "S08",
- "title": "Day 29: no new month",
- "purpose": "Day 29: no new month",
+ "title": "Day 29: nothing to find",
+ "purpose": "Day 29: nothing to find",
  "lights": "dusk",
  "atmos": {
   "haze": 0.003
@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L51",
+   "from": "L47",
    "type": "stage",
    "size": "FS",
-   "purpose": "Establish Mr. Idris climbing to his rooftop at sunset, as every month.",
+   "purpose": "Mr. Idris climbs to his roof at sunset.",
    "layers": [
     {
      "name": "sky",
@@ -75,8 +75,8 @@
    ],
    "camera": {
     "move": "crane_up",
-    "amount": 0.1,
     "handheld": 0.08,
+    "amount": 0.18,
     "target": "idrisClimb"
    },
    "transition_in": {
@@ -84,15 +84,15 @@
     "motivation": "a month passes"
    },
    "fstop": 5.6,
-   "development": "Day 29: the rooftop at sunset",
-   "board": "L51@8"
+   "development": "Day 29",
+   "board": "L47@8"
   },
   {
    "id": "SH020",
-   "from": "L52",
+   "from": "L47@13",
    "type": "stage",
    "size": "MCU",
-   "purpose": "React: he shades his eyes and scans the western sky for the crescent.",
+   "purpose": "He shades his eyes and scans for the crescent.",
    "layers": [
     {
      "name": "sky",
@@ -131,9 +131,9 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.1,
-    "handheld": 0.1
+    "move": "dolly_in",
+    "handheld": 0.1,
+    "amount": 0.18
    },
    "fstop": 2.8,
    "focus": [
@@ -145,10 +145,10 @@
   },
   {
    "id": "SH030",
-   "from": "L53",
+   "from": "L48",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Connect: across the city, people on rooftops looking for it too.",
+   "purpose": "Across the city, rooftops of people looking too.",
    "layers": [
     {
      "name": "sky",
@@ -202,18 +202,18 @@
    ],
    "camera": {
     "move": "pull_out",
-    "amount": 0.12,
     "handheld": 0.06,
+    "amount": 0.2,
     "target": "roofWatchers"
    },
    "fstop": 8
   },
   {
    "id": "SH040",
-   "from": "L531",
+   "from": "L49",
    "type": "flat",
    "size": "INSERT",
-   "purpose": "Inform: four festivals set by the Moon, each lighting in turn.",
+   "purpose": "Four festivals set by the Moon.",
    "layers": [
     {
      "name": "cal",
@@ -225,10 +225,10 @@
   },
   {
    "id": "SH050",
-   "from": "L54",
+   "from": "L50",
    "type": "stage",
-   "size": "WS",
-   "purpose": "Breathe: the empty sunset sky.",
+   "size": "OTS",
+   "purpose": "Over his shoulder: the empty sunset sky.",
    "layers": [
     {
      "name": "sky",
@@ -243,26 +243,39 @@
        "stars": 0.15
       }
      }
+    },
+    {
+     "name": "mid",
+     "env": "rooftop.mid",
+     "depth": 12,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    },
+    {
+     "name": "idrisBack",
+     "draw": "idrisBack",
+     "depth": 6,
+     "lit": 0.25,
+     "update": "full"
     }
    ],
    "camera": {
-    "move": "static",
-    "handheld": 0.04,
-    "target": "sky"
+    "move": "push_in",
+    "handheld": 0.05,
+    "amount": 0.12
    },
-   "fstop": 8
-  },
-  {
-   "id": "SH060",
-   "from": "L55",
-   "type": "flat",
-   "size": "INSERT",
-   "purpose": "Inform: MOON → MONTH.",
-   "layers": [
+   "fstop": 4,
+   "focus": [
     {
-     "name": "month",
-     "draw": "month",
-     "screen": true
+     "t": 0,
+     "layer": "mid"
     }
    ]
   }

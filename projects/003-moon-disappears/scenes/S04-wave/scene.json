@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L23",
+   "from": "L25",
    "type": "flat",
    "size": "INSERT",
-   "purpose": "Inform: the messages start piling up.",
+   "purpose": "The messages pile up.",
    "layers": [
     {
      "name": "chat",
@@ -50,10 +50,10 @@
   },
   {
    "id": "SH020",
-   "from": "L24",
+   "from": "L26",
    "type": "flat",
    "size": "ECU",
-   "purpose": "Emphasise: the rumour: TSUNAMI COMING.",
+   "purpose": "The rumour: TSUNAMI COMING.",
    "layers": [
     {
      "name": "alert",
@@ -71,10 +71,10 @@
   },
   {
    "id": "SH030",
-   "from": "L25",
+   "from": "L27",
    "type": "stage",
    "size": "WS",
-   "purpose": "Inform: the beach empties, people run with their torches.",
+   "purpose": "Stampede off the beach.",
    "layers": [
     {
      "name": "sky",
@@ -171,26 +171,121 @@
    ],
    "camera": {
     "move": "track_left",
-    "amount": 0.14,
-    "handheld": 0.35,
+    "handheld": 0.45,
+    "amount": 0.24,
     "target": "runners"
    },
    "fstop": 5.6,
-   "development": "Panic on the beach",
+   "transition_in": {
+    "type": "whip",
+    "motivation": "panic"
+   },
    "sfx": [
     [
      0,
      "crowd",
      0.5
     ]
-   ]
+   ],
+   "development": "Panic"
   },
   {
    "id": "SH040",
-   "from": "L26",
+   "from": "L27@3",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "New angle: runners charge straight at the camera.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.6
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.6
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.6
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.6
+     }
+    },
+    {
+     "name": "toCam",
+     "draw": "toCam",
+     "depth": 10,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "pull_out",
+    "handheld": 0.5,
+    "amount": 0.2,
+    "target": "toCam"
+   },
+   "fstop": 4
+  },
+  {
+   "id": "SH050",
+   "from": "L28",
    "type": "stage",
    "size": "FS",
-   "purpose": "React: Tomas does not run. He stands at the water and watches.",
+   "purpose": "Reveal: the beach is empty except for Tomas.",
    "layers": [
     {
      "name": "sky",
@@ -278,33 +373,28 @@
      }
     },
     {
-     "name": "tomasStand",
-     "draw": "tomasStand",
+     "name": "tomasAlone",
+     "draw": "tomasAlone",
      "depth": 14,
      "lit": 0.45,
      "update": "full"
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.1,
-    "handheld": 0.1
+    "move": "pull_out",
+    "handheld": 0.08,
+    "amount": 0.24,
+    "target": "tomasAlone"
    },
-   "focus": [
-    {
-     "t": 0,
-     "layer": "tomasStand"
-    }
-   ],
-   "fstop": 4,
-   "board": "L26@8"
+   "fstop": 5.6,
+   "reveal": "pull out to the empty beach"
   },
   {
-   "id": "SH050",
-   "from": "L27",
+   "id": "SH060",
+   "from": "L29",
    "type": "stage",
    "size": "CU",
-   "purpose": "Open the question: here is the strange part (Tomas narrows his eyes).",
+   "purpose": "He knows something they don't.",
    "layers": [
     {
      "name": "sky",
@@ -367,8 +457,8 @@
    ],
    "camera": {
     "move": "dolly_in",
-    "amount": 0.1,
-    "handheld": 0.08
+    "handheld": 0.06,
+    "amount": 0.2
    },
    "focus": [
     {
@@ -379,113 +469,11 @@
    "fstop": 2
   },
   {
-   "id": "SH060",
-   "from": "L28",
-   "type": "stage",
-   "size": "WS",
-   "purpose": "Answer (myth bust): no wave comes; the sea just laps.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "beach.sky",
-     "depth": 90,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.5
-     }
-    },
-    {
-     "name": "far",
-     "env": "beach.far",
-     "depth": 45,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.5
-     }
-    },
-    {
-     "name": "sea",
-     "env": "beach.sea",
-     "depth": 26,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.5
-     }
-    },
-    {
-     "name": "sand",
-     "env": "beach.sand",
-     "depth": 14,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.5
-     }
-    },
-    {
-     "name": "fg",
-     "env": "beach.fg",
-     "depth": 5,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.5
-     }
-    }
-   ],
-   "camera": {
-    "move": "static",
-    "handheld": 0.05,
-    "target": "sand"
-   },
-   "fstop": 8,
-   "development": "The calm sea",
-   "reveal": "the empty, calm water"
-  },
-  {
    "id": "SH070",
-   "from": "L29",
+   "from": "L30",
    "type": "flat",
    "size": "DIAGRAM",
-   "purpose": "Inform: the Moon pulled the ocean into a bulge; take it away and the ocean relaxes.",
+   "purpose": "Inform: the bulge relaxes when the Moon goes.",
    "layers": [
     {
      "name": "tide",
@@ -497,10 +485,24 @@
   },
   {
    "id": "SH080",
-   "from": "L30",
+   "from": "L31",
+   "type": "flat",
+   "size": "INSERT",
+   "purpose": "Payoff: no wave, just water sighing down the post.",
+   "layers": [
+    {
+     "name": "washFeet",
+     "draw": "washFeet",
+     "screen": true
+    }
+   ]
+  },
+  {
+   "id": "SH090",
+   "from": "L32",
    "type": "flat",
    "size": "DIAGRAM",
-   "purpose": "Inform: the Moon pulls about twice as hard as the Sun.",
+   "purpose": "Inform: Moon ≈ 2× Sun.",
    "layers": [
     {
      "name": "pull",
@@ -510,124 +512,11 @@
    ]
   },
   {
-   "id": "SH090",
-   "from": "L31",
-   "type": "stage",
-   "size": "WS",
-   "purpose": "Cut back to the human: Tomas watching the small tide lap at his feet.",
-   "layers": [
-    {
-     "name": "sky",
-     "env": "beach.sky",
-     "depth": 90,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.3,
-      "jetty": true
-     }
-    },
-    {
-     "name": "far",
-     "env": "beach.far",
-     "depth": 45,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.3,
-      "jetty": true
-     }
-    },
-    {
-     "name": "sea",
-     "env": "beach.sea",
-     "depth": 26,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.3,
-      "jetty": true
-     }
-    },
-    {
-     "name": "sand",
-     "env": "beach.sand",
-     "depth": 14,
-     "update": "slow",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.3,
-      "jetty": true
-     }
-    },
-    {
-     "name": "fg",
-     "env": "beach.fg",
-     "depth": 5,
-     "update": "static",
-     "lit": 0,
-     "opts": {
-      "ls": {
-       "light": 0.02,
-       "lamps": 0.6,
-       "moon": 0,
-       "stars": 1,
-       "milky": 0.5
-      },
-      "tide": 0.3,
-      "jetty": true
-     }
-    },
-    {
-     "name": "tomasWatch",
-     "draw": "tomasWatch",
-     "depth": 14,
-     "lit": 0.45,
-     "update": "full"
-    }
-   ],
-   "camera": {
-    "move": "track_right",
-    "amount": 0.06,
-    "handheld": 0.1,
-    "target": "tomasWatch"
-   },
-   "fstop": 5.6
-  },
-  {
    "id": "SH100",
-   "from": "L31@11",
+   "from": "L32@12",
    "type": "flat",
    "size": "DIAGRAM",
-   "purpose": "Inform: on most coasts the tide shrinks to less than half.",
+   "purpose": "Inform: the tide shrinks to less than half.",
    "layers": [
     {
      "name": "gauge",

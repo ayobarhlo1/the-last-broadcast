@@ -7,3 +7,5 @@ const LAYERS = {
   cal: c => calendarSymbols(c.lt, [0.05, 0.05 + 1 * (c.d / 4.4), 0.05 + 2 * (c.d / 4.4), 0.05 + 3 * (c.d / 4.4)]),
   month: c => moonMonth(c.lt, Math.max(0.6, c.w('L55', 5) - 0.6)),
 };
+/* v3 */
+LAYERS.idrisBack = c => place(1100, 1250, 2.3, IDRIS({ t: c.t, pose: PF_shade('HALE'), expression: 'sad', look: [0, -0.6] }), true);

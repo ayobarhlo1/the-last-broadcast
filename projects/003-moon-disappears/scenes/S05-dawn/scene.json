@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L32",
+   "from": "L33",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Establish relief: the Sun comes up over the bay, as it always does.",
+   "purpose": "Relief: sunrise over the bay.",
    "layers": [
     {
      "name": "sky",
@@ -121,8 +121,8 @@
    ],
    "camera": {
     "move": "crane_up",
-    "amount": 0.12,
     "handheld": 0.06,
+    "amount": 0.2,
     "target": "sand"
    },
    "transition_in": {
@@ -130,7 +130,7 @@
     "motivation": "night to morning"
    },
    "fstop": 8,
-   "development": "Dawn: the first sunrise without a Moon",
+   "development": "Dawn",
    "sfx": [
     [
      0,
@@ -141,10 +141,10 @@
   },
   {
    "id": "SH020",
-   "from": "L33",
+   "from": "L34",
    "type": "stage",
    "size": "FS",
-   "purpose": "Inform: Tomas pushes his boat out at the usual time, toward water that is further away.",
+   "purpose": "Tomas drags his boat to a waterline further away.",
    "layers": [
     {
      "name": "sky",
@@ -246,19 +246,18 @@
    ],
    "camera": {
     "move": "track_left",
-    "amount": 0.1,
     "handheld": 0.12,
+    "amount": 0.18,
     "target": "tomasPush"
    },
-   "fstop": 5.6,
-   "board": "L33@6"
+   "fstop": 5.6
   },
   {
    "id": "SH030",
-   "from": "L34",
+   "from": "L35",
    "type": "stage",
    "size": "INSERT",
-   "purpose": "Emphasise: last night's high-tide line drying in the sun, the sea far below it.",
+   "purpose": "Last night's high-tide line drying in the sun.",
    "layers": [
     {
      "name": "sky",
@@ -338,20 +337,20 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.12,
+    "move": "dolly_in",
     "handheld": 0.08,
+    "amount": 0.22,
     "target": "sand"
    },
    "fstop": 8,
-   "development": "The dry tide line"
+   "development": "Dry tide line"
   },
   {
    "id": "SH040",
-   "from": "L35",
+   "from": "L35@9",
    "type": "stage",
    "size": "WS",
-   "purpose": "Breathe: a flat, barely moving sea; Tomas a speck in his boat.",
+   "purpose": "Breathe: a flat sea, Tomas a speck in his boat.",
    "layers": [
     {
      "name": "sky",
@@ -457,8 +456,9 @@
     }
    ],
    "camera": {
-    "move": "static",
+    "move": "pull_out",
     "handheld": 0.04,
+    "amount": 0.12,
     "target": "tomasBoat"
    },
    "fstop": 8

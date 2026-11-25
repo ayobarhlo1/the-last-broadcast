@@ -1,91 +1,98 @@
 # Shot list — What If the Moon Disappeared Tonight?
 
-85 shots · 07:37.22 · 30 fps · 1920×1080 · voiced lines 0/80
+92 shots · 06:18.24 · 30 fps · 1920×1080 · voiced lines 0/68
 
 | # | TC in | Dur | Scene/Shot | Size | Camera | Purpose | Development / reveal | Transition in |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 00:00.12 | 7.6s | S01_SH010 | EWS | crane_down | Establish the hook: a dark beach three nights from now, a nest of hatchlings, the city glowing on the left. | Cold open: night 3 on the beach under the Milky Way | cut |
-| 2 | 00:07.29 | 4.4s | S01_SH020 | MACRO | track_left | Emphasise: one hatchling crawling away from the sea, toward the city lights. |  | cut |
-| 3 | 00:12.13 | 4.0s | S01_SH030 | CU | push_in | React: the hatchling, small and lost, city bokeh behind it. |  | cut |
-| 4 | 00:16.13 | 4.2s | S01_SH040 | WS | push_in | Connect: rewind to tonight, the full Moon over the seafront, people strolling, nobody knows. | Tonight: the full Moon over the city | dissolve (time jumps back from night 3 to tonight) |
-| 5 | 00:20.20 | 3.9s | S01_SH050 | ECU | dolly_in | Emphasise: the full Moon itself, the subject of the film, held before the title. |  | cut |
-| 6 | 00:24.17 | 4.0s | S01_SH060 | CARD | TitleCard | Title: the question. | Title card | dip (title break after the hook) |
-| 7 | 00:28.17 | 6.3s | S02_SH010 | EWS | crane_down | Establish the city by the sea under a full Moon; the observer drifts down into it. | 8:52 PM: the seafront, moonlit | dip (out of the title into the story) |
-| 8 | 00:34.27 | 8.4s | S02_SH020 | WS | track_right | Inform: a power cut has knocked out half the street; the Moon lights it. People carry on. | The downtown street in a power cut | cut |
-| 9 | 00:43.11 | 7.5s | S02_SH030 | MS | push_in | Establish Rosa at work: frying fritters by moonlight at her seafront stall. | Rosa and her stall | cut |
-| 10 | 00:50.25 | 5.6s | S02_SH040 | FS | track_left | Comedy beat: her daughter sneaks away from homework behind her back. | Rosa's daughter | cut |
-| 11 | 00:56.11 | 5.3s | S02_SH050 | WS | push_in | Establish Tomas, an old fisherman on his jetty, reading the water. | Tomas and the jetty | cut |
-| 12 | 01:01.22 | 3.2s | S02_SH060 | MCU | push_in | React: Tomas checks his old watch and nods, the tide is high, right on time. |  | cut |
-| 13 | 01:04.27 | 7.1s | S02_SH070 | FS | track_right | Establish Maya and the turtle patrol walking the sand with red torches. | Maya and the turtle patrol | cut |
-| 14 | 01:11.30 | 7.5s | S02_SH080 | MS | push_in + rack focus | Reveal: in the crowd at a downtown bus stop, scrolling a phone… is you. | YOU / rack focus from the crowd to YOU | cut |
-| 15 | 01:19.16 | 5.0s | S02_SH090 | EWS | pull_out | Pay off the setup: millions of people, nobody looks up; pull out over the whole seafront. |  | cut |
-| 16 | 01:24.17 | 7.8s | S02_SH100 | CU | crane_up | Breathe: the Moon above bowed heads and glowing phones; it has always been there. |  | cut |
-| 17 | 01:32.10 | 2.3s | S03_SH010 | INSERT | card | Emphasise the moment: a phone clock flips from 8:59 to 9:00. | 9:00 PM | cut |
-| 18 | 01:34.19 | 5.2s | S03_SH020 | WS | static | Reveal the event: the Moon over the skyline simply goes out on "gone". No flash, no sound. | The Moon vanishes | cut |
-| 19 | 01:39.26 | 2.9s | S03_SH030 | EWS | pull_out | React (the city): the silver light drains out of the seafront. | New light state: moonless dark | cut |
-| 20 | 01:42.23 | 6.7s | S03_SH040 | WS | push_in | React (people): on the dark street, everyone stops and looks around. |  | cut |
-| 21 | 01:49.15 | 7.4s | S03_SH050 | DIAGRAM | card | Inform: full Moon ≈ 0.25 lux vs starlight ≈ 0.002 lux. | Brightness diagram | cut |
-| 22 | 01:56.29 | 4.9s | S03_SH060 | CU | push_in | React: Rosa squints at her pan, lit only by the blue gas flame. |  | cut |
-| 23 | 02:01.27 | 5.7s | S03_SH070 | WS | pull_out | Reveal: at the bus stop a hundred phone torches click on, one after another. |  | cut |
-| 24 | 02:07.19 | 3.3s | S03_SH080 | CU | push_in | React: and you finally look up. |  | cut |
-| 25 | 02:10.28 | 3.6s | S04_SH010 | INSERT | card | Inform: the messages start piling up. | The group chat | cut |
-| 26 | 02:14.17 | 4.5s | S04_SH020 | ECU | card | Emphasise: the rumour: TSUNAMI COMING. |  | cut |
-| 27 | 02:19.02 | 2.8s | S04_SH030 | WS | track_left | Inform: the beach empties, people run with their torches. | Panic on the beach | cut |
-| 28 | 02:21.26 | 7.5s | S04_SH040 | FS | push_in | React: Tomas does not run. He stands at the water and watches. |  | cut |
-| 29 | 02:29.11 | 2.9s | S04_SH050 | CU | dolly_in | Open the question: here is the strange part (Tomas narrows his eyes). |  | cut |
-| 30 | 02:32.08 | 3.2s | S04_SH060 | WS | static | Answer (myth bust): no wave comes; the sea just laps. | The calm sea / the empty, calm water | cut |
-| 31 | 02:35.16 | 9.0s | S04_SH070 | DIAGRAM | card | Inform: the Moon pulled the ocean into a bulge; take it away and the ocean relaxes. | Tide diagram | cut |
-| 32 | 02:44.17 | 5.2s | S04_SH080 | DIAGRAM | card | Inform: the Moon pulls about twice as hard as the Sun. |  | cut |
-| 33 | 02:49.22 | 5.1s | S04_SH090 | WS | track_right | Cut back to the human: Tomas watching the small tide lap at his feet. |  | cut |
-| 34 | 02:54.23 | 4.7s | S04_SH100 | DIAGRAM | card | Inform: on most coasts the tide shrinks to less than half. |  | cut |
-| 35 | 02:59.14 | 5.5s | S05_SH010 | EWS | crane_up | Establish relief: the Sun comes up over the bay, as it always does. | Dawn: the first sunrise without a Moon | dip (night to morning) |
-| 36 | 03:05.00 | 9.5s | S05_SH020 | FS | track_left | Inform: Tomas pushes his boat out at the usual time, toward water that is further away. |  | cut |
-| 37 | 03:14.14 | 7.6s | S05_SH030 | INSERT | push_in | Emphasise: last night's high-tide line drying in the sun, the sea far below it. | The dry tide line | cut |
-| 38 | 03:22.02 | 7.4s | S05_SH040 | WS | static | Breathe: a flat, barely moving sea; Tomas a speck in his boat. |  | cut |
-| 39 | 03:29.13 | 4.4s | S06_SH010 | MACRO | push_in | Establish: a nest hatches in the dark sand. | The nest hatches | dip (jump to night three) |
-| 40 | 03:33.25 | 6.9s | S06_SH020 | WS | crane_up | Inform: for millions of years hatchlings crawled toward the brightest horizon, the moonlit sea. | Memory: the moonlit way to the sea | dissolve (memory: how it always was) |
-| 41 | 03:40.22 | 4.1s | S06_SH030 | CU | push_in | Emphasise: moonlight on the water, the path they followed. |  | cut |
-| 42 | 03:44.25 | 3.7s | S06_SH040 | WS | pull_out | Reveal: tonight the sea is black; the brightest thing is the city. | the glowing city on the horizon | dissolve (back from memory to tonight) |
-| 43 | 03:48.17 | 2.7s | S06_SH050 | CU | track_left | React: the hatchlings turn around and crawl toward the city. |  | cut |
-| 44 | 03:51.08 | 5.0s | S06_SH060 | FS | track_right | Pay off Maya: she runs in and scoops them into a bucket. |  | cut |
-| 45 | 03:56.07 | 3.3s | S06_SH070 | WS | track_right | Pay off: she carries them to the waves; one slips into the water. |  | cut |
-| 46 | 03:59.15 | 7.3s | S06_SH080 | EWS | card | Connect: all over the world, the night side of the planet. | The whole planet | cut |
-| 47 | 04:06.24 | 3.0s | S06_SH090 | WS | track_right | Inform: corals that spawn after a full Moon, waiting. | The reef | cut |
-| 48 | 04:09.23 | 2.8s | S06_SH100 | CU | push_in | Inform: a beetle that steers by moonlight, lost on a dune. |  | cut |
-| 49 | 04:12.18 | 4.1s | S06_SH110 | EWS | pull_out | Breathe: Maya alone at the black water with her empty bucket. |  | cut |
-| 50 | 04:16.21 | 4.9s | S07_SH010 | EWS | crane_down | Establish the comic release: a bright, busy seafront a week later. | Week 1: daylight, life goes on | dip (a week passes) |
-| 51 | 04:21.17 | 1.6s | S07_SH020 | MS | push_in | React: Rosa, adjusted, serving a happy customer. |  | cut |
-| 52 | 04:23.05 | 4.6s | S07_SH030 | MS | track_left | Inform: at night, her new rechargeable lamp lights the stall; there is a queue. | Rosa's lamp | cut |
-| 53 | 04:27.23 | 4.9s | S07_SH040 | WS | pull_out | Comedy: her daughter has hung a ring light in the old fig tree: the new Moon, one dollar. | The ring-light Moon | cut |
-| 54 | 04:32.22 | 5.6s | S07_SH050 | CU | push_in | Pay off the gag: she takes the dollar, very pleased with herself. |  | cut |
-| 55 | 04:38.10 | 5.0s | S07_SH060 | MS | push_in | Comedy: Mr. Hale insists he was never afraid of werewolves, then glances over his shoulder. |  | cut |
-| 56 | 04:43.10 | 4.7s | S07_SH070 | INSERT | card | Inform: #BringBackTheMoon trending for a week. |  | cut |
-| 57 | 04:48.01 | 8.4s | S08_SH010 | FS | crane_up | Establish Mr. Idris climbing to his rooftop at sunset, as every month. | Day 29: the rooftop at sunset | dip (a month passes) |
-| 58 | 04:56.12 | 5.2s | S08_SH020 | MCU | push_in | React: he shades his eyes and scans the western sky for the crescent. |  | cut |
-| 59 | 05:01.17 | 8.4s | S08_SH030 | EWS | pull_out | Connect: across the city, people on rooftops looking for it too. |  | cut |
-| 60 | 05:09.28 | 4.1s | S08_SH040 | INSERT | card | Inform: four festivals set by the Moon, each lighting in turn. | The festivals | cut |
-| 61 | 05:13.29 | 3.0s | S08_SH050 | WS | static | Breathe: the empty sunset sky. |  | cut |
-| 62 | 05:17.01 | 7.6s | S08_SH060 | INSERT | card | Inform: MOON → MONTH. |  | cut |
-| 63 | 05:24.17 | 1.8s | S09_SH010 | EWS | card | Time passes: the city cycles through days and nights, no Moon in any of them. | Years later | dissolve (years pass) |
-| 64 | 05:26.11 | 7.5s | S09_SH020 | WS | push_in | Establish: Rosa's mother gathers the children around the lamp, the way she always has. | Grandma and the children | cut |
-| 65 | 05:33.26 | 6.4s | S09_SH030 | MS | track_left | Inform/emotion: the story of the rabbit on the Moon, as a hand shadow on the wall. |  | cut |
-| 66 | 05:40.08 | 4.8s | S09_SH040 | MS | push_in | Turn: the youngest, born after that night, raises a hand. |  | cut |
-| 67 | 05:45.01 | 3.6s | S09_SH050 | CU | dolly_in | The question: "Grandma… what's a Moon?" |  | cut |
-| 68 | 05:48.17 | 5.0s | S09_SH060 | CU | push_in | React: Grandma has no answer; a sad smile. The emotional heart of the film. |  | cut |
-| 69 | 05:53.19 | 6.1s | S10_SH010 | EWS | card | Establish the long view: Earth alone in space, a dotted ring where the Moon was. | Earth alone | dip (the long clock begins) |
-| 70 | 05:59.21 | 6.1s | S10_SH020 | DIAGRAM | card | Inform: the Moon has been braking our spin. |  | cut |
-| 71 | 06:05.24 | 6.9s | S10_SH030 | DIAGRAM | card | Inform: each day ~1.8 ms longer per century. |  | cut |
-| 72 | 06:12.22 | 6.6s | S10_SH040 | DIAGRAM | card | Myth bust: days do not get shorter; they stop growing. | Myth bust 2 | cut |
-| 73 | 06:19.10 | 3.6s | S10_SH050 | EWS | card | Open: the biggest change is the slowest (push toward Earth). |  | cut |
-| 74 | 06:22.28 | 9.5s | S10_SH060 | DIAGRAM | card | Inform: the tilt (23.4°) gives us seasons; the Moon holds it steady. | Tilt diagram | cut |
-| 75 | 06:32.14 | 3.7s | S10_SH070 | DIAGRAM | card | Reveal: alone, the axis drifts. |  | cut |
-| 76 | 06:36.06 | 7.5s | S10_SH080 | WS | track_right | Cut back to people: a park where the seasons could change. | Back to people: the park | cut |
-| 77 | 06:43.22 | 5.9s | S10_SH090 | WS | pull_out | Emphasise: monsoon, winter, harvest, rewritten (weather sweeps through the park). | The seasons shift | cut |
-| 78 | 06:49.19 | 6.0s | S11_SH010 | WS | push_in | Establish the finale: tonight, Maya on the beach holding the last turtle. | The finale on the beach | dip (back to tonight for the ending) |
-| 79 | 06:55.20 | 5.8s | S11_SH020 | FS | track_right | Pay off: she switches on a red torch and walks the turtle to the water. |  | cut |
-| 80 | 07:01.15 | 6.8s | S11_SH030 | EWS | crane_up | Reveal: crane up to the Milky Way blazing over the dark city. | The Milky Way / crane up into the sky | cut |
-| 81 | 07:08.09 | 4.1s | S11_SH040 | CU | push_in | React: Maya looks up at the sky, the red torch glow on her face. |  | cut |
-| 82 | 07:12.12 | 3.8s | S11_SH050 | EWS | pull_out | Breathe: one tiny figure under all those stars. |  | cut |
-| 83 | 07:16.06 | 2.9s | S11_SH060 | EWS | card | Pay off the film: pull back to Earth alone in space: everything else. | Final image: Earth alone | cut |
-| 84 | 07:19.03 | 7.2s | S11_SH070 | EWS | card | Ask the viewer: what would you miss most? |  | dissolve (from the final image to the question) |
-| 85 | 07:26.07 | 11.5s | S11_SH080 | EWS | card | End screen: the companion film (the Sun) and subscribe; clean space for YouTube end-screen elements. | End screen | cut |
+| 1 | 00:00.12 | 4.8s | S01_SH010 | ECU | dolly_in | Hook: the full Moon fills the frame and vanishes on "vanish". | The Moon vanishes | cut |
+| 2 | 00:05.06 | 1.9s | S01_SH020 | MS | orbit_right | React: a rooftop party freezes, faces up at the empty sky. | Flash-forward montage | whip (energy: the world reacts) |
+| 3 | 00:07.01 | 1.9s | S01_SH030 | WS | push_in | React: on the avenue, drivers out of their cars, staring up. |  | cut |
+| 4 | 00:08.27 | 1.3s | S01_SH040 | EWS | card | Emphasise "forever": Earth alone, a dotted ring where the Moon was. |  | cut |
+| 5 | 00:10.06 | 5.1s | S01_SH050 | WS | track_left | Promise 1: a rumour empties the beach (stampede). |  | whip (rapid flash-forward) |
+| 6 | 00:15.10 | 4.3s | S01_SH060 | MACRO | track_left | Promise 2: hatchlings crawl toward the city. |  | cut |
+| 7 | 00:19.20 | 6.7s | S01_SH070 | CU | dolly_in | Promise 3: a little girl with a question nobody can answer. |  | cut |
+| 8 | 00:26.12 | 2.5s | S01_SH080 | CARD | TitleCard | Title. | Title card | dip (title break after the hook) |
+| 9 | 00:28.27 | 5.8s | S02_SH010 | EWS | crane_down | Establish: the city by the sea under the full Moon; the observer cranes down into it. | 8:52 PM | dip (out of the title) |
+| 10 | 00:34.23 | 7.6s | S02_SH020 | WS | track_right | Inform: a power cut; the Moon lights the avenue. | The avenue | cut |
+| 11 | 00:42.11 | 3.8s | S02_SH030 | MS | dolly_in | Establish Rosa frying fritters by moonlight. | Rosa | cut |
+| 12 | 00:46.04 | 2.6s | S02_SH040 | FS | track_left | Comedy: her daughter sneaks away behind her back. |  | cut |
+| 13 | 00:48.23 | 2.8s | S02_SH050 | CU | push_in | Punchline: she is not doing homework (gaming, grinning). |  | cut |
+| 14 | 00:51.18 | 3.3s | S02_SH060 | OTS | push_in | New angle: over Tomas's shoulder to the moonlit sea and his jetty. | Tomas and the jetty | cut |
+| 15 | 00:54.28 | 1.4s | S02_SH070 | INSERT | card | Inform: the tide post, water high, right on time. | Tide post | cut |
+| 16 | 00:56.09 | 4.2s | S02_SH080 | MCU | dolly_in | React: Tomas, proud: forty years, never late. |  | cut |
+| 17 | 01:00.16 | 5.1s | S02_SH090 | FS | track_right | Establish Maya's turtle patrol sweeping the sand. | Maya | cut |
+| 18 | 01:05.20 | 4.7s | S02_SH100 | WS | crane_down | New location: a rooftop birthday party dancing toward cake. | The rooftop party | cut |
+| 19 | 01:10.12 | 5.5s | S02_SH110 | MS | dolly_in + rack focus | Reveal: at the bus stop, scrolling a phone… is you. | YOU / rack focus to YOU | cut |
+| 20 | 01:15.27 | 2.3s | S02_SH120 | CU | crane_up | Nobody looks up: the Moon above bowed heads and glowing phones. |  | cut |
+| 21 | 01:18.06 | 6.3s | S02_SH130 | EWS | card | Scale: from space, the Moon circling Earth as it has for 4.5 billion years. | Earth and Moon from space | cut |
+| 22 | 01:24.15 | 1.8s | S03_SH010 | INSERT | card | Countdown: the phone clock at 8:59. |  | cut |
+| 23 | 01:26.09 | 1.7s | S03_SH020 | ECU | push_in | Hold on the Moon for the last time. |  | cut |
+| 24 | 01:28.00 | 2.2s | S03_SH030 | EWS | card | From space, the last seconds: Earth and its Moon. | From space | cut |
+| 25 | 01:30.06 | 2.8s | S03_SH040 | WS | static | The event: the Moon over the skyline goes out on "gone". | The Moon vanishes | cut |
+| 26 | 01:33.01 | 3.9s | S03_SH050 | MS | orbit_left | React: the birthday song stops mid-word; everyone freezes. |  | cut |
+| 27 | 01:36.30 | 5.2s | S03_SH060 | WS | dolly_in | React: a hundred brake lights flare at once. | Brake lights | cut |
+| 28 | 01:42.07 | 2.5s | S03_SH070 | EWS | pull_out | The city goes dark: the silver drains from the seafront. |  | cut |
+| 29 | 01:44.21 | 5.1s | S03_SH080 | WS | push_in | People on the dark street stop and look around. |  | cut |
+| 30 | 01:49.23 | 5.8s | S03_SH090 | DIAGRAM | card | Inform: a full Moon is ~100× brighter than starlight. | Brightness | cut |
+| 31 | 01:55.17 | 2.3s | S03_SH100 | CU | dolly_in | Rosa squints at her pan in the dark. |  | cut |
+| 32 | 01:57.27 | 5.3s | S03_SH110 | WS | pull_out | Phone torches click on at the bus stop, one by one. |  | cut |
+| 33 | 02:03.06 | 3.2s | S03_SH120 | CU | dolly_in | And you finally look up. |  | cut |
+| 34 | 02:06.12 | 3.1s | S04_SH010 | INSERT | card | The messages pile up. | The group chat | cut |
+| 35 | 02:09.17 | 4.3s | S04_SH020 | ECU | card | The rumour: TSUNAMI COMING. |  | cut |
+| 36 | 02:13.25 | 1.5s | S04_SH030 | WS | track_left | Stampede off the beach. | Panic | whip (panic) |
+| 37 | 02:15.11 | 1.7s | S04_SH040 | WS | pull_out | New angle: runners charge straight at the camera. |  | cut |
+| 38 | 02:17.03 | 2.0s | S04_SH050 | FS | pull_out | Reveal: the beach is empty except for Tomas. | pull out to the empty beach | cut |
+| 39 | 02:19.03 | 5.3s | S04_SH060 | CU | dolly_in | He knows something they don't. |  | cut |
+| 40 | 02:24.13 | 8.1s | S04_SH070 | DIAGRAM | card | Inform: the bulge relaxes when the Moon goes. | Tide diagram | cut |
+| 41 | 02:32.17 | 4.9s | S04_SH080 | INSERT | card | Payoff: no wave, just water sighing down the post. |  | cut |
+| 42 | 02:37.14 | 5.1s | S04_SH090 | DIAGRAM | card | Inform: Moon ≈ 2× Sun. |  | cut |
+| 43 | 02:42.17 | 5.9s | S04_SH100 | DIAGRAM | card | Inform: the tide shrinks to less than half. |  | cut |
+| 44 | 02:48.15 | 6.1s | S05_SH010 | EWS | crane_up | Relief: sunrise over the bay. | Dawn | dip (night to morning) |
+| 45 | 02:54.19 | 5.2s | S05_SH020 | FS | track_left | Tomas drags his boat to a waterline further away. |  | cut |
+| 46 | 02:59.27 | 4.2s | S05_SH030 | INSERT | dolly_in | Last night's high-tide line drying in the sun. | Dry tide line | cut |
+| 47 | 03:04.02 | 3.5s | S05_SH040 | WS | pull_out | Breathe: a flat sea, Tomas a speck in his boat. |  | cut |
+| 48 | 03:07.16 | 3.0s | S06_SH010 | MACRO | dolly_in | A nest hatches. | The nest | dip (night three) |
+| 49 | 03:10.15 | 6.2s | S06_SH020 | WS | crane_up | Memory: how they always found the moonlit sea. | Memory | dissolve (memory) |
+| 50 | 03:16.21 | 1.6s | S06_SH030 | CU | push_in | Moonlight on water. |  | cut |
+| 51 | 03:18.08 | 3.6s | S06_SH040 | WS | pull_out | Reveal: tonight the brightest thing is the city. |  | dissolve (back to tonight) |
+| 52 | 03:21.27 | 2.5s | S06_SH050 | MACRO | track_left | They turn around and crawl toward the city. |  | cut |
+| 53 | 03:24.12 | 4.0s | S06_SH060 | FS | track_right | Maya sprints and scoops them into a bucket. |  | cut |
+| 54 | 03:28.13 | 2.5s | S06_SH070 | WS | orbit_right | Down to the waves. |  | cut |
+| 55 | 03:30.28 | 1.8s | S06_SH080 | EWS | card | All over the world: the night side of the planet. |  | cut |
+| 56 | 03:32.22 | 2.1s | S06_SH090 | WS | track_right | Corals waiting to spawn. | The reef | cut |
+| 57 | 03:34.23 | 2.3s | S06_SH100 | CU | dolly_in | A beetle that steers by moonlight. |  | cut |
+| 58 | 03:37.03 | 4.8s | S06_SH110 | EWS | pull_out | Maya alone at the black water. |  | cut |
+| 59 | 03:41.27 | 4.4s | S07_SH010 | EWS | crane_down | Comic release: bright busy seafront a week later. | Week 1 | dip (a week passes) |
+| 60 | 03:46.09 | 1.4s | S07_SH020 | MS | dolly_in | Rosa, adjusted, serving. |  | cut |
+| 61 | 03:47.20 | 4.0s | S07_SH030 | MS | track_left | Her rechargeable lamp and a queue at night. | Rosa's lamp | cut |
+| 62 | 03:51.22 | 4.8s | S07_SH040 | WS | pull_out | The ring-light "new Moon" in the fig tree, one dollar. | Ring-light Moon | cut |
+| 63 | 03:56.15 | 4.1s | S07_SH050 | CU | push_in | She takes the dollar, very pleased with herself. |  | cut |
+| 64 | 04:00.17 | 7.2s | S07_SH060 | MS | dolly_in | Mr. Hale, never scared of werewolves, frying pan raised. | Hale and the pan | cut |
+| 65 | 04:07.23 | 4.1s | S07_SH070 | INSERT | card | #BringBackTheMoon trending. |  | cut |
+| 66 | 04:11.26 | 6.2s | S08_SH010 | FS | crane_up | Mr. Idris climbs to his roof at sunset. | Day 29 | dip (a month passes) |
+| 67 | 04:18.03 | 4.9s | S08_SH020 | MCU | dolly_in | He shades his eyes and scans for the crescent. |  | cut |
+| 68 | 04:22.28 | 7.8s | S08_SH030 | EWS | pull_out | Across the city, rooftops of people looking too. |  | cut |
+| 69 | 04:30.22 | 3.9s | S08_SH040 | INSERT | card | Four festivals set by the Moon. | The festivals | cut |
+| 70 | 04:34.20 | 3.2s | S08_SH050 | OTS | push_in | Over his shoulder: the empty sunset sky. |  | cut |
+| 71 | 04:37.28 | 1.6s | S09_SH010 | EWS | card | Years pass in a blur of days and nights. | Years later | dissolve (years pass) |
+| 72 | 04:39.16 | 4.1s | S09_SH020 | WS | push_in | Grandma and the children around the lamp. | Grandma | cut |
+| 73 | 04:43.18 | 3.0s | S09_SH030 | MS | track_left | The rabbit on the Moon, as a hand shadow. |  | cut |
+| 74 | 04:46.19 | 3.9s | S09_SH040 | MS | dolly_in | The youngest frowns and raises a hand. |  | cut |
+| 75 | 04:50.15 | 3.4s | S09_SH050 | CU | dolly_in | "Grandma… what's a Moon?" |  | cut |
+| 76 | 04:53.26 | 4.8s | S09_SH060 | CU | push_in | Grandma has no answer. |  | cut |
+| 77 | 04:58.21 | 5.9s | S10_SH010 | EWS | card | Earth alone in space. | The long clock | dip (the long clock) |
+| 78 | 05:04.19 | 3.6s | S10_SH020 | DIAGRAM | card | The Moon as a brake on our spin. |  | cut |
+| 79 | 05:08.07 | 6.2s | S10_SH025 | DIAGRAM | card | Each day +1.8 ms per century. |  | cut |
+| 80 | 05:14.11 | 6.0s | S10_SH030 | DIAGRAM | card | Myth bust: days stop growing. | Myth bust | cut |
+| 81 | 05:20.11 | 3.1s | S10_SH040 | EWS | card | The biggest change is the slowest. |  | cut |
+| 82 | 05:23.14 | 6.0s | S10_SH050 | DIAGRAM | card | The tilt gives us seasons. |  | cut |
+| 83 | 05:29.16 | 3.9s | S10_SH060 | DIAGRAM | card | Alone, the axis drifts. |  | cut |
+| 84 | 05:33.12 | 4.6s | S10_SH070 | WS | pull_out | Monsoons, winters, harvests sweep through the park. | Seasons shift | cut |
+| 85 | 05:37.30 | 5.8s | S11_SH010 | WS | dolly_in | Maya and the last turtle. | Finale | dip (back to tonight) |
+| 86 | 05:43.23 | 4.6s | S11_SH020 | FS | track_right | A red torch, a few steps, the water. |  | cut |
+| 87 | 05:48.11 | 6.3s | S11_SH030 | EWS | crane_up | Crane up to the Milky Way blazing. | The Milky Way / crane up into the sky | cut |
+| 88 | 05:54.19 | 4.0s | S11_SH040 | CU | dolly_in | Maya looks up in awe. |  | cut |
+| 89 | 05:58.19 | 3.7s | S11_SH050 | EWS | pull_out | One tiny figure under all those stars. |  | cut |
+| 90 | 06:02.11 | 2.7s | S11_SH060 | EWS | card | Pull back to Earth alone: everything else. | Final image | cut |
+| 91 | 06:05.02 | 3.6s | S11_SH070 | EWS | card | What would you miss most? |  | dissolve (final image to the question) |
+| 92 | 06:08.18 | 10.2s | S11_SH080 | EWS | card | End screen: No. 02 and subscribe. | End screen | cut |

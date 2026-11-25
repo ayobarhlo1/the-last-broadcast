@@ -16,7 +16,7 @@
    "from": "L36",
    "type": "stage",
    "size": "MACRO",
-   "purpose": "Establish: a nest hatches in the dark sand.",
+   "purpose": "A nest hatches.",
    "layers": [
     {
      "name": "sky",
@@ -100,9 +100,9 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.1,
-    "handheld": 0.1
+    "move": "dolly_in",
+    "handheld": 0.1,
+    "amount": 0.2
    },
    "focus": [
     {
@@ -113,17 +113,16 @@
    "fstop": 2,
    "transition_in": {
     "type": "dip",
-    "motivation": "jump to night three"
+    "motivation": "night three"
    },
-   "development": "The nest hatches",
-   "board": "L36@6"
+   "development": "The nest"
   },
   {
    "id": "SH020",
    "from": "L37",
    "type": "stage",
    "size": "WS",
-   "purpose": "Inform: for millions of years hatchlings crawled toward the brightest horizon, the moonlit sea.",
+   "purpose": "Memory: how they always found the moonlit sea.",
    "layers": [
     {
      "name": "sky",
@@ -215,24 +214,24 @@
    ],
    "camera": {
     "move": "crane_up",
-    "amount": 0.08,
     "handheld": 0.08,
+    "amount": 0.16,
     "target": "toMoonSea"
    },
    "lights": "night_cool",
    "fstop": 5.6,
    "transition_in": {
     "type": "dissolve",
-    "motivation": "memory: how it always was"
+    "motivation": "memory"
    },
-   "development": "Memory: the moonlit way to the sea"
+   "development": "Memory"
   },
   {
    "id": "SH030",
-   "from": "L38",
+   "from": "L37@14",
    "type": "stage",
    "size": "CU",
-   "purpose": "Emphasise: moonlight on the water, the path they followed.",
+   "purpose": "Moonlight on water.",
    "layers": [
     {
      "name": "sky",
@@ -285,8 +284,8 @@
    ],
    "camera": {
     "move": "push_in",
-    "amount": 0.1,
     "handheld": 0.06,
+    "amount": 0.16,
     "target": "sea"
    },
    "lights": "night_cool",
@@ -294,10 +293,10 @@
   },
   {
    "id": "SH040",
-   "from": "L39",
+   "from": "L38",
    "type": "stage",
    "size": "WS",
-   "purpose": "Reveal: tonight the sea is black; the brightest thing is the city.",
+   "purpose": "Reveal: tonight the brightest thing is the city.",
    "layers": [
     {
      "name": "sky",
@@ -399,23 +398,22 @@
    ],
    "camera": {
     "move": "pull_out",
-    "amount": 0.1,
     "handheld": 0.08,
+    "amount": 0.2,
     "target": "toCity"
    },
    "transition_in": {
     "type": "dissolve",
-    "motivation": "back from memory to tonight"
+    "motivation": "back to tonight"
    },
-   "fstop": 5.6,
-   "reveal": "the glowing city on the horizon"
+   "fstop": 5.6
   },
   {
    "id": "SH050",
-   "from": "L40",
+   "from": "L39",
    "type": "stage",
-   "size": "CU",
-   "purpose": "React: the hatchlings turn around and crawl toward the city.",
+   "size": "MACRO",
+   "purpose": "They turn around and crawl toward the city.",
    "layers": [
     {
      "name": "sky",
@@ -469,6 +467,23 @@
      }
     },
     {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "tide": 0.2
+     }
+    },
+    {
      "name": "crawlLow",
      "draw": "crawlLow",
      "depth": 9,
@@ -478,8 +493,8 @@
    ],
    "camera": {
     "move": "track_left",
-    "amount": 0.1,
-    "handheld": 0.15
+    "handheld": 0.15,
+    "amount": 0.2
    },
    "focus": [
     {
@@ -491,10 +506,10 @@
   },
   {
    "id": "SH060",
-   "from": "L41",
+   "from": "L40",
    "type": "stage",
    "size": "FS",
-   "purpose": "Pay off Maya: she runs in and scoops them into a bucket.",
+   "purpose": "Maya sprints and scoops them into a bucket.",
    "layers": [
     {
      "name": "sky",
@@ -591,8 +606,8 @@
    ],
    "camera": {
     "move": "track_right",
-    "amount": 0.14,
-    "handheld": 0.3
+    "handheld": 0.35,
+    "amount": 0.24
    },
    "fstop": 4,
    "focus": [
@@ -601,14 +616,14 @@
      "layer": "mayaRun"
     }
    ],
-   "board": "L41@6"
+   "board": "L40@4"
   },
   {
    "id": "SH070",
-   "from": "L41@11",
+   "from": "L40@8",
    "type": "stage",
    "size": "WS",
-   "purpose": "Pay off: she carries them to the waves; one slips into the water.",
+   "purpose": "Down to the waves.",
    "layers": [
     {
      "name": "sky",
@@ -704,34 +719,33 @@
     }
    ],
    "camera": {
-    "move": "track_right",
-    "amount": 0.06,
+    "move": "orbit_right",
     "handheld": 0.12,
+    "amount": 9,
     "target": "mayaCarry"
    },
    "fstop": 5.6
   },
   {
    "id": "SH080",
-   "from": "L42",
+   "from": "L41",
    "type": "flat",
    "size": "EWS",
-   "purpose": "Connect: all over the world, the night side of the planet.",
+   "purpose": "All over the world: the night side of the planet.",
    "layers": [
     {
      "name": "earthNight",
      "draw": "earthNight",
      "screen": true
     }
-   ],
-   "development": "The whole planet"
+   ]
   },
   {
    "id": "SH090",
-   "from": "L43",
+   "from": "L41@4",
    "type": "stage",
    "size": "WS",
-   "purpose": "Inform: corals that spawn after a full Moon, waiting.",
+   "purpose": "Corals waiting to spawn.",
    "layers": [
     {
      "name": "reef",
@@ -743,8 +757,8 @@
    ],
    "camera": {
     "move": "track_right",
-    "amount": 0.08,
     "handheld": 0.1,
+    "amount": 0.14,
     "target": "reef"
    },
    "fstop": 8,
@@ -752,10 +766,10 @@
   },
   {
    "id": "SH100",
-   "from": "L43@7",
+   "from": "L41@9",
    "type": "stage",
    "size": "CU",
-   "purpose": "Inform: a beetle that steers by moonlight, lost on a dune.",
+   "purpose": "A beetle that steers by moonlight.",
    "layers": [
     {
      "name": "sky",
@@ -800,9 +814,9 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.08,
-    "handheld": 0.1
+    "move": "dolly_in",
+    "handheld": 0.1,
+    "amount": 0.16
    },
    "fstop": 2.8,
    "focus": [
@@ -814,10 +828,10 @@
   },
   {
    "id": "SH110",
-   "from": "L44",
+   "from": "L41@14",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Breathe: Maya alone at the black water with her empty bucket.",
+   "purpose": "Maya alone at the black water.",
    "layers": [
     {
      "name": "sky",
@@ -914,8 +928,8 @@
    ],
    "camera": {
     "move": "pull_out",
-    "amount": 0.1,
     "handheld": 0.05,
+    "amount": 0.16,
     "target": "mayaLonely"
    },
    "fstop": 8

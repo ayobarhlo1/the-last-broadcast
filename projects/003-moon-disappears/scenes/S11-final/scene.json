@@ -13,10 +13,10 @@
  "shots": [
   {
    "id": "SH010",
-   "from": "L71",
+   "from": "L62",
    "type": "stage",
    "size": "WS",
-   "purpose": "Establish the finale: tonight, Maya on the beach holding the last turtle.",
+   "purpose": "Maya and the last turtle.",
    "layers": [
     {
      "name": "sky",
@@ -112,13 +112,13 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.1,
-    "handheld": 0.08
+    "move": "dolly_in",
+    "handheld": 0.08,
+    "amount": 0.2
    },
    "transition_in": {
     "type": "dip",
-    "motivation": "back to tonight for the ending"
+    "motivation": "back to tonight"
    },
    "fstop": 4,
    "focus": [
@@ -127,15 +127,14 @@
      "layer": "mayaHold"
     }
    ],
-   "board": "L71@6",
-   "development": "The finale on the beach"
+   "development": "Finale"
   },
   {
    "id": "SH020",
-   "from": "L72",
+   "from": "L63",
    "type": "stage",
    "size": "FS",
-   "purpose": "Pay off: she switches on a red torch and walks the turtle to the water.",
+   "purpose": "A red torch, a few steps, the water.",
    "layers": [
     {
      "name": "sky",
@@ -232,8 +231,8 @@
    ],
    "camera": {
     "move": "track_right",
-    "amount": 0.12,
-    "handheld": 0.1
+    "handheld": 0.1,
+    "amount": 0.2
    },
    "fstop": 4,
    "focus": [
@@ -245,10 +244,10 @@
   },
   {
    "id": "SH030",
-   "from": "L73",
+   "from": "L64",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Reveal: crane up to the Milky Way blazing over the dark city.",
+   "purpose": "Crane up to the Milky Way blazing.",
    "layers": [
     {
      "name": "sky",
@@ -345,21 +344,20 @@
    ],
    "camera": {
     "move": "crane_up",
-    "amount": 0.16,
     "handheld": 0.04,
+    "amount": 0.28,
     "target": "mayaTiny"
    },
    "fstop": 8,
    "development": "The Milky Way",
-   "reveal": "crane up into the sky",
-   "board": "L73@6"
+   "reveal": "crane up into the sky"
   },
   {
    "id": "SH040",
-   "from": "L74",
+   "from": "L65",
    "type": "stage",
    "size": "CU",
-   "purpose": "React: Maya looks up at the sky, the red torch glow on her face.",
+   "purpose": "Maya looks up in awe.",
    "layers": [
     {
      "name": "sky",
@@ -404,9 +402,9 @@
     }
    ],
    "camera": {
-    "move": "push_in",
-    "amount": 0.08,
-    "handheld": 0.05
+    "move": "dolly_in",
+    "handheld": 0.05,
+    "amount": 0.14
    },
    "fstop": 2,
    "focus": [
@@ -418,10 +416,10 @@
   },
   {
    "id": "SH050",
-   "from": "L75",
+   "from": "L66",
    "type": "stage",
    "size": "EWS",
-   "purpose": "Breathe: one tiny figure under all those stars.",
+   "purpose": "One tiny figure under all those stars.",
    "layers": [
     {
      "name": "sky",
@@ -518,18 +516,18 @@
    ],
    "camera": {
     "move": "pull_out",
-    "amount": 0.14,
     "handheld": 0.03,
+    "amount": 0.24,
     "target": "mayaTiny"
    },
    "fstop": 8
   },
   {
    "id": "SH060",
-   "from": "L76",
+   "from": "L67",
    "type": "flat",
    "size": "EWS",
-   "purpose": "Pay off the film: pull back to Earth alone in space: everything else.",
+   "purpose": "Pull back to Earth alone: everything else.",
    "layers": [
     {
      "name": "earthFinal",
@@ -537,14 +535,14 @@
      "screen": true
     }
    ],
-   "development": "Final image: Earth alone"
+   "development": "Final image"
   },
   {
    "id": "SH070",
-   "from": "L77",
+   "from": "L68",
    "type": "flat",
    "size": "EWS",
-   "purpose": "Ask the viewer: what would you miss most?",
+   "purpose": "What would you miss most?",
    "layers": [
     {
      "name": "endBoard",
@@ -554,15 +552,15 @@
    ],
    "transition_in": {
     "type": "dissolve",
-    "motivation": "from the final image to the question"
+    "motivation": "final image to the question"
    }
   },
   {
    "id": "SH080",
-   "from": "L78",
+   "from": "L68@8",
    "type": "flat",
    "size": "EWS",
-   "purpose": "End screen: the companion film (the Sun) and subscribe; clean space for YouTube end-screen elements.",
+   "purpose": "End screen: No. 02 and subscribe.",
    "layers": [
     {
      "name": "endScreen",
