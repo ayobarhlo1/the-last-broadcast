@@ -24,7 +24,7 @@
 | `L06` | Eight fifty-two p.m. A city by the sea, under a full Moon. | Say 'eight fifty-two P M'. Calm, observational, like opening a nature documentary. |
 | `L07` | Tonight, a power cut has knocked out half the city's lights. So the Moon is doing the work. | Dry, affectionate humour. |
 | `L08` | At her stall on the seafront, Rosa fries fritters by moonlight, the way her mother did. | Warm. |
-| `L09` | Her son is supposed to be doing homework. He is not. | Deadpan on 'He is not.' |
+| `L09` | Her daughter is supposed to be doing homework. She is not. | Deadpan on 'She is not.' |
 | `L10` | Across the bay, an old fisherman named Tomas checks the water. The tide is high, right on time. | 'TOH-mahs'. Easy, unhurried. |
 | `L11` | Out on the beach, Maya and two volunteers walk the sand, looking for turtle nests. | Light. |
 | `L12` | And at a bus stop downtown, scrolling your phone, three minutes from home… is you. | Small smile on 'is you'. |
@@ -63,13 +63,13 @@
 | `L45` | A week later, the city has done what cities do. | Turn: warm humour returns. Smile in the voice. |
 | `L46` | It's **adjusted**. | Dry. |
 | `L47` | Rosa has bought a rechargeable lamp. Business is fine. | Brisk, amused. |
-| `L48` | Her son has hung a ring light in the old fig tree, and is charging the neighbours a dollar to see the new Moon. | Building comic rhythm; 'a dollar' crisp. |
+| `L48` | Her daughter has hung a ring light in the old fig tree, and is charging the neighbours a dollar to see the new Moon. | Building comic rhythm; 'a dollar' crisp. |
 | `L49` | Mr. Hale insists he was never afraid of werewolves anyway. | Deadpan. |
 | `L50` | And BringBackTheMoon has been trending for seven days straight. | Say 'hashtag Bring Back The Moon'. Light. |
 | `L51` | Day twenty-nine. Across town, Mr. Idris climbs to his rooftop at sunset, as he does every month. | Respectful, slower. 'ID-riss'. |
 | `L52` | He's looking for the thin crescent that begins a new month. | Gentle. |
 | `L53` | For thousands of years, the Moon has told billions of people when to fast, and when to feast. | Warm, reverent. |
-| `L53b` | **Ramadan**. **Easter**. **Diwali**. **Lunar New Year**. | Four calm beats, a small pause between each. |
+| `L531` | **Ramadan**. **Easter**. **Diwali**. **Lunar New Year**. | Four calm beats, a small pause between each. |
 | `L54` | Tonight, the sky is empty. | Quiet. |
 | `L55` | Even the word **month** comes from the Moon. And now there's nothing left to count. | Thoughtful. |
 | `L56` | Years pass. | Very soft. |
@@ -107,7 +107,7 @@ the Moon is going to disappear.
 Eight fifty-two p.m. A city by the sea, under a full Moon.
 Tonight, a power cut has knocked out half the city's lights. So the Moon is doing the work.
 At her stall on the seafront, Rosa fries fritters by moonlight, the way her mother did.
-Her son is supposed to be doing homework. He is not.
+Her daughter is supposed to be doing homework. She is not.
 Across the bay, an old fisherman named Tomas checks the water. The tide is high, right on time.
 Out on the beach, Maya and two volunteers walk the sand, looking for turtle nests.
 And at a bus stop downtown, scrolling your phone, three minutes from home… is you.
@@ -146,7 +146,7 @@ Some may never get the signal again.
 A week later, the city has done what cities do.
 It's adjusted.
 Rosa has bought a rechargeable lamp. Business is fine.
-Her son has hung a ring light in the old fig tree, and is charging the neighbours a dollar to see the new Moon.
+Her daughter has hung a ring light in the old fig tree, and is charging the neighbours a dollar to see the new Moon.
 Mr. Hale insists he was never afraid of werewolves anyway.
 And BringBackTheMoon has been trending for seven days straight.
 Day twenty-nine. Across town, Mr. Idris climbs to his rooftop at sunset, as he does every month.

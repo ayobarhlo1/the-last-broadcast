@@ -1,0 +1,270 @@
+{
+ "id": "S08",
+ "title": "Day 29: no new month",
+ "purpose": "Day 29: no new month",
+ "lights": "dusk",
+ "atmos": {
+  "haze": 0.003
+ },
+ "overlays": {
+  "captions": true,
+  "hud": false
+ },
+ "shots": [
+  {
+   "id": "SH010",
+   "from": "L51",
+   "type": "stage",
+   "size": "FS",
+   "purpose": "Establish Mr. Idris climbing to his rooftop at sunset, as every month.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "rooftop.sky",
+     "depth": 70,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "rooftop.mid",
+     "depth": 12,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    },
+    {
+     "name": "fg",
+     "env": "rooftop.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    },
+    {
+     "name": "idrisClimb",
+     "draw": "idrisClimb",
+     "depth": 12,
+     "lit": 0.25,
+     "update": "full"
+    },
+    {
+     "name": "stampD29",
+     "draw": "stampD29",
+     "screen": true
+    }
+   ],
+   "camera": {
+    "move": "crane_up",
+    "amount": 0.1,
+    "handheld": 0.08,
+    "target": "idrisClimb"
+   },
+   "transition_in": {
+    "type": "dip",
+    "motivation": "a month passes"
+   },
+   "fstop": 5.6,
+   "development": "Day 29: the rooftop at sunset",
+   "board": "L51@8"
+  },
+  {
+   "id": "SH020",
+   "from": "L52",
+   "type": "stage",
+   "size": "MCU",
+   "purpose": "React: he shades his eyes and scans the western sky for the crescent.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "rooftop.sky",
+     "depth": 70,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "rooftop.mid",
+     "depth": 12,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    },
+    {
+     "name": "idrisScan",
+     "draw": "idrisScan",
+     "depth": 10,
+     "lit": 0.25,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.1,
+    "handheld": 0.1
+   },
+   "fstop": 2.8,
+   "focus": [
+    {
+     "t": 0,
+     "layer": "idrisScan"
+    }
+   ]
+  },
+  {
+   "id": "SH030",
+   "from": "L53",
+   "type": "stage",
+   "size": "EWS",
+   "purpose": "Connect: across the city, people on rooftops looking for it too.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "rooftop.sky",
+     "depth": 70,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "rooftop.mid",
+     "depth": 12,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    },
+    {
+     "name": "fg",
+     "env": "rooftop.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    },
+    {
+     "name": "roofWatchers",
+     "draw": "roofWatchers",
+     "depth": 12,
+     "lit": 0.25,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "pull_out",
+    "amount": 0.12,
+    "handheld": 0.06,
+    "target": "roofWatchers"
+   },
+   "fstop": 8
+  },
+  {
+   "id": "SH040",
+   "from": "L531",
+   "type": "flat",
+   "size": "INSERT",
+   "purpose": "Inform: four festivals set by the Moon, each lighting in turn.",
+   "layers": [
+    {
+     "name": "cal",
+     "draw": "cal",
+     "screen": true
+    }
+   ],
+   "development": "The festivals"
+  },
+  {
+   "id": "SH050",
+   "from": "L54",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Breathe: the empty sunset sky.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "rooftop.sky",
+     "depth": 70,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "lightState": {
+       "light": 0.32,
+       "warmth": 1,
+       "stars": 0.15
+      }
+     }
+    }
+   ],
+   "camera": {
+    "move": "static",
+    "handheld": 0.04,
+    "target": "sky"
+   },
+   "fstop": 8
+  },
+  {
+   "id": "SH060",
+   "from": "L55",
+   "type": "flat",
+   "size": "INSERT",
+   "purpose": "Inform: MOON → MONTH.",
+   "layers": [
+    {
+     "name": "month",
+     "draw": "month",
+     "screen": true
+    }
+   ]
+  }
+ ]
+}

@@ -65,8 +65,8 @@
     },
     {
       "id": "L09",
-      "text": "Her son is supposed to be doing homework. He is not.",
-      "direction": "Deadpan on 'He is not.'",
+      "text": "Her daughter is supposed to be doing homework. She is not.",
+      "direction": "Deadpan on 'She is not.'",
       "pause": 0.4
     },
     {
@@ -299,7 +299,7 @@
     },
     {
       "id": "L48",
-      "text": "Her son has hung a ring light in the old fig tree, and is charging the neighbours a dollar to see the new Moon.",
+      "text": "Her daughter has hung a ring light in the old fig tree, and is charging the neighbours a dollar to see the new Moon.",
       "direction": "Building comic rhythm; 'a dollar' crisp.",
       "pause": 0.3
     },
@@ -334,7 +334,7 @@
       "pause": 0.4
     },
     {
-      "id": "L53b",
+      "id": "L531",
       "text": "*Ramadan*. *Easter*. *Diwali*. *Lunar New Year*.",
       "direction": "Four calm beats, a small pause between each.",
       "pause": 0.4

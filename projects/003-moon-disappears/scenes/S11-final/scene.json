@@ -1,0 +1,576 @@
+{
+ "id": "S11",
+ "title": "Tonight: the last turtle",
+ "purpose": "Tonight: the last turtle",
+ "lights": "dark",
+ "atmos": {
+  "haze": 0.003
+ },
+ "overlays": {
+  "captions": true,
+  "hud": false
+ },
+ "shots": [
+  {
+   "id": "SH010",
+   "from": "L71",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Establish the finale: tonight, Maya on the beach holding the last turtle.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "fg",
+     "env": "beach.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "mayaHold",
+     "draw": "mayaHold",
+     "depth": 14,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.1,
+    "handheld": 0.08
+   },
+   "transition_in": {
+    "type": "dip",
+    "motivation": "back to tonight for the ending"
+   },
+   "fstop": 4,
+   "focus": [
+    {
+     "t": 0,
+     "layer": "mayaHold"
+    }
+   ],
+   "board": "L71@6",
+   "development": "The finale on the beach"
+  },
+  {
+   "id": "SH020",
+   "from": "L72",
+   "type": "stage",
+   "size": "FS",
+   "purpose": "Pay off: she switches on a red torch and walks the turtle to the water.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "fg",
+     "env": "beach.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "mayaWalk",
+     "draw": "mayaWalk",
+     "depth": 14,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "track_right",
+    "amount": 0.12,
+    "handheld": 0.1
+   },
+   "fstop": 4,
+   "focus": [
+    {
+     "t": 0,
+     "layer": "mayaWalk"
+    }
+   ]
+  },
+  {
+   "id": "SH030",
+   "from": "L73",
+   "type": "stage",
+   "size": "EWS",
+   "purpose": "Reveal: crane up to the Milky Way blazing over the dark city.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "fg",
+     "env": "beach.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "mayaTiny",
+     "draw": "mayaTiny",
+     "depth": 14,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "crane_up",
+    "amount": 0.16,
+    "handheld": 0.04,
+    "target": "mayaTiny"
+   },
+   "fstop": 8,
+   "development": "The Milky Way",
+   "reveal": "crane up into the sky",
+   "board": "L73@6"
+  },
+  {
+   "id": "SH040",
+   "from": "L74",
+   "type": "stage",
+   "size": "CU",
+   "purpose": "React: Maya looks up at the sky, the red torch glow on her face.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "mayaUp",
+     "draw": "mayaUp",
+     "depth": 10,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.08,
+    "handheld": 0.05
+   },
+   "fstop": 2,
+   "focus": [
+    {
+     "t": 0,
+     "layer": "mayaUp"
+    }
+   ]
+  },
+  {
+   "id": "SH050",
+   "from": "L75",
+   "type": "stage",
+   "size": "EWS",
+   "purpose": "Breathe: one tiny figure under all those stars.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "fg",
+     "env": "beach.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.4,
+       "moon": 0,
+       "stars": 1,
+       "milky": 1
+      },
+      "tide": 0.2
+     }
+    },
+    {
+     "name": "mayaTiny",
+     "draw": "mayaTiny",
+     "depth": 14,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "pull_out",
+    "amount": 0.14,
+    "handheld": 0.03,
+    "target": "mayaTiny"
+   },
+   "fstop": 8
+  },
+  {
+   "id": "SH060",
+   "from": "L76",
+   "type": "flat",
+   "size": "EWS",
+   "purpose": "Pay off the film: pull back to Earth alone in space: everything else.",
+   "layers": [
+    {
+     "name": "earthFinal",
+     "draw": "earthFinal",
+     "screen": true
+    }
+   ],
+   "development": "Final image: Earth alone"
+  },
+  {
+   "id": "SH070",
+   "from": "L77",
+   "type": "flat",
+   "size": "EWS",
+   "purpose": "Ask the viewer: what would you miss most?",
+   "layers": [
+    {
+     "name": "endBoard",
+     "draw": "endBoard",
+     "screen": true
+    }
+   ],
+   "transition_in": {
+    "type": "dissolve",
+    "motivation": "from the final image to the question"
+   }
+  },
+  {
+   "id": "SH080",
+   "from": "L78",
+   "type": "flat",
+   "size": "EWS",
+   "purpose": "End screen: the companion film (the Sun) and subscribe; clean space for YouTube end-screen elements.",
+   "layers": [
+    {
+     "name": "endScreen",
+     "draw": "endScreen",
+     "screen": true
+    }
+   ],
+   "development": "End screen"
+  }
+ ]
+}

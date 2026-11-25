@@ -1,0 +1,275 @@
+{
+ "id": "S09",
+ "title": "Years later: what is a Moon?",
+ "purpose": "Years later: what is a Moon?",
+ "lights": "night_cool",
+ "atmos": {
+  "haze": 0.003
+ },
+ "overlays": {
+  "captions": true,
+  "hud": false
+ },
+ "shots": [
+  {
+   "id": "SH010",
+   "from": "L56",
+   "type": "flat",
+   "size": "EWS",
+   "purpose": "Time passes: the city cycles through days and nights, no Moon in any of them.",
+   "layers": [
+    {
+     "name": "timelapse",
+     "draw": "timelapse",
+     "screen": true
+    },
+    {
+     "name": "stampYL",
+     "draw": "stampYL",
+     "screen": true
+    }
+   ],
+   "transition_in": {
+    "type": "dissolve",
+    "motivation": "years pass"
+   },
+   "development": "Years later"
+  },
+  {
+   "id": "SH020",
+   "from": "L57",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Establish: Rosa's mother gathers the children around the lamp, the way she always has.",
+   "layers": [
+    {
+     "name": "window",
+     "env": "home.window",
+     "depth": 30,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.0,
+       "lamps": 1
+      },
+      "tv": false
+     }
+    },
+    {
+     "name": "room",
+     "env": "home.room",
+     "depth": 9,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.0,
+       "lamps": 1
+      },
+      "tv": false
+     }
+    },
+    {
+     "name": "fg",
+     "env": "home.fg",
+     "depth": 4,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.0,
+       "lamps": 1
+      },
+      "tv": false
+     }
+    },
+    {
+     "name": "storyKids",
+     "draw": "storyKids",
+     "depth": 9,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.08,
+    "handheld": 0.08,
+    "target": "storyKids"
+   },
+   "fstop": 4,
+   "lights": "studio",
+   "development": "Grandma and the children",
+   "board": "L57@6"
+  },
+  {
+   "id": "SH030",
+   "from": "L58",
+   "type": "stage",
+   "size": "MS",
+   "purpose": "Inform/emotion: the story of the rabbit on the Moon, as a hand shadow on the wall.",
+   "layers": [
+    {
+     "name": "room",
+     "env": "home.room",
+     "depth": 9,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.0,
+       "lamps": 1
+      },
+      "tv": false
+     }
+    },
+    {
+     "name": "shadowRabbit",
+     "draw": "shadowRabbit",
+     "depth": 8,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "track_left",
+    "amount": 0.06,
+    "handheld": 0.08,
+    "target": "shadowRabbit"
+   },
+   "fstop": 4,
+   "lights": "studio"
+  },
+  {
+   "id": "SH040",
+   "from": "L59",
+   "type": "stage",
+   "size": "MS",
+   "purpose": "Turn: the youngest, born after that night, raises a hand.",
+   "layers": [
+    {
+     "name": "room",
+     "env": "home.room",
+     "depth": 9,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.0,
+       "lamps": 1
+      },
+      "tv": false
+     }
+    },
+    {
+     "name": "kidRaise",
+     "draw": "kidRaise",
+     "depth": 8,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.1,
+    "handheld": 0.08
+   },
+   "fstop": 2.8,
+   "lights": "studio",
+   "focus": [
+    {
+     "t": 0,
+     "layer": "kidRaise"
+    }
+   ]
+  },
+  {
+   "id": "SH050",
+   "from": "L60",
+   "type": "stage",
+   "size": "CU",
+   "purpose": "The question: \"Grandma… what's a Moon?\"",
+   "layers": [
+    {
+     "name": "room",
+     "env": "home.room",
+     "depth": 9,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.0,
+       "lamps": 1
+      },
+      "tv": false
+     }
+    },
+    {
+     "name": "kidCU",
+     "draw": "kidCU",
+     "depth": 7,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "dolly_in",
+    "amount": 0.08,
+    "handheld": 0.06
+   },
+   "fstop": 2,
+   "lights": "studio",
+   "focus": [
+    {
+     "t": 0,
+     "layer": "kidCU"
+    }
+   ],
+   "board": "L60@3"
+  },
+  {
+   "id": "SH060",
+   "from": "L61",
+   "type": "stage",
+   "size": "CU",
+   "purpose": "React: Grandma has no answer; a sad smile. The emotional heart of the film.",
+   "layers": [
+    {
+     "name": "room",
+     "env": "home.room",
+     "depth": 9,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.0,
+       "lamps": 1
+      },
+      "tv": false
+     }
+    },
+    {
+     "name": "granCU",
+     "draw": "granCU",
+     "depth": 7,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.08,
+    "handheld": 0.05
+   },
+   "fstop": 2,
+   "lights": "studio",
+   "focus": [
+    {
+     "t": 0,
+     "layer": "granCU"
+    }
+   ]
+  }
+ ]
+}

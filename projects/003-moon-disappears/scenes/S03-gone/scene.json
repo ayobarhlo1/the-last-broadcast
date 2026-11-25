@@ -1,0 +1,634 @@
+{
+ "id": "S03",
+ "title": "9:00 PM: gone",
+ "purpose": "9:00 PM: gone",
+ "lights": "night_cool",
+ "atmos": {
+  "haze": 0.003
+ },
+ "overlays": {
+  "captions": true,
+  "hud": false
+ },
+ "shots": [
+  {
+   "id": "SH010",
+   "from": "L15",
+   "type": "flat",
+   "size": "INSERT",
+   "purpose": "Emphasise the moment: a phone clock flips from 8:59 to 9:00.",
+   "layers": [
+    {
+     "name": "lock",
+     "draw": "lock",
+     "screen": true
+    }
+   ],
+   "development": "9:00 PM",
+   "sfx": [
+    [
+     "L15",
+     "tick",
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "SH020",
+   "from": "L16",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Reveal the event: the Moon over the skyline simply goes out on \"gone\". No flash, no sound.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "seafront.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.04,
+       "lamps": 0.55,
+       "moon": 0,
+       "stars": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "skyline",
+     "env": "seafront.skyline",
+     "depth": 60,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.04,
+       "lamps": 0.55,
+       "moon": 0,
+       "stars": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "water",
+     "env": "seafront.water",
+     "depth": 30,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.04,
+       "lamps": 0.55,
+       "moon": 0,
+       "stars": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "promenade",
+     "env": "seafront.promenade",
+     "depth": 14,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.04,
+       "lamps": 0.55,
+       "moon": 0,
+       "stars": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "fg",
+     "env": "seafront.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.04,
+       "lamps": 0.55,
+       "moon": 0,
+       "stars": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "moonGone",
+     "draw": "moonGone",
+     "depth": 89,
+     "lit": 0,
+     "update": "full"
+    },
+    {
+     "name": "glitter",
+     "draw": "glitter",
+     "depth": 29,
+     "lit": 0,
+     "update": "full"
+    },
+    {
+     "name": "moonWash",
+     "draw": "moonWash",
+     "screen": true
+    }
+   ],
+   "camera": {
+    "move": "static",
+    "handheld": 0.05,
+    "target": "moonGone"
+   },
+   "fstop": 8,
+   "development": "The Moon vanishes",
+   "board": "L16@3",
+   "sfx": [
+    [
+     "L16@6",
+     "impact",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "SH030",
+   "from": "L17",
+   "type": "stage",
+   "size": "EWS",
+   "purpose": "React (the city): the silver light drains out of the seafront.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "seafront.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "skyline",
+     "env": "seafront.skyline",
+     "depth": 60,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "water",
+     "env": "seafront.water",
+     "depth": 30,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "promenade",
+     "env": "seafront.promenade",
+     "depth": 14,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "stall",
+     "env": "seafront.stall",
+     "depth": 13,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "fg",
+     "env": "seafront.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "strollGone",
+     "draw": "strollGone",
+     "depth": 14,
+     "lit": 0.45,
+     "update": "full"
+    },
+    {
+     "name": "goDark",
+     "draw": "goDark",
+     "screen": true
+    }
+   ],
+   "camera": {
+    "move": "pull_out",
+    "amount": 0.1,
+    "handheld": 0.08,
+    "target": "strollGone"
+   },
+   "lights": "dark",
+   "fstop": 8,
+   "development": "New light state: moonless dark"
+  },
+  {
+   "id": "SH040",
+   "from": "L18",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "React (people): on the dark street, everyone stops and looks around.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "city.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.25,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "far",
+     "env": "city.far",
+     "depth": 55,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.25,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "city.mid",
+     "depth": 16,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.25,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "near",
+     "env": "city.near",
+     "depth": 10,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.25,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "fg",
+     "env": "city.fg",
+     "depth": 4.5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.25,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "streetStop",
+     "draw": "streetStop",
+     "depth": 16,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.08,
+    "handheld": 0.2,
+    "target": "streetStop"
+   },
+   "lights": "dark",
+   "fstop": 5.6
+  },
+  {
+   "id": "SH050",
+   "from": "L19",
+   "type": "flat",
+   "size": "DIAGRAM",
+   "purpose": "Inform: full Moon ≈ 0.25 lux vs starlight ≈ 0.002 lux.",
+   "layers": [
+    {
+     "name": "lux",
+     "draw": "lux",
+     "screen": true
+    }
+   ],
+   "development": "Brightness diagram"
+  },
+  {
+   "id": "SH060",
+   "from": "L20",
+   "type": "stage",
+   "size": "CU",
+   "purpose": "React: Rosa squints at her pan, lit only by the blue gas flame.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "seafront.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "skyline",
+     "env": "seafront.skyline",
+     "depth": 60,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "water",
+     "env": "seafront.water",
+     "depth": 30,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.6,
+       "moon": 0,
+       "stars": 1,
+       "milky": 0.5
+      },
+      "powerCut": true,
+      "fire": 1
+     }
+    },
+    {
+     "name": "rosaDark",
+     "draw": "rosaDark",
+     "depth": 11,
+     "lit": 0.5,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.1,
+    "handheld": 0.15
+   },
+   "lights": "dark",
+   "focus": [
+    {
+     "t": 0,
+     "layer": "rosaDark"
+    }
+   ],
+   "fstop": 2
+  },
+  {
+   "id": "SH070",
+   "from": "L21",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Reveal: at the bus stop a hundred phone torches click on, one after another.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "city.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.2,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "far",
+     "env": "city.far",
+     "depth": 55,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.2,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "mid",
+     "env": "city.mid",
+     "depth": 16,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.2,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "fg",
+     "env": "city.fg",
+     "depth": 4.5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.2,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "torches",
+     "draw": "torches",
+     "depth": 16,
+     "lit": 0.45,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "pull_out",
+    "amount": 0.1,
+    "handheld": 0.12,
+    "target": "torches"
+   },
+   "lights": "dark",
+   "fstop": 5.6,
+   "board": "L21@8"
+  },
+  {
+   "id": "SH080",
+   "from": "L22",
+   "type": "stage",
+   "size": "CU",
+   "purpose": "React: and you finally look up.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "city.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.2,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "far",
+     "env": "city.far",
+     "depth": 55,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.02,
+       "lamps": 0.2,
+       "stars": 1
+      }
+     }
+    },
+    {
+     "name": "youLook",
+     "draw": "youLook",
+     "depth": 10,
+     "lit": 0.5,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.12,
+    "handheld": 0.1
+   },
+   "lights": "dark",
+   "focus": [
+    {
+     "t": 0,
+     "layer": "youLook"
+    }
+   ],
+   "fstop": 2,
+   "board": "L22@3"
+  }
+ ]
+}

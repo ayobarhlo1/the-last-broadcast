@@ -1,0 +1,348 @@
+{
+ "id": "S10",
+ "title": "Millions of years: the long clock",
+ "purpose": "Millions of years: the long clock",
+ "lights": "neutral",
+ "atmos": {
+  "haze": 0.003
+ },
+ "overlays": {
+  "captions": true,
+  "hud": false
+ },
+ "shots": [
+  {
+   "id": "SH010",
+   "from": "L62",
+   "type": "flat",
+   "size": "EWS",
+   "purpose": "Establish the long view: Earth alone in space, a dotted ring where the Moon was.",
+   "layers": [
+    {
+     "name": "earthOut",
+     "draw": "earthOut",
+     "screen": true
+    },
+    {
+     "name": "stampMY",
+     "draw": "stampMY",
+     "screen": true
+    }
+   ],
+   "transition_in": {
+    "type": "dip",
+    "motivation": "the long clock begins"
+   },
+   "development": "Earth alone"
+  },
+  {
+   "id": "SH020",
+   "from": "L63",
+   "type": "flat",
+   "size": "DIAGRAM",
+   "purpose": "Inform: the Moon has been braking our spin.",
+   "layers": [
+    {
+     "name": "spin",
+     "draw": "spin",
+     "screen": true
+    }
+   ]
+  },
+  {
+   "id": "SH030",
+   "from": "L64",
+   "type": "flat",
+   "size": "DIAGRAM",
+   "purpose": "Inform: each day ~1.8 ms longer per century.",
+   "layers": [
+    {
+     "name": "spinCount",
+     "draw": "spinCount",
+     "screen": true
+    }
+   ]
+  },
+  {
+   "id": "SH040",
+   "from": "L65",
+   "type": "flat",
+   "size": "DIAGRAM",
+   "purpose": "Myth bust: days do not get shorter; they stop growing.",
+   "layers": [
+    {
+     "name": "myth",
+     "draw": "myth",
+     "screen": true
+    }
+   ],
+   "development": "Myth bust 2"
+  },
+  {
+   "id": "SH050",
+   "from": "L66",
+   "type": "flat",
+   "size": "EWS",
+   "purpose": "Open: the biggest change is the slowest (push toward Earth).",
+   "layers": [
+    {
+     "name": "earthIn",
+     "draw": "earthIn",
+     "screen": true
+    }
+   ]
+  },
+  {
+   "id": "SH060",
+   "from": "L67",
+   "type": "flat",
+   "size": "DIAGRAM",
+   "purpose": "Inform: the tilt (23.4°) gives us seasons; the Moon holds it steady.",
+   "layers": [
+    {
+     "name": "tilt",
+     "draw": "tilt",
+     "screen": true
+    }
+   ],
+   "development": "Tilt diagram"
+  },
+  {
+   "id": "SH070",
+   "from": "L68",
+   "type": "flat",
+   "size": "DIAGRAM",
+   "purpose": "Reveal: alone, the axis drifts.",
+   "layers": [
+    {
+     "name": "drift",
+     "draw": "drift",
+     "screen": true
+    }
+   ]
+  },
+  {
+   "id": "SH080",
+   "from": "L69",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Cut back to people: a park where the seasons could change.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "park.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "far",
+     "env": "park.far",
+     "depth": 55,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "treeline",
+     "env": "park.treeline",
+     "depth": 30,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "lawn",
+     "env": "park.lawn",
+     "depth": 16,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "near",
+     "env": "park.near",
+     "depth": 9,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "wall",
+     "env": "park.wall",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 1,
+       "lamps": 0
+      },
+      "picnic": true
+     }
+    },
+    {
+     "name": "parkPeople",
+     "draw": "parkPeople",
+     "depth": 16,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "track_right",
+    "amount": 0.08,
+    "handheld": 0.08,
+    "target": "parkPeople"
+   },
+   "lights": "day_warm",
+   "fstop": 8,
+   "development": "Back to people: the park"
+  },
+  {
+   "id": "SH090",
+   "from": "L70",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Emphasise: monsoon, winter, harvest, rewritten (weather sweeps through the park).",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "park.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.8,
+       "lamps": 0
+      },
+      "picnic": false
+     }
+    },
+    {
+     "name": "far",
+     "env": "park.far",
+     "depth": 55,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.8,
+       "lamps": 0
+      },
+      "picnic": false
+     }
+    },
+    {
+     "name": "treeline",
+     "env": "park.treeline",
+     "depth": 30,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.8,
+       "lamps": 0
+      },
+      "picnic": false
+     }
+    },
+    {
+     "name": "lawn",
+     "env": "park.lawn",
+     "depth": 16,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.8,
+       "lamps": 0
+      },
+      "picnic": false
+     }
+    },
+    {
+     "name": "near",
+     "env": "park.near",
+     "depth": 9,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.8,
+       "lamps": 0
+      },
+      "picnic": false
+     }
+    },
+    {
+     "name": "wall",
+     "env": "park.wall",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.8,
+       "lamps": 0
+      },
+      "picnic": false
+     }
+    },
+    {
+     "name": "parkPeople",
+     "draw": "parkPeople",
+     "depth": 16,
+     "lit": 0.15,
+     "update": "full"
+    },
+    {
+     "name": "weather",
+     "draw": "weather",
+     "screen": true
+    }
+   ],
+   "camera": {
+    "move": "pull_out",
+    "amount": 0.08,
+    "handheld": 0.06,
+    "target": "parkPeople"
+   },
+   "lights": "day_warm",
+   "fstop": 8,
+   "development": "The seasons shift"
+  }
+ ]
+}

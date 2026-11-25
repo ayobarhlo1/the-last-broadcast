@@ -44,7 +44,7 @@ Nobody stands on a mark. Each character has a **routine** we watch them do, and 
 |---|---|---|---|
 | **YOU** | young the cityian, coral beanie (house cast) | waits at a downtown bus stop, walks home through the dark street by phone torch, looks up | existing |
 | **ROSA** | roadside street-food vendor, headscarf and apron | fans the fire, fries fritters, serves customers, buys a rechargeable lamp | **new** |
-| **Her son** | the teal-hoodie kid (Pip's house design, unnamed in the film) | dodges homework, hangs a ring light in the fig tree, runs a "new Moon" ticket stall | existing design |
+| **Her daughter** | the teal-hoodie kid (Pip's house design, unnamed in the film) | dodges homework, hangs a ring light in the fig tree, runs a "new Moon" ticket stall | existing design |
 | **TOMAS** | fisherman, about 50, cap and singlet | checks the tide at the jetty, refuses to run, pushes his canoe out at dawn | **new** |
 | **ADA** | turtle-patrol volunteer, 20s, teal vest, red torch | walks the beach, sprints to carry hatchlings to the sea, the final image | **new** |
 | **MR. IDRIS** | elder, kaftan and cap | climbs a rooftop at sunset to look for the crescent | **new** |

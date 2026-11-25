@@ -20,8 +20,58 @@
   "moods": [
     {
       "at": "L01",
+      "mood": "tense",
+      "gain": 0.5
+    },
+    {
+      "at": "L06",
       "mood": "piano",
-      "gain": 0.75
+      "gain": 0.6
+    },
+    {
+      "at": "L15",
+      "mood": "silence",
+      "gain": 0
+    },
+    {
+      "at": "L17",
+      "mood": "tense",
+      "gain": 0.45
+    },
+    {
+      "at": "L32",
+      "mood": "hopeful",
+      "gain": 0.5
+    },
+    {
+      "at": "L36",
+      "mood": "piano",
+      "gain": 0.6
+    },
+    {
+      "at": "L45",
+      "mood": "sunny",
+      "gain": 0.45
+    },
+    {
+      "at": "L51",
+      "mood": "piano",
+      "gain": 0.55
+    },
+    {
+      "at": "L60",
+      "mood": "silence",
+      "gain": 0
+    },
+    {
+      "at": "L62",
+      "mood": "tense",
+      "gain": 0.4
+    },
+    {
+      "at": "L71",
+      "mood": "hopeful",
+      "gain": 0.6
     }
   ],
   "cast": [

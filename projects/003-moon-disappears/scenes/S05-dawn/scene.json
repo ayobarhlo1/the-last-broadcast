@@ -1,0 +1,467 @@
+{
+ "id": "S05",
+ "title": "6:00 AM: the tide that stopped",
+ "purpose": "6:00 AM: the tide that stopped",
+ "lights": "day_warm",
+ "atmos": {
+  "haze": 0.003
+ },
+ "overlays": {
+  "captions": true,
+  "hud": false
+ },
+ "shots": [
+  {
+   "id": "SH010",
+   "from": "L32",
+   "type": "stage",
+   "size": "EWS",
+   "purpose": "Establish relief: the Sun comes up over the bay, as it always does.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880,
+      "boats": true
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880,
+      "boats": true
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880,
+      "boats": true
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880,
+      "boats": true
+     }
+    },
+    {
+     "name": "fg",
+     "env": "beach.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880,
+      "boats": true
+     }
+    },
+    {
+     "name": "stamp600",
+     "draw": "stamp600",
+     "screen": true
+    }
+   ],
+   "camera": {
+    "move": "crane_up",
+    "amount": 0.12,
+    "handheld": 0.06,
+    "target": "sand"
+   },
+   "transition_in": {
+    "type": "dip",
+    "motivation": "night to morning"
+   },
+   "fstop": 8,
+   "development": "Dawn: the first sunrise without a Moon",
+   "sfx": [
+    [
+     0,
+     "swell",
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "SH020",
+   "from": "L33",
+   "type": "stage",
+   "size": "FS",
+   "purpose": "Inform: Tomas pushes his boat out at the usual time, toward water that is further away.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880
+     }
+    },
+    {
+     "name": "fg",
+     "env": "beach.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.15,
+      "dryLine": 880
+     }
+    },
+    {
+     "name": "tomasPush",
+     "draw": "tomasPush",
+     "depth": 14,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "track_left",
+    "amount": 0.1,
+    "handheld": 0.12,
+    "target": "tomasPush"
+   },
+   "fstop": 5.6,
+   "board": "L33@6"
+  },
+  {
+   "id": "SH030",
+   "from": "L34",
+   "type": "stage",
+   "size": "INSERT",
+   "purpose": "Emphasise: last night's high-tide line drying in the sun, the sea far below it.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.05,
+      "dryLine": 960,
+      "dryPale": 0.6
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.05,
+      "dryLine": 960,
+      "dryPale": 0.6
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.05,
+      "dryLine": 960,
+      "dryPale": 0.6
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.05,
+      "dryLine": 960,
+      "dryPale": 0.6
+     }
+    }
+   ],
+   "camera": {
+    "move": "push_in",
+    "amount": 0.12,
+    "handheld": 0.08,
+    "target": "sand"
+   },
+   "fstop": 8,
+   "development": "The dry tide line"
+  },
+  {
+   "id": "SH040",
+   "from": "L35",
+   "type": "stage",
+   "size": "WS",
+   "purpose": "Breathe: a flat, barely moving sea; Tomas a speck in his boat.",
+   "layers": [
+    {
+     "name": "sky",
+     "env": "beach.sky",
+     "depth": 90,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.1,
+      "dryLine": 900,
+      "dryPale": 0.5
+     }
+    },
+    {
+     "name": "far",
+     "env": "beach.far",
+     "depth": 45,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.1,
+      "dryLine": 900,
+      "dryPale": 0.5
+     }
+    },
+    {
+     "name": "sea",
+     "env": "beach.sea",
+     "depth": 26,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.1,
+      "dryLine": 900,
+      "dryPale": 0.5
+     }
+    },
+    {
+     "name": "sand",
+     "env": "beach.sand",
+     "depth": 14,
+     "update": "slow",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.1,
+      "dryLine": 900,
+      "dryPale": 0.5
+     }
+    },
+    {
+     "name": "fg",
+     "env": "beach.fg",
+     "depth": 5,
+     "update": "static",
+     "lit": 0,
+     "opts": {
+      "ls": {
+       "light": 0.55,
+       "lamps": 0.1,
+       "moon": 0,
+       "warm": 1
+      },
+      "sunX": 560,
+      "tide": 0.1,
+      "dryLine": 900,
+      "dryPale": 0.5
+     }
+    },
+    {
+     "name": "tomasBoat",
+     "draw": "tomasBoat",
+     "depth": 26,
+     "lit": 0.15,
+     "update": "full"
+    }
+   ],
+   "camera": {
+    "move": "static",
+    "handheld": 0.04,
+    "target": "tomasBoat"
+   },
+   "fstop": 8
+  }
+ ]
+}
