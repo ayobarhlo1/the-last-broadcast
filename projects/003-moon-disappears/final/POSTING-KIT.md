@@ -1,6 +1,6 @@
 # Posting kit: The Last Broadcast No. 03, "What If the Moon Disappeared Tonight?"
 
-> Chapter times below use **scratch timing**. I'll regenerate them from your real voice-over before you post.
+> Chapter times are from your recorded voice-over (final edit, 6:12 incl. the end screen).
 
 ## Title (pick one; A is the search title)
 - **A (recommended):** What If the Moon Disappeared Tonight?
@@ -14,7 +14,7 @@
 ## Description
 At 9:00 PM tonight the Moon disappears. No flash, no sound. It's simply gone.
 
-We follow a seaside city through the first night without it, and the years after: a street-food vendor who loses her light, an old fisherman who refuses to run from a tsunami that never comes, a turtle volunteer racing to save hatchlings crawling the wrong way, and a little girl who asks the question nobody can answer.
+We follow a seaside city through the first night without it, and the years after: a street-food vendor who loses her light, an old fisherman who refuses to run from a tsunami that never comes, a turtle volunteer racing to save hatchlings crawling the wrong way, and a child who asks the question nobody can answer.
 
 Then we jump millions of years ahead and look at what losing the Moon really does to our days, our tides and Earth's tilt.
 
@@ -22,16 +22,16 @@ Watch the companion film: What If the Sun Disappeared for 24 Hours? ▶ [link to
 
 **Chapters**
 0:00 Three nights from now
-0:28 8:52 PM: a city under a full Moon
-1:32 9:00 PM: gone
-2:10 9:20 PM: the wave that never comes
-2:59 6:00 AM: the tide that stopped
-3:29 Night 3: lost in the dark
-4:16 Week 1: the city adjusts
-4:48 Day 29: no new month
-5:24 Years later
-5:53 Millions of years: the long clock
-6:49 Tonight
+0:22 8:52 PM: a city under a full Moon
+1:12 9:00 PM: gone
+1:46 9:20 PM: the wave that never comes
+2:25 6:00 AM: the tide that stopped
+2:48 Night 3: lost in the dark
+3:23 Week 1: the city adjusts
+3:44 Day 29: no new month
+4:14 Years later
+4:37 Millions of years: the long clock
+5:26 Tonight
 
 **Sources**
 - NOAA Ocean Service, *Tides and Water Levels* (what causes tides; spring and neap tides)
