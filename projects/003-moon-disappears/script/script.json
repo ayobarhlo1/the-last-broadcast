@@ -3,28 +3,484 @@
   "no": "03",
   "lead_in": 0.4,
   "voice": {
-    "voice": "VALE: warm, composed female news-anchor voice (30\u201340) with a hint of a smile. Same ElevenLabs voice every episode.",
+    "voice": "THE OBSERVER: a warm, intimate documentary narrator (35–55), unhurried, with a storyteller's smile. A Nigerian-accented English narrator is recommended (authentic to Lagos, and the names land naturally); a neutral warm narrator also works. In ElevenLabs Voice Library search 'documentary narrator', 'storyteller', 'Nigerian narrator'. Use this voice for every observer-style film.",
     "model": "Eleven v3 (most expressive) or Eleven Multilingual v2 (most consistent)",
-    "settings": "Stability 45\u201355%, Similarity 75%, Style 15\u201325%, Speaker boost on, Speed 1.0",
-    "direction": "Calm, professional, quietly amused. Never shouts; big words land through a pause, not volume."
+    "settings": "Stability 50–60%, Similarity 75%, Style 15–20%, Speaker boost on, Speed 0.95–1.0",
+    "direction": "A nature documentary about people. The narrator watches life with affection and dry humour, never panics, never sells. Big moments land through quiet and pauses, not volume. Brisk and funny in the WAVE and WEEK 1 sections; hushed for the turtles and the grandmother; wonder at the end."
   },
   "lines": [
     {
       "id": "L01",
-      "text": "TODO cold-open line: the calm normal before the change.",
-      "direction": "",
+      "text": "Three nights from now, on a beach in Lekki, a baby turtle will crawl the wrong way.",
+      "direction": "Hushed, intimate. A storyteller leaning close.",
       "pause": 0.4
     },
     {
       "id": "L02",
-      "text": "TODO the moment it changes. ^WORD^.",
-      "direction": "Beat before the SLAM word.",
+      "text": "Away from the sea. Towards the city lights.",
+      "direction": "Slow. Let the image land.",
+      "pause": 0.5
+    },
+    {
+      "id": "L03",
+      "text": "It isn't lost because of anything it did.",
+      "direction": "Gentle.",
+      "pause": 0.3
+    },
+    {
+      "id": "L04",
+      "text": "It's lost because tonight, at exactly nine o'clock…",
+      "direction": "Slow down on 'nine o'clock'. Hold the breath.",
+      "pause": 0.4
+    },
+    {
+      "id": "L05",
+      "text": "the *Moon* is going to disappear.",
+      "direction": "Quiet, certain. No drama in the voice; the silence after does the work.",
+      "pause": 1.0
+    },
+    {
+      "id": "M1",
+      "silent": 4.0,
+      "text": "",
+      "direction": "Title card: WHAT IF THE MOON DISAPPEARED TONIGHT? Music + SFX only."
+    },
+    {
+      "id": "L06",
+      "text": "Eight fifty-two p.m. Lagos, under a full Moon.",
+      "direction": "Say 'eight fifty-two P M'. Calm, observational, like opening a nature documentary.",
+      "pause": 0.4
+    },
+    {
+      "id": "L07",
+      "text": "The light has gone off again in Surulere. Nobody is surprised.",
+      "direction": "Dry, affectionate humour.",
+      "pause": 0.35
+    },
+    {
+      "id": "L08",
+      "text": "On a corner, Iya Bisi fries akara by moonlight, the way her mother did.",
+      "direction": "Warm. 'EE-ya BEE-see', 'ah-KAH-rah'.",
+      "pause": 0.3
+    },
+    {
+      "id": "L09",
+      "text": "Her son is supposed to be doing homework. He is not.",
+      "direction": "Deadpan on 'He is not.'",
+      "pause": 0.4
+    },
+    {
+      "id": "L10",
+      "text": "Across the lagoon, a fisherman named Bayo checks the water. The tide is high, right on time.",
+      "direction": "'BAH-yo'. Easy, unhurried.",
+      "pause": 0.3
+    },
+    {
+      "id": "L11",
+      "text": "On Lekki beach, Ada and two volunteers walk the sand, looking for turtle nests.",
+      "direction": "'AH-dah'. Light.",
+      "pause": 0.3
+    },
+    {
+      "id": "L12",
+      "text": "And at Ojuelegba bus stop, scrolling your phone, three minutes from home… is you.",
+      "direction": "'oh-jweh-LEH-gbah'. Small smile on 'is you'.",
+      "pause": 0.5
+    },
+    {
+      "id": "L13",
+      "text": "Millions of people. Not one of them is looking up.",
+      "direction": "Soft.",
+      "pause": 0.3
+    },
+    {
+      "id": "L14",
+      "text": "Why would they? It's been up there every night for four and a half billion years.",
+      "direction": "Matter-of-fact, a touch wistful.",
       "pause": 0.6
     },
     {
-      "id": "H1",
-      "text": "TODO chapter call.",
-      "direction": "Crisp chapter call.",
+      "id": "L15",
+      "text": "Nine o'clock.",
+      "direction": "Very quiet. Long beat after.",
+      "pause": 1.0
+    },
+    {
+      "id": "L16",
+      "text": "No flash. No sound. It's just… ^GONE^.",
+      "direction": "Three short phrases. Pause before 'gone'; say it almost in a whisper.",
+      "pause": 1.2
+    },
+    {
+      "id": "L17",
+      "text": "And Lagos goes *dark*.",
+      "direction": "Low.",
+      "pause": 0.4
+    },
+    {
+      "id": "L18",
+      "text": "Not power-cut dark. New-moon dark. Except this time, the Moon isn't coming back.",
+      "direction": "Build gently through the line; land on 'coming back'.",
+      "pause": 0.4
+    },
+    {
+      "id": "L19",
+      "text": "A full Moon gives about a *quarter of a lux*. Starlight gives a hundred times less.",
+      "direction": "Clear, explanatory, not lecturing. 'a quarter of a lux'.",
+      "pause": 0.3
+    },
+    {
+      "id": "L20",
+      "text": "On the corner, Iya Bisi can no longer see her oil.",
+      "direction": "Close and concerned.",
+      "pause": 0.3
+    },
+    {
+      "id": "L21",
+      "text": "At the bus stop, a hundred phone torches click on at once.",
+      "direction": "A little lift, almost wonder.",
+      "pause": 0.3
+    },
+    {
+      "id": "L22",
+      "text": "And you finally look up.",
+      "direction": "Soft, slow.",
+      "pause": 0.8
+    },
+    {
+      "id": "L23",
+      "text": "By nine twenty, the voice notes have started.",
+      "direction": "Brisk; the pace picks up here.",
+      "pause": 0.2
+    },
+    {
+      "id": "L24",
+      "text": "*Tsunami* coming. Leave the beach. Forward to everyone.",
+      "direction": "Read like a panicked WhatsApp message, but still in the narrator's voice: quick, clipped.",
+      "pause": 0.3
+    },
+    {
+      "id": "L25",
+      "text": "Bar Beach empties in minutes.",
+      "direction": "Fast.",
+      "pause": 0.3
+    },
+    {
+      "id": "L26",
+      "text": "But Bayo doesn't run. He's been reading this water for thirty years. He just watches.",
+      "direction": "Slow back down. Respect in the voice.",
+      "pause": 0.5
+    },
+    {
+      "id": "L27",
+      "text": "And here's the strange part.",
+      "direction": "Lean in.",
+      "pause": 0.4
+    },
+    {
+      "id": "L28",
+      "text": "No wave comes. Nothing comes.",
+      "direction": "Quiet.",
+      "pause": 0.5
+    },
+    {
+      "id": "L29",
+      "text": "The Moon was the thing *pulling* on the sea. Take it away, and the ocean doesn't attack. It *relaxes*.",
+      "direction": "Explain like a secret. Light weight on 'pulling' and 'relaxes'.",
+      "pause": 0.3
+    },
+    {
+      "id": "L30",
+      "text": "The Moon's pull on our tides is about *twice* the Sun's.",
+      "direction": "Clear.",
+      "pause": 0.25
+    },
+    {
+      "id": "L31",
+      "text": "So the tide doesn't vanish. The Sun keeps a smaller one. Here in Lagos, it shrinks to *less than half*.",
+      "direction": "Steady.",
+      "pause": 0.6
+    },
+    {
+      "id": "L32",
+      "text": "Six a.m. The Sun comes up. Of course it does.",
+      "direction": "Say 'six A M'. Relief, a little humour.",
+      "pause": 0.3
+    },
+    {
+      "id": "L33",
+      "text": "Bayo pushes his canoe out at the usual time. But the water hasn't come in as far as it used to.",
+      "direction": "Observational, slightly puzzled.",
+      "pause": 0.3
+    },
+    {
+      "id": "L34",
+      "text": "On the sand, last night's high-tide line is already drying. The sea won't reach it again.",
+      "direction": "Quiet, final.",
+      "pause": 0.3
+    },
+    {
+      "id": "L35",
+      "text": "No more spring tides. No more king tides. Just a sea that barely breathes.",
+      "direction": "Slow, almost poetic.",
+      "pause": 0.8
+    },
+    {
+      "id": "L36",
+      "text": "Night three. On Lekki beach, a nest hatches.",
+      "direction": "Hushed, tender.",
+      "pause": 0.3
+    },
+    {
+      "id": "L37",
+      "text": "For millions of years, hatchlings have found the sea by crawling towards the brightest horizon.",
+      "direction": "Gentle explanation.",
+      "pause": 0.25
+    },
+    {
+      "id": "L38",
+      "text": "The horizon where moonlight shone on the water.",
+      "direction": "Soft.",
+      "pause": 0.4
+    },
+    {
+      "id": "L39",
+      "text": "Tonight, the brightest thing is *Lagos*.",
+      "direction": "Beat before 'Lagos'.",
+      "pause": 0.3
+    },
+    {
+      "id": "L40",
+      "text": "So they turn around.",
+      "direction": "Heavy, simple.",
+      "pause": 0.6
+    },
+    {
+      "id": "L41",
+      "text": "Ada runs. She gathers them in a bucket, one by one, and carries them to the waves.",
+      "direction": "Urgent, then warm on 'to the waves'.",
+      "pause": 0.4
+    },
+    {
+      "id": "L42",
+      "text": "All over the world, the dark is confusing creatures that used the Moon as a clock.",
+      "direction": "Wider, documentary.",
+      "pause": 0.25
+    },
+    {
+      "id": "L43",
+      "text": "Corals that spawn after a full Moon. Beetles that steer by moonlight.",
+      "direction": "Two clean beats.",
+      "pause": 0.25
+    },
+    {
+      "id": "L44",
+      "text": "Some may never get the signal again.",
+      "direction": "Soft, sad.",
+      "pause": 0.8
+    },
+    {
+      "id": "L45",
+      "text": "A week later, Lagos has done what Lagos does.",
+      "direction": "Turn: warm humour returns. Smile in the voice.",
+      "pause": 0.25
+    },
+    {
+      "id": "L46",
+      "text": "It's *adjusted*.",
+      "direction": "Dry.",
+      "pause": 0.3
+    },
+    {
+      "id": "L47",
+      "text": "Iya Bisi has bought a rechargeable lamp. Business is fine.",
+      "direction": "Brisk, amused.",
+      "pause": 0.25
+    },
+    {
+      "id": "L48",
+      "text": "Her son has hung a ring light in the mango tree, and is charging the neighbours fifty naira to see the new Moon.",
+      "direction": "Building comic rhythm; 'fifty naira' crisp.",
+      "pause": 0.3
+    },
+    {
+      "id": "L49",
+      "text": "Mr. Hale insists he was never afraid of werewolves anyway.",
+      "direction": "Deadpan.",
+      "pause": 0.25
+    },
+    {
+      "id": "L50",
+      "text": "And BringBackTheMoon has been trending for seven days straight.",
+      "direction": "Say 'hashtag Bring Back The Moon'. Light.",
+      "pause": 0.6
+    },
+    {
+      "id": "L51",
+      "text": "Day twenty-nine. On a rooftop in Agege, Baba Sule climbs up at sunset, as he does every month.",
+      "direction": "Respectful, slower. 'BAH-bah SOO-leh', 'ah-GEH-geh'.",
+      "pause": 0.3
+    },
+    {
+      "id": "L52",
+      "text": "He's looking for the thin crescent that begins a new month.",
+      "direction": "Gentle.",
+      "pause": 0.25
+    },
+    {
+      "id": "L53",
+      "text": "For fourteen hundred years, that sliver of light has told millions when to fast, and when to feast.",
+      "direction": "Warm, reverent.",
+      "pause": 0.4
+    },
+    {
+      "id": "L54",
+      "text": "Tonight, the sky is empty.",
+      "direction": "Quiet.",
+      "pause": 0.4
+    },
+    {
+      "id": "L55",
+      "text": "Even the word *month* comes from the Moon. And now there's nothing left to count.",
+      "direction": "Thoughtful.",
+      "pause": 0.8
+    },
+    {
+      "id": "L56",
+      "text": "Years pass.",
+      "direction": "Very soft.",
+      "pause": 0.5
+    },
+    {
+      "id": "L57",
+      "text": "In a compound in Surulere, Iya Bisi's mother gathers the children, the way she always has.",
+      "direction": "Warm, nostalgic.",
+      "pause": 0.3
+    },
+    {
+      "id": "L58",
+      "text": "She tells them the old story of why the Sun and the Moon live in the sky.",
+      "direction": "Storyteller's lilt.",
+      "pause": 0.3
+    },
+    {
+      "id": "L59",
+      "text": "But the youngest, born after that night, stops her.",
+      "direction": "Slow.",
+      "pause": 0.4
+    },
+    {
+      "id": "L60",
+      "text": "'Grandma… what's a Moon?'",
+      "direction": "Gently, as the narrator quoting a small child. Do not do a child voice; just soften.",
+      "pause": 1.2
+    },
+    {
+      "id": "L61",
+      "text": "Some things, you only notice when they're gone.",
+      "direction": "Whispered. The emotional heart of the film.",
+      "pause": 1.2
+    },
+    {
+      "id": "L62",
+      "text": "And the Moon's absence keeps working, long after we stop talking about it.",
+      "direction": "Rebuild: cooler, wider.",
+      "pause": 0.25
+    },
+    {
+      "id": "L63",
+      "text": "For billions of years, its pull has been slowly braking our planet's spin.",
+      "direction": "Clear science voice.",
+      "pause": 0.25
+    },
+    {
+      "id": "L64",
+      "text": "That's why each day grows longer, by nearly *two thousandths of a second* every century.",
+      "direction": "Clear; enjoy the tiny number.",
+      "pause": 0.3
+    },
+    {
+      "id": "L65",
+      "text": "Without the Moon, our days don't get shorter. They just stop getting longer.",
+      "direction": "Myth-bust, with a small smile.",
+      "pause": 0.5
+    },
+    {
+      "id": "L66",
+      "text": "But the biggest change is the slowest.",
+      "direction": "Lean in.",
+      "pause": 0.3
+    },
+    {
+      "id": "L67",
+      "text": "The Moon has been holding Earth's tilt steady, at about *twenty-three and a half degrees*. That tilt gives us our seasons.",
+      "direction": "Steady.",
+      "pause": 0.25
+    },
+    {
+      "id": "L68",
+      "text": "Alone, Earth's axis is free to *drift*.",
+      "direction": "Ominous, quiet.",
+      "pause": 0.3
+    },
+    {
+      "id": "L69",
+      "text": "Scientists still argue about how far. But over millions of years, the seasons themselves could change.",
+      "direction": "Measured, honest.",
+      "pause": 0.25
+    },
+    {
+      "id": "L70",
+      "text": "Rainy season. Harmattan. The whole calendar of life… rewritten.",
+      "direction": "Three beats, then slow.",
+      "pause": 0.8
+    },
+    {
+      "id": "L71",
+      "text": "But tonight, on Lekki beach, it's just Ada, and one last turtle.",
+      "direction": "Back to intimate. Warm.",
+      "pause": 0.3
+    },
+    {
+      "id": "L72",
+      "text": "She switches on a red torch, and walks it to the water.",
+      "direction": "Tender.",
+      "pause": 0.4
+    },
+    {
+      "id": "L73",
+      "text": "Above her, the Milky Way is blazing, brighter than she has ever seen it.",
+      "direction": "Wonder.",
+      "pause": 0.4
+    },
+    {
+      "id": "L74",
+      "text": "We lost the light that kept our time.",
+      "direction": "Slow.",
+      "pause": 0.4
+    },
+    {
+      "id": "L75",
+      "text": "But the dark gave us something back.",
+      "direction": "Slower.",
+      "pause": 0.5
+    },
+    {
+      "id": "L76",
+      "text": "*Everything else*.",
+      "direction": "Almost a whisper. Long silence after.",
+      "pause": 1.6
+    },
+    {
+      "id": "L77",
+      "text": "What would you miss most if the Moon was gone? Tell me in the comments.",
+      "direction": "Warm, direct to camera, conversational.",
+      "pause": 0.4
+    },
+    {
+      "id": "L78",
+      "text": "And if you think losing the Moon is bad, see what happens when the Sun disappears. It's right here.",
+      "direction": "Inviting, a little playful. End-screen link to No. 02.",
       "pause": 1.0
     }
   ]

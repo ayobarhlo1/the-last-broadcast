@@ -1,0 +1,179 @@
+# ElevenLabs voiceover — What If the Moon Disappeared Tonight?
+
+## Voice setup
+
+- **Voice:** THE OBSERVER: a warm, intimate documentary narrator (35–55), unhurried, with a storyteller's smile. A Nigerian-accented English narrator is recommended (authentic to Lagos, and the names land naturally); a neutral warm narrator also works. In ElevenLabs Voice Library search 'documentary narrator', 'storyteller', 'Nigerian narrator'. Use this voice for every observer-style film.
+- **Model:** Eleven v3 (most expressive) or Eleven Multilingual v2 (most consistent)
+- **Settings:** Stability 50–60%, Similarity 75%, Style 15–20%, Speaker boost on, Speed 0.95–1.0
+- **Delivery:** A nature documentary about people. The narrator watches life with affection and dry humour, never panics, never sells. Big moments land through quiet and pauses, not volume. Brisk and funny in the WAVE and WEEK 1 sections; hushed for the turtles and the grandmother; wonder at the end.
+
+## How to export
+
+1. Generate **one clip per line** below (or a few long takes and run `tools/split_voice.py`).
+2. Name each clip exactly as its ID: `L01.mp3`, `L02.mp3`, `H1.mp3` …
+3. Put them in `audio/voice/` inside the project.
+4. Re-run `tools/plan.py`: every shot, caption, sound effect and music change re-times itself to the real voice.
+
+| ID | Line | Direction |
+|---|---|---|
+| `L01` | Three nights from now, on a beach in Lekki, a baby turtle will crawl the wrong way. | Hushed, intimate. A storyteller leaning close. |
+| `L02` | Away from the sea. Towards the city lights. | Slow. Let the image land. |
+| `L03` | It isn't lost because of anything it did. | Gentle. |
+| `L04` | It's lost because tonight, at exactly nine o'clock… | Slow down on 'nine o'clock'. Hold the breath. |
+| `L05` | the **Moon** is going to disappear. | Quiet, certain. No drama in the voice; the silence after does the work. |
+| `L06` | Eight fifty-two p.m. Lagos, under a full Moon. | Say 'eight fifty-two P M'. Calm, observational, like opening a nature documentary. |
+| `L07` | The light has gone off again in Surulere. Nobody is surprised. | Dry, affectionate humour. |
+| `L08` | On a corner, Iya Bisi fries akara by moonlight, the way her mother did. | Warm. 'EE-ya BEE-see', 'ah-KAH-rah'. |
+| `L09` | Her son is supposed to be doing homework. He is not. | Deadpan on 'He is not.' |
+| `L10` | Across the lagoon, a fisherman named Bayo checks the water. The tide is high, right on time. | 'BAH-yo'. Easy, unhurried. |
+| `L11` | On Lekki beach, Ada and two volunteers walk the sand, looking for turtle nests. | 'AH-dah'. Light. |
+| `L12` | And at Ojuelegba bus stop, scrolling your phone, three minutes from home… is you. | 'oh-jweh-LEH-gbah'. Small smile on 'is you'. |
+| `L13` | Millions of people. Not one of them is looking up. | Soft. |
+| `L14` | Why would they? It's been up there every night for four and a half billion years. | Matter-of-fact, a touch wistful. |
+| `L15` | Nine o'clock. | Very quiet. Long beat after. |
+| `L16` | No flash. No sound. It's just… ***GONE***. | Three short phrases. Pause before 'gone'; say it almost in a whisper. |
+| `L17` | And Lagos goes **dark**. | Low. |
+| `L18` | Not power-cut dark. New-moon dark. Except this time, the Moon isn't coming back. | Build gently through the line; land on 'coming back'. |
+| `L19` | A full Moon gives about a **quarter of a lux**. Starlight gives a hundred times less. | Clear, explanatory, not lecturing. 'a quarter of a lux'. |
+| `L20` | On the corner, Iya Bisi can no longer see her oil. | Close and concerned. |
+| `L21` | At the bus stop, a hundred phone torches click on at once. | A little lift, almost wonder. |
+| `L22` | And you finally look up. | Soft, slow. |
+| `L23` | By nine twenty, the voice notes have started. | Brisk; the pace picks up here. |
+| `L24` | **Tsunami** coming. Leave the beach. Forward to everyone. | Read like a panicked WhatsApp message, but still in the narrator's voice: quick, clipped. |
+| `L25` | Bar Beach empties in minutes. | Fast. |
+| `L26` | But Bayo doesn't run. He's been reading this water for thirty years. He just watches. | Slow back down. Respect in the voice. |
+| `L27` | And here's the strange part. | Lean in. |
+| `L28` | No wave comes. Nothing comes. | Quiet. |
+| `L29` | The Moon was the thing **pulling** on the sea. Take it away, and the ocean doesn't attack. It **relaxes**. | Explain like a secret. Light weight on 'pulling' and 'relaxes'. |
+| `L30` | The Moon's pull on our tides is about **twice** the Sun's. | Clear. |
+| `L31` | So the tide doesn't vanish. The Sun keeps a smaller one. Here in Lagos, it shrinks to **less than half**. | Steady. |
+| `L32` | Six a.m. The Sun comes up. Of course it does. | Say 'six A M'. Relief, a little humour. |
+| `L33` | Bayo pushes his canoe out at the usual time. But the water hasn't come in as far as it used to. | Observational, slightly puzzled. |
+| `L34` | On the sand, last night's high-tide line is already drying. The sea won't reach it again. | Quiet, final. |
+| `L35` | No more spring tides. No more king tides. Just a sea that barely breathes. | Slow, almost poetic. |
+| `L36` | Night three. On Lekki beach, a nest hatches. | Hushed, tender. |
+| `L37` | For millions of years, hatchlings have found the sea by crawling towards the brightest horizon. | Gentle explanation. |
+| `L38` | The horizon where moonlight shone on the water. | Soft. |
+| `L39` | Tonight, the brightest thing is **Lagos**. | Beat before 'Lagos'. |
+| `L40` | So they turn around. | Heavy, simple. |
+| `L41` | Ada runs. She gathers them in a bucket, one by one, and carries them to the waves. | Urgent, then warm on 'to the waves'. |
+| `L42` | All over the world, the dark is confusing creatures that used the Moon as a clock. | Wider, documentary. |
+| `L43` | Corals that spawn after a full Moon. Beetles that steer by moonlight. | Two clean beats. |
+| `L44` | Some may never get the signal again. | Soft, sad. |
+| `L45` | A week later, Lagos has done what Lagos does. | Turn: warm humour returns. Smile in the voice. |
+| `L46` | It's **adjusted**. | Dry. |
+| `L47` | Iya Bisi has bought a rechargeable lamp. Business is fine. | Brisk, amused. |
+| `L48` | Her son has hung a ring light in the mango tree, and is charging the neighbours fifty naira to see the new Moon. | Building comic rhythm; 'fifty naira' crisp. |
+| `L49` | Mr. Hale insists he was never afraid of werewolves anyway. | Deadpan. |
+| `L50` | And BringBackTheMoon has been trending for seven days straight. | Say 'hashtag Bring Back The Moon'. Light. |
+| `L51` | Day twenty-nine. On a rooftop in Agege, Baba Sule climbs up at sunset, as he does every month. | Respectful, slower. 'BAH-bah SOO-leh', 'ah-GEH-geh'. |
+| `L52` | He's looking for the thin crescent that begins a new month. | Gentle. |
+| `L53` | For fourteen hundred years, that sliver of light has told millions when to fast, and when to feast. | Warm, reverent. |
+| `L54` | Tonight, the sky is empty. | Quiet. |
+| `L55` | Even the word **month** comes from the Moon. And now there's nothing left to count. | Thoughtful. |
+| `L56` | Years pass. | Very soft. |
+| `L57` | In a compound in Surulere, Iya Bisi's mother gathers the children, the way she always has. | Warm, nostalgic. |
+| `L58` | She tells them the old story of why the Sun and the Moon live in the sky. | Storyteller's lilt. |
+| `L59` | But the youngest, born after that night, stops her. | Slow. |
+| `L60` | 'Grandma… what's a Moon?' | Gently, as the narrator quoting a small child. Do not do a child voice; just soften. |
+| `L61` | Some things, you only notice when they're gone. | Whispered. The emotional heart of the film. |
+| `L62` | And the Moon's absence keeps working, long after we stop talking about it. | Rebuild: cooler, wider. |
+| `L63` | For billions of years, its pull has been slowly braking our planet's spin. | Clear science voice. |
+| `L64` | That's why each day grows longer, by nearly **two thousandths of a second** every century. | Clear; enjoy the tiny number. |
+| `L65` | Without the Moon, our days don't get shorter. They just stop getting longer. | Myth-bust, with a small smile. |
+| `L66` | But the biggest change is the slowest. | Lean in. |
+| `L67` | The Moon has been holding Earth's tilt steady, at about **twenty-three and a half degrees**. That tilt gives us our seasons. | Steady. |
+| `L68` | Alone, Earth's axis is free to **drift**. | Ominous, quiet. |
+| `L69` | Scientists still argue about how far. But over millions of years, the seasons themselves could change. | Measured, honest. |
+| `L70` | Rainy season. Harmattan. The whole calendar of life… rewritten. | Three beats, then slow. |
+| `L71` | But tonight, on Lekki beach, it's just Ada, and one last turtle. | Back to intimate. Warm. |
+| `L72` | She switches on a red torch, and walks it to the water. | Tender. |
+| `L73` | Above her, the Milky Way is blazing, brighter than she has ever seen it. | Wonder. |
+| `L74` | We lost the light that kept our time. | Slow. |
+| `L75` | But the dark gave us something back. | Slower. |
+| `L76` | **Everything else**. | Almost a whisper. Long silence after. |
+| `L77` | What would you miss most if the Moon was gone? Tell me in the comments. | Warm, direct to camera, conversational. |
+| `L78` | And if you think losing the Moon is bad, see what happens when the Sun disappears. It's right here. | Inviting, a little playful. End-screen link to No. 02. |
+
+## Plain text
+
+```
+Three nights from now, on a beach in Lekki, a baby turtle will crawl the wrong way.
+Away from the sea. Towards the city lights.
+It isn't lost because of anything it did.
+It's lost because tonight, at exactly nine o'clock…
+the Moon is going to disappear.
+Eight fifty-two p.m. Lagos, under a full Moon.
+The light has gone off again in Surulere. Nobody is surprised.
+On a corner, Iya Bisi fries akara by moonlight, the way her mother did.
+Her son is supposed to be doing homework. He is not.
+Across the lagoon, a fisherman named Bayo checks the water. The tide is high, right on time.
+On Lekki beach, Ada and two volunteers walk the sand, looking for turtle nests.
+And at Ojuelegba bus stop, scrolling your phone, three minutes from home… is you.
+Millions of people. Not one of them is looking up.
+Why would they? It's been up there every night for four and a half billion years.
+Nine o'clock.
+No flash. No sound. It's just… GONE.
+And Lagos goes dark.
+Not power-cut dark. New-moon dark. Except this time, the Moon isn't coming back.
+A full Moon gives about a quarter of a lux. Starlight gives a hundred times less.
+On the corner, Iya Bisi can no longer see her oil.
+At the bus stop, a hundred phone torches click on at once.
+And you finally look up.
+By nine twenty, the voice notes have started.
+Tsunami coming. Leave the beach. Forward to everyone.
+Bar Beach empties in minutes.
+But Bayo doesn't run. He's been reading this water for thirty years. He just watches.
+And here's the strange part.
+No wave comes. Nothing comes.
+The Moon was the thing pulling on the sea. Take it away, and the ocean doesn't attack. It relaxes.
+The Moon's pull on our tides is about twice the Sun's.
+So the tide doesn't vanish. The Sun keeps a smaller one. Here in Lagos, it shrinks to less than half.
+Six a.m. The Sun comes up. Of course it does.
+Bayo pushes his canoe out at the usual time. But the water hasn't come in as far as it used to.
+On the sand, last night's high-tide line is already drying. The sea won't reach it again.
+No more spring tides. No more king tides. Just a sea that barely breathes.
+Night three. On Lekki beach, a nest hatches.
+For millions of years, hatchlings have found the sea by crawling towards the brightest horizon.
+The horizon where moonlight shone on the water.
+Tonight, the brightest thing is Lagos.
+So they turn around.
+Ada runs. She gathers them in a bucket, one by one, and carries them to the waves.
+All over the world, the dark is confusing creatures that used the Moon as a clock.
+Corals that spawn after a full Moon. Beetles that steer by moonlight.
+Some may never get the signal again.
+A week later, Lagos has done what Lagos does.
+It's adjusted.
+Iya Bisi has bought a rechargeable lamp. Business is fine.
+Her son has hung a ring light in the mango tree, and is charging the neighbours fifty naira to see the new Moon.
+Mr. Hale insists he was never afraid of werewolves anyway.
+And BringBackTheMoon has been trending for seven days straight.
+Day twenty-nine. On a rooftop in Agege, Baba Sule climbs up at sunset, as he does every month.
+He's looking for the thin crescent that begins a new month.
+For fourteen hundred years, that sliver of light has told millions when to fast, and when to feast.
+Tonight, the sky is empty.
+Even the word month comes from the Moon. And now there's nothing left to count.
+Years pass.
+In a compound in Surulere, Iya Bisi's mother gathers the children, the way she always has.
+She tells them the old story of why the Sun and the Moon live in the sky.
+But the youngest, born after that night, stops her.
+'Grandma… what's a Moon?'
+Some things, you only notice when they're gone.
+And the Moon's absence keeps working, long after we stop talking about it.
+For billions of years, its pull has been slowly braking our planet's spin.
+That's why each day grows longer, by nearly two thousandths of a second every century.
+Without the Moon, our days don't get shorter. They just stop getting longer.
+But the biggest change is the slowest.
+The Moon has been holding Earth's tilt steady, at about twenty-three and a half degrees. That tilt gives us our seasons.
+Alone, Earth's axis is free to drift.
+Scientists still argue about how far. But over millions of years, the seasons themselves could change.
+Rainy season. Harmattan. The whole calendar of life… rewritten.
+But tonight, on Lekki beach, it's just Ada, and one last turtle.
+She switches on a red torch, and walks it to the water.
+Above her, the Milky Way is blazing, brighter than she has ever seen it.
+We lost the light that kept our time.
+But the dark gave us something back.
+Everything else.
+What would you miss most if the Moon was gone? Tell me in the comments.
+And if you think losing the Moon is bad, see what happens when the Sun disappears. It's right here.
+```
