@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-900.ttf);font-weight:900}
+@font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-800.ttf);font-weight:800}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+</style></head><body>
+<svg id="fx" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg>
+<script src="../cast/cast.js"></script>
+<script>
+/* =====================================================================
+   STORY VOLTAGE — animation player (episode 01 preview)
+   renderFrame(t) composes one frame: plate bg + bloom -> animated cast
+   -> fg plate -> signal FX -> grade/grain/vignette -> captions/titles.
+   ===================================================================== */
+const Q = new URLSearchParams(location.search);
+const DIR = Q.get('dir');            // preview dir relative to this page
+const P = DIR + '/plates/';
+document.write(`<script src="${DIR}/timeline.js"><\/script><script src="${DIR}/plates/anchors.js"><\/script>`);
+</script>
+<script>
+const INK = '#1C1730';
+const clamp = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease = x => x<.5 ? 2*x*x : 1-Math.pow(-2*x+2,2)/2;
+const lerp = (a,b,u)=>a+(b-a)*u;
+// keyframed value: keys [[t, v], ...] with easing; v may be number or [x,y]
+function kf(keys, t){
+  if(t <= keys[0][0]) return keys[0][1];
+  for(let i=0;i<keys.length-1;i++){ const [t0,v0] = keys[i], [t1,v1] = keys[i+1];
+    if(t <= t1){ const u = ease(clamp((t-t0)/Math.max(1e-6,t1-t0)));
+      return Array.isArray(v0) ? v0.map((x,k)=>lerp(x, v1[k], u)) : lerp(v0, v1, u); } }
+  return keys[keys.length-1][1];
+}
+// step value (expressions/poses)
+const step = (keys, t) => { let v = keys[0][1]; for(const [k, x] of keys) if(t >= k) v = x; return v; };
+// natural blinks (+ forced blink around expression changes)
+function blink(t, seed=0, extra=[]){
+  const per = 3.1 + (seed%3)*0.45; let ph = ((t + seed*1.37) % per);
+  let b = ph < 0.16 ? Math.sin(ph/0.16*Math.PI) : 0;
+  for(const e of extra){ const d = Math.abs(t-e); if(d < 0.09) b = Math.max(b, 1 - d/0.09); }
+  return b;
+}
+function talk(id, t){
+  const L = TL.talk[id]; if(!L) return 0;
+  const k = Math.floor((t - L.start) * TL.fps); if(k < 0 || k >= L.env.length) return 0;
+  return L.env[k];
+}
+const breath = (t, s=0) => Math.sin(t*2.1 + s);
+
+/* ---------------- characters per shot ---------------- */
+function A(cam, seat){ return ANCHORS[cam][seat]; }
+function cast(shot, lt, t){
+  const out = [];
+  const add = (id, cam, seat, o, extra={}) => { const a = A(cam, seat); out.push({id, x:a.x + (extra.dx||0), y:a.y + (extra.dy||0), s:a.s*(extra.k||1), o, tray:extra.tray, blur:extra.blur}); };
+  const T = t;
+  switch(shot.id){
+  case 'A': {
+    add('mia','A','mia', {view:'q', pose:'idle', expr:'neutral', look:[0.2,0.7], blink:blink(T,1), breath:breath(T), headRot:-3+Math.sin(T*1.1)*1});
+    const bob = Math.abs(Math.sin(T*3.2))*6;
+    add('noah','A','noahStand', {view:'qL', pose:'hold', expr:'awkward', look:[0.9,0], blink:blink(T,2), breath:breath(T,1), headRot:2+Math.sin(T*2)*1.5}, {tray:true, dy:-bob*0});
+    break; }
+  case 'B': case 'B2': {
+    const greet = shot.id==='B' ? 5.45 : 0;
+    const miaExpr = shot.id==='B' ? step([[0,'neutral'],[greet,'happy']], T) : 'awkward';
+    const miaLook = shot.id==='B' ? kf([[0,[0.1,0.7]],[greet-0.1,[0.1,0.7]],[greet+0.2,[0.9,-0.1]]], T) : [0.9,0];
+    const miaTilt = shot.id==='B' ? kf([[greet,0],[greet+0.35,6],[7.3,4]], T) : kf([[16,2],[16.4,9]], T);
+    add('mia','B','mia', {view:'q', pose:'idle', expr:miaExpr, look:miaLook, blink:blink(T,1,[greet]), breath:breath(T), headRot:miaTilt + Math.sin(T*1.7)*0.8, talk: talk(shot.id==='B'?'M1':'M2', T)});
+    const land = shot.id==='B' ? kf([[4.0,-22],[4.18,6],[4.32,0]], T) : 0;  // sits down with a bounce
+    const nExpr = shot.id==='B' ? 'awkward' : 'shocked';
+    add('noah','B','noah', {view:'qL', pose:'idle', expr:nExpr, look:[0.9,0], blink: shot.id==='B2' ? 0 : blink(T,2), breath:breath(T,1), headRot: shot.id==='B2' ? 0 : -2+Math.sin(T*1.4)*1, headDY: land}, {dy: land});
+    break; }
+  case 'C': case 'C2': {
+    const isC = shot.id==='C';
+    const expr = isC ? step([[0,'happy'],[9.55,'flustered']], T) : 'flustered';
+    const look = isC ? kf([[7.35,[0.9,0]],[8.1,[0.9,0]],[8.3,[-0.7,0.2]],[8.95,[-0.7,0.2]],[9.1,[0.9,-0.1]],[9.9,[0.9,-0.1]],[10.1,[-0.6,-0.3]],[10.8,[-0.6,-0.3]],[11.0,[0.8,0.1]]], T)
+                     : kf([[17.55,[-0.8,0.3]],[18.5,[-0.8,0.3]],[18.65,[0.9,0]],[19.1,[0.9,0]],[19.25,[-0.7,0.4]]], T);
+    const tilt = isC ? kf([[7.35,4],[9.5,4],[9.7,-4],[11.9,-6]], T) : kf([[17.55,-5],[18.6,3],[19.3,-6]], T);
+    add('mia','C','mia', {view:'q', pose:'idle', expr, look, blink:blink(T,1,[9.55]), breath:breath(T), headRot: tilt + Math.sin(T*9)*0.6}, {k:.86, dy:-250});
+    break; }
+  case 'D': case 'D2': {
+    const isD = shot.id==='D';
+    const expr = isD ? 'shocked' : step([[0,'shocked'],[22.25,'lovestruck']], T);
+    const look = isD ? kf([[11.95,[0.9,0]],[12.35,[0.9,0]],[12.5,[-1,0.1]],[12.95,[-1,0.1]],[13.1,[0.3,-0.7]],[13.6,[0.3,-0.7]],[13.75,[0.9,0]]], T)
+                     : kf([[19.85,[0.9,0]],[21.5,[0.6,-0.2]],[22.25,[0.9,0]]], T);
+    const rot = isD ? kf([[12.35,0],[12.55,-7],[12.95,-7],[13.15,5],[13.6,5],[13.8,0]], T) : kf([[19.85,0],[22.25,0],[22.6,4]], T);
+    add('noah','D','noah', {view:'qL', pose:'idle', expr, look, blink: isD ? 0 : blink(T,2,[22.25]), breath:breath(T,1), headRot: rot}, {k:.86, dy:-235});
+    break; }
+  case 'E': break;   // the room: extras are baked into the plate
+  }
+  return out;
+}
+
+/* camera: 2D push / punch / pan on the plate layers */
+function camera(shot, t){
+  const lt = t - shot.start, d = shot.end - shot.start;
+  switch(shot.id){
+    case 'A':  return {z: kf([[0,1.0],[4,1.08]], t), fx: 920, fy: 600};
+    case 'B':  return {z: kf([[4,1.0],[7.35,1.05]], t), fx: 960, fy: 560};
+    case 'B2': return {z: kf([[16,1.04],[17.55,1.08]], t), fx: 960, fy: 560};
+    case 'C':  return {z: kf([[7.35,1.0],[11.95,1.1]], t), fx: 900, fy: 470};
+    case 'C2': return {z: kf([[17.55,1.06],[19.85,1.12]], t), fx: 900, fy: 470};
+    case 'D':  return {z: kf([[11.95,1.22],[12.12,1.1],[13.95,1.12]], t), fx: 980, fy: 460, shake: kf([[11.95,10],[12.3,0]], t)};
+    case 'D2': return {z: kf([[19.85,1.0],[24.8,1.2]], t), fx: 980, fy: 470};
+    case 'E':  return {z: 1.04, fx: kf([[13.95,1060],[16,880]], t), fy: 540};
+  }
+  return {z:1, fx:960, fy:540};
+}
+
+/* ---------------- captions ---------------- */
+const measure = (()=>{ const c = document.createElement('canvas').getContext('2d'); return (txt, font)=>{ c.font = font; return c.measureText(txt).width; }; })();
+function chunks(text){
+  const w = text.split(' '), out = []; let cur = [];
+  for(const x of w){ cur.push(x); if(cur.length >= 3 || /[.?!,]$/.test(x)){ out.push(cur.join(' ')); cur = []; } }
+  if(cur.length) out.push(cur.join(' '));
+  return out;
+}
+function captionFor(t){
+  for(const L of TL.lines){
+    if(t >= L.start - 0.05 && t <= L.end + 0.25){
+      const ch = chunks(L.text), dur = (L.end - L.start), tot = ch.reduce((a,c)=>a + c.length, 0);
+      let acc = 0, idx = ch.length-1;
+      for(let i=0;i<ch.length;i++){ acc += ch[i].length/tot*dur; if(t - L.start < acc){ idx = i; break; } }
+      return {L, text: ch[idx], pop: clamp((t - L.start)/0.12)};
+    }
+  }
+  return null;
+}
+function drawCaption(c){
+  if(!c) return '';
+  const {L, text} = c;
+  if(L.kind === 'thought'){
+    const tw = measure(text, 'italic 800 56px Nunito');
+    const w = tw + 130, x = 960 - w/2;
+    return `<g opacity="${c.pop}">
+      <rect x="${x}" y="906" width="${w}" height="96" rx="48" fill="#06232A" fill-opacity=".72" stroke="#3FE0D0" stroke-width="3" filter="url(#tglow)"/>
+      <g transform="translate(${x+50},954)"><circle r="6" fill="#3FE0D0"/><path d="M11 -12a16 16 0 0 1 0 24M19 -20a28 28 0 0 1 0 40" fill="none" stroke="#3FE0D0" stroke-width="4" stroke-linecap="round"/></g>
+      <text x="${x+92}" y="974" font-family="Nunito" font-style="italic" font-weight="800" font-size="56" fill="#CFFFF8">${text}</text></g>`;
+  }
+  const tw = measure(text, '900 58px Nunito');
+  const isMia = L.who === 'mia';
+  return `<g opacity="${c.pop}"><rect x="${960-tw/2-34}" y="912" width="${tw+68}" height="92" rx="46" fill="#0B0918" fill-opacity=".72"/>
+    <text x="960" y="977" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="58" fill="${isMia?'#FFE7F0':'#FFF4DC'}">${text}</text></g>`;
+}
+
+/* ---------------- frame ---------------- */
+function tray(){ return `<g transform="translate(-14,-402)"><rect x="-120" y="-14" width="240" height="30" rx="8" fill="#E86A4F" stroke="${INK}" stroke-width="5"/>
+  <ellipse cx="-50" cy="-18" rx="44" ry="16" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M-80 -24q30 -26 60 0" fill="#F2B705" stroke="${INK}" stroke-width="4"/>
+  <rect x="40" y="-62" width="34" height="50" rx="6" fill="#FF5A4F" stroke="${INK}" stroke-width="4"/></g>`; }
+
+function renderFrame(t){
+  const shot = TL.shots.find(s => t >= s.start && t < s.end) || TL.shots[TL.shots.length-1];
+  let h = `<defs>
+    <filter id="rim" x="-10%" y="-10%" width="120%" height="120%">
+      <feOffset in="SourceAlpha" dx="7" dy="2" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/>
+      <feFlood flood-color="#FFF6E2"/><feComposite in2="edge" operator="in" result="rc"/><feGaussianBlur in="rc" stdDeviation="2" result="rb"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rb"/></feMerge></filter>
+    <filter id="cshadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="-10" dy="10" stdDeviation="12" flood-color="#2A3440" flood-opacity=".35"/></filter>
+    <filter id="tglow" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#3FE0D0" flood-opacity=".6"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${Math.floor(t*24)%9}"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.3"/></filter>
+    <radialGradient id="vig" cx="50%" cy="46%" r="72%"><stop offset="58%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#05040F" stop-opacity=".6"/></radialGradient>
+    <linearGradient id="gradeT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6B8" stop-opacity=".22"/><stop offset=".6" stop-color="#FFE6B8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ltG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0918" stop-opacity=".88"/><stop offset=".75" stop-color="#0B0918" stop-opacity=".55"/><stop offset="1" stop-color="#0B0918" stop-opacity="0"/></linearGradient>
+  </defs>`;
+
+  if(shot.id === 'TITLE'){
+    const lt = t - shot.start;
+    h += `<rect width="1920" height="1080" fill="#07060F"/>`;
+    for(let i=0;i<6;i++){ const r = ((lt*180 + i*160) % 960); h += `<circle cx="960" cy="540" r="${r}" fill="none" stroke="#3FE0D0" stroke-opacity="${0.22*(1-r/960)}" stroke-width="3"/>`; }
+    const lines = [['What If You Could Hear', '#FFF4DC', 0.15], ['Everything Your Crush', '#FFF4DC', 0.55], ['Thinks About You?', '#FFC93C', 0.95]];
+    lines.forEach(([txt, col, at], i)=>{
+      const u = clamp((lt - at)/0.35), s = 0.7 + 0.3*(1 - Math.pow(1-u,3)) + (u<1 ? 0 : 0);
+      h += `<g transform="translate(960,${400 + i*136}) scale(${s})" opacity="${u}"><text text-anchor="middle" font-family="Nunito" font-weight="900" font-size="${i==2?124:108}" fill="${col}" stroke="${INK}" stroke-width="10" paint-order="stroke">${txt}</text></g>`;
+    });
+    const fade = clamp((t - 29.2)/0.8); if(fade > 0) h += `<rect width="1920" height="1080" fill="#000" opacity="${fade}"/>`;
+    h += `<rect width="1920" height="1080" filter="url(#grain)" opacity=".05" style="mix-blend-mode:overlay"/>`;
+    return h;
+  }
+
+  const cm = camera(shot, t);
+  const sh = cm.shake ? [Math.sin(t*90)*cm.shake, Math.cos(t*77)*cm.shake] : [0,0];
+  const ct = `translate(${cm.fx + sh[0]},${cm.fy + sh[1]}) scale(${cm.z}) translate(${-cm.fx},${-cm.fy})`;
+  h += `<g transform="${ct}">`;
+  h += `<image href="${P}${shot.cam}_bg.jpg" x="0" y="0" width="1920" height="1080"/>`;
+  h += `<image href="${P}${shot.cam}_bloom.jpg" x="0" y="0" width="1920" height="1080" style="mix-blend-mode:screen" opacity=".42"/>`;
+  // dust motes drifting in the window light
+  let seed = 3; const rnd = ()=> (seed = (seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<40;i++){ const x = (rnd()*1920 + t*(8+rnd()*14)) % 1920, y = (rnd()*1080 - t*(4+rnd()*6) + 2000) % 1080, r = 1.2 + rnd()*3;
+    h += `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFF6DE" opacity="${0.12+rnd()*0.35}" filter="url(#soft)"/>`; }
+  const C = cast(shot, t - shot.start, t).sort((a,b)=>a.y-b.y);
+  for(const c of C){
+    let g = `<g transform="translate(${c.x},${c.y}) scale(${c.s})">${STUDIO.draw(c.id, c.o)}${c.tray ? (c.o.view==='qL' ? `<g transform="scale(-1,1)">${tray()}</g>` : tray()) : ''}</g>`;
+    h += `<g filter="url(#cshadow)"><g filter="url(#rim)">${g}</g></g>`;
+  }
+  h += `<image href="${P}${shot.cam}_fg.png" x="0" y="0" width="1920" height="1080"/>`;
+  // signal rings: Mia's thoughts radiate from her head
+  const th = TL.lines.find(L => L.kind === 'thought' && t >= L.start - 0.2 && t <= L.end + 0.3);
+  if(th && (shot.id === 'C' || shot.id === 'C2')){
+    const a = A(shot.cam, 'mia'); const hx = a.x + 30*a.s, hy = a.y - 640*a.s;
+    for(let i=0;i<4;i++){ const ph = ((t - th.start)*0.9 + i/4) % 1;
+      h += `<ellipse cx="${hx}" cy="${hy}" rx="${200 + ph*700}" ry="${180 + ph*620}" fill="none" stroke="#3FE0D0" stroke-width="${6*(1-ph)+1}" stroke-opacity="${0.5*(1-ph)}"/>`; }
+  }
+  h += `</g>`;
+  // grade, grain, vignette
+  h += `<rect width="1920" height="1080" fill="url(#gradeT)"/>`;
+  if(th) h += `<rect width="1920" height="1080" fill="#0E6F73" opacity="${0.10*clamp((t-th.start+0.2)/0.3)*clamp((th.end+0.3-t)/0.3)}" style="mix-blend-mode:multiply"/>`;
+  h += `<rect width="1920" height="1080" filter="url(#grain)" opacity=".06" style="mix-blend-mode:overlay"/>`;
+  h += `<rect width="1920" height="1080" fill="url(#vig)"/>`;
+  // shock flash
+  if(t >= 11.95 && t < 12.05) h += `<rect width="1920" height="1080" fill="#fff" opacity="${1 - (t-11.95)/0.1}"/>`;
+  // signal lower-third on the opener
+  if(shot.id === 'A'){
+    const u = clamp((t-0.35)/0.35), o = 1 - clamp((t-3.5)/0.3);
+    const xo = (1 - (1 - Math.pow(1-u,3))) * -520;
+    h += `<g transform="translate(${xo},724)" opacity="${o}"><rect x="0" y="0" width="900" height="118" fill="url(#ltG)"/>
+      <rect x="56" y="16" width="7" height="86" rx="3.5" fill="#FF5A4F"/>
+      <g transform="translate(108,59)"><circle r="7" fill="#FF5A4F"/><path d="M14 -16a22 22 0 0 1 0 32M24 -26a36 36 0 0 1 0 52" fill="none" stroke="#FF5A4F" stroke-width="5" stroke-linecap="round"/><path d="M-14 -16a22 22 0 0 0 0 32M-24 -26a36 36 0 0 0 0 52" fill="none" stroke="#FF5A4F" stroke-width="5" stroke-linecap="round" opacity=".45"/></g>
+      <text x="152" y="62" font-family="Nunito" font-weight="900" font-size="50" fill="#FFF4DC">WESTBROOK CAFETERIA</text>
+      <text x="154" y="96" font-family="Nunito" font-weight="800" font-size="24" fill="#FFC93C" letter-spacing="6">TUE · 12:10 PM</text></g>`;
+  }
+  h += drawCaption(captionFor(t));
+  const fin = clamp(1 - t/0.35); if(fin > 0) h += `<rect width="1920" height="1080" fill="#000" opacity="${fin}"/>`;
+  return h;
+}
+window.renderAt = async (t) => {
+  document.getElementById('fx').innerHTML = renderFrame(t);
+  await new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
+};
+(async()=>{
+  await document.fonts.load('900 58px Nunito'); await document.fonts.load('italic 800 56px Nunito'); await document.fonts.load('800 24px Nunito');
+  // preload plates
+  const cams = [...new Set(TL.shots.map(s=>s.cam).filter(Boolean))];
+  await Promise.all(cams.flatMap(c => ['bg.jpg','bloom.jpg','fg.png'].map(f => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = P + c + '_' + f; }))));
+  window.READY = true;
+})();
+</script></body></html>

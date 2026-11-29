@@ -170,7 +170,12 @@ function eye(c, e, x, y, s, side, look, isFar){
   const EW = 20*s, EH = 23;
   const lx = (look[0]||0)*6*s, ly = (look[1]||0)*5;
   const fem = c.sex === 'f';
-  const wingDir = side; // -1 left eye (wing to left), +1 right eye
+  const wingDir = side;
+  if((e.blink||0) >= 0.8 && (e.eye==='open'||e.eye==='tiny'||e.eye==='star')){
+    out.push(line(`M${x-EW} ${y+2}Q${x} ${y+9} ${x+EW} ${y+2}`, fem?6.5:5.5));
+    if(fem) out.push(line(`M${x+EW*wingDir} ${y+2}l${7*wingDir} 2`, 4));
+    return out.join('');
+  } // -1 left eye (wing to left), +1 right eye
   if(e.eye === 'arc'){
     out.push(line(`M${x-EW} ${y+4}Q${x} ${y-22} ${x+EW} ${y+4}`, 6));
     if(fem) out.push(line(`M${x+EW*wingDir} ${y+3}l${7*wingDir} -4`, 4));
@@ -186,7 +191,7 @@ function eye(c, e, x, y, s, side, look, isFar){
     out.push(`<path d="M${x-EW*0.8} ${y+6}Q${x} ${y+16} ${x+EW*0.8} ${y+6}" fill="#9BE0FF" stroke="${INK}" stroke-width="3"/>`);
     return out.join('');
   }
-  let u = e.u ?? .1, l = e.l ?? 0, ps = e.ps ?? 1;
+  let u = Math.max(e.u ?? .1, (e.blink||0)*0.95), l = e.l ?? 0, ps = e.ps ?? 1;
   let ew = EW, eh = EH, ir = 15.5*Math.min(1,s+0.1), pr = 7.5;
   if(e.eye === 'tiny'){ ew = EW*1.12; eh = EH*1.22; ir = 7; pr = 3.4; u = 0; l = 0; }
   const topY = y - eh*(1 - 2*u), botY = y + eh*(1 - 1.6*l);
@@ -232,8 +237,19 @@ function brow(c, x, y, s, side, raise, isOuterRight){
   return `<path d="M${f1(inner[0])} ${f1(inner[1])}Q${f1(mid[0])} ${f1(mid[1]-th*0.5)} ${f1(outer[0])} ${f1(outer[1])}Q${f1(mid[0])} ${f1(mid[1]+th)} ${f1(inner[0])} ${f1(inner[1]+th)}Z" fill="${shade(c.hair,1.15)}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
 }
 
-function mouth(c, type, mx, my, t){
+function mouth(c, type, mx, my, t, amt=0, base='soft'){
   const out = [], lip = c.lip, dark = '#5E1A2A', tongue = '#FF7C8F';
+  if(type==='talk'){
+    const smile = ['grin','soft','smirk','set'].includes(base) ? 1 : base==='frown' ? -1 : 0;
+    const w = 12 + amt*6, d = 5 + amt*22, cu = smile*5;
+    const P = `M${mx-w} ${my-2-cu*0.4}Q${mx} ${my+2+cu*0.3} ${mx+w} ${my-2-cu*0.4}Q${mx+w*0.8} ${my+d} ${mx} ${my+d+1}Q${mx-w*0.8} ${my+d} ${mx-w} ${my-2-cu*0.4}Z`;
+    const id = uid('m');
+    out.push(`<defs><clipPath id="${id}"><path d="${P}"/></clipPath></defs><path d="${P}" fill="${dark}"/>`);
+    out.push(`<g clip-path="url(#${id})"><path d="M${mx-w} ${my-10}H${mx+w}V${my+3}H${mx-w}Z" fill="#fff"/><ellipse cx="${mx+2}" cy="${my+d+2}" rx="${w*0.6}" ry="${Math.max(3,d*0.4)}" fill="${tongue}"/></g>`);
+    out.push(`<path d="${P}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round"/>`);
+    if(lip) out.push(`<path d="M${mx-w*0.6} ${my+d*0.9}Q${mx} ${my+d+4} ${mx+w*0.6} ${my+d*0.9}" fill="none" stroke="${lip}" stroke-width="3.5" stroke-linecap="round"/>`);
+    return out.join('');
+  }
   const lipLine = lip ? `stroke="${INK}"` : `stroke="${INK}"`;
   switch(type){
     case 'soft':
@@ -292,8 +308,8 @@ function mouth(c, type, mx, my, t){
   return out.join('');
 }
 
-function face(c, ex, cx, cy, t, lookIn){
-  const e = EXPR[ex] || EXPR.neutral;
+function face(c, ex, cx, cy, t, lookIn, fo={}){
+  const e = {...(EXPR[ex] || EXPR.neutral), blink: fo.blink||0};
   const look = lookIn || e.look || [0,0];
   const out = [];
   const fx = cx + t*26;
@@ -318,7 +334,9 @@ function face(c, ex, cx, cy, t, lookIn){
   const nx = fx + t*14, ny = cy + 24;
   out.push(t ? line(`M${nx-1} ${ny-10}q${8*Math.sign(t)} 8 ${-1*Math.sign(t)} 12`, 3.2, shade(c.skin,.55))
              : line(`M${nx-4} ${ny}q4 3 8 0`, 3.2, shade(c.skin,.55)));
-  out.push(mouth(c, e.mouth, fx + t*8, cy + 50, t));
+  const tk = fo.talk || 0;
+  if(tk > 0.06 && !['laugh','shock','wail'].includes(e.mouth)) out.push(mouth(c, 'talk', fx + t*8, cy + 50, t, tk, e.mouth));
+  else out.push(mouth(c, e.mouth, fx + t*8, cy + 50, t));
   // extras
   if(e.sweat){ const sx = fx + (t>=0?66:-66), sy = cy - 30;
     out.push(`<path d="M${sx} ${sy}q-13 20 0 25q13 -5 0 -25Z" fill="#8FDCFF" stroke="${INK}" stroke-width="3"/><path d="M${sx-3} ${sy+12}q-1 5 2 7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`);
@@ -379,6 +397,7 @@ const POSE = {
   heart: {L:[12,-140,'fist'],  R:[14,-136,'fist']},
   think: {L:[16,-120,'fist'],  R:[20,-150,'point']},
   face:  {L:[20,-160,'open'],  R:[20,-160,'open']},
+  hold:  {L:[14,-122,'fist'],  R:[14,-122,'fist']},
 };
 
 /* ------------------------------------------------------------------ */
@@ -420,7 +439,6 @@ function arm(c, G, side, pose, view){
     case 'kojo':  sleeve = F.sleeve; cuff = F.trim; break;
     case 'kemi':  sleeve = F.jacket; cuff = F.top; break;
     case 'mum':   sleeve = 'url(#ankara)'; sleeveS = 'url(#ankaraD)'; wide = true; break;
-    { const hat = out.splice(-2).join(''); out.push(`<g transform="translate(${cx},${cy-30}) scale(.9) translate(${-cx},${-(cy-30)})">${hat}</g>`); }
   }
   if(c.outfit==='kemi'){ // puffy sleeves
     s.push(part(limbD([[sx,sy],[ex,ey],[wx,wy]],[50*b,44*b,38*b]), sleeve, {extra:`<rect x="-400" y="-900" width="800" height="900" fill="url(#quilt)"/>`}));
@@ -631,6 +649,8 @@ function hairFront(c, cx, cy, t){
     // curls under beanie
     const curls = [[-60,-36,15],[-40,-48,16],[-16,-54,16],[10,-54,16],[34,-50,15],[56,-38,14],[-70,-12,13],[70,-14,13],[-66,8,11]];
     curls.forEach(([x,y,r])=> out.push(part(ell(cx+x+t*12, cy+y, r, r*0.9), H, {shade:shade(H,.8), dx:-3, dy:-3, sw:3.6, extra:`<path d="M${cx+x+t*12-6} ${cy+y-2}q5 -6 10 0" fill="none" stroke="${hl}" stroke-width="3" stroke-linecap="round"/>`})));
+    if(c.noHat){ out.push(part(cloud(cx+t*8, cy-58, 70, 34, 10, 9), H, {shade:shade(H,.8), sw:4})); }
+    else {
     // slouchy beanie
     const tilt = -6 + t*4;
     const bd = `M${cx-84} ${cy-38}Q${cx-92} ${cy-150} ${cx+6} ${cy-152}Q${cx+64} ${cy-152} ${cx+88} ${cy-104}Q${cx+100} ${cy-74} ${cx+84} ${cy-38}Z`;
@@ -638,6 +658,7 @@ function hairFront(c, cx, cy, t){
     out.push(`<g transform="translate(${cx},${cy-34}) scale(.84) translate(${-cx},${-(cy-34)}) rotate(${tilt} ${cx} ${cy-70})">${part(bd, F.hat, {extra:ribs})}
       ${part(`M${cx-90} ${cy-62}h180q8 0 8 9v20q0 9 -9 9h-178q-9 0 -9 -9v-20q0 -9 8 -9Z`, shade(F.hat,.94), {extra: Array.from({length:14},(_,i)=>line(`M${cx-82+i*12.6} ${cy-58}v22`,2.4,shade(F.hat,.7))).join('')})}
       <g transform="translate(${cx+30+t*22},${cy-56})"><rect x="0" y="0" width="34" height="18" rx="4" fill="#1C1730"/><path d="M8 13l5 -8l5 6l3 -3l5 5" fill="none" stroke="#FF5A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`);
+    }
   }
   if(c.outfit==='mia'){
     // hairline + edges
@@ -656,8 +677,11 @@ function hairFront(c, cx, cy, t){
   if(c.outfit==='kojo'){
     out.push(part(`M${cx-66} ${cy+6}Q${cx-72} ${cy-56} ${cx-58} ${cy-66}H${cx+58}Q${cx+72} ${cy-56} ${cx+66} ${cy+6}Q${cx+60} ${cy-26} ${cx+52} ${cy-40}H${cx-52}Q${cx-60} ${cy-26} ${cx-66} ${cy+6}Z`, H, {shade:shade(H,.8), sw:4}));
     // bucket hat
+    if(!c.noHat){
     out.push(part(`M${cx-118} ${cy-40}Q${cx} ${cy-82} ${cx+118} ${cy-40}Q${cx+126} ${cy-16} ${cx+104} ${cy-14}Q${cx} ${cy-44} ${cx-104} ${cy-14}Q${cx-126} ${cy-16} ${cx-118} ${cy-40}Z`, shade(F.hat,.92), {extra: line(`M${cx-100} ${cy-28}Q${cx} ${cy-60} ${cx+100} ${cy-28}`,2,'#fff','stroke-dasharray="5 5" opacity=".5"')}));
     out.push(part(`M${cx-76} ${cy-46}Q${cx-76} ${cy-136} ${cx} ${cy-138}Q${cx+76} ${cy-136} ${cx+76} ${cy-46}Q${cx} ${cy-64} ${cx-76} ${cy-46}Z`, F.hat, {extra: line(`M${cx-74} ${cy-66}Q${cx} ${cy-84} ${cx+74} ${cy-66}`, 4, shade(F.hat,.62))+line(`M${cx-72} ${cy-80}Q${cx} ${cy-98} ${cx+72} ${cy-80}`,2,'#fff','stroke-dasharray="5 5" opacity=".45"')}));
+    { const hat = out.splice(-2).join(''); out.push(`<g transform="translate(${cx},${cy-30}) scale(.9) translate(${-cx},${-(cy-30)})">${hat}</g>`); }
+    }
   }
   if(c.outfit==='kemi'){
     // centre-part hairline with braids framing face
@@ -701,7 +725,12 @@ function earrings(c, cx, cy, t, view){
 /* ------------------------------------------------------------------ */
 function draw(id, o={}){
   if(id==='biscuit') return patterns() + biscuit(o);
-  const c = CAST[id];
+  const c = {...CAST[id]};
+  if(o.skin) c.skin = o.skin; if(o.hair) c.hair = o.hair; if(o.iris) c.iris = o.iris; if(o.noHat) c.noHat = true;
+  const fitBak = FIT[c.outfit]; if(o.fit) FIT[c.outfit] = {...fitBak, ...o.fit};
+  try { return drawInner(c, o); } finally { FIT[c.outfit] = fitBak; }
+}
+function drawInner(c, o){
   let view = o.view || 'q', flip = false;
   if(view==='qL'){ view='q'; flip=true; }
   const t = view==='q' ? 0.5 : 0;
@@ -712,7 +741,7 @@ function draw(id, o={}){
   p.push(patterns());
   p.push(`<defs><filter id="blurS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`);
   p.push(`<ellipse cx="${G.ox}" cy="4" rx="${110*G.b}" ry="16" fill="#000" opacity=".22"/>`);
-  const HS = 1.46, pivY = G.neckT + 6, hT = `translate(${hx},${pivY}) scale(${HS}) translate(${-hx},${-pivY})`;
+  const HS = 1.46, pivY = G.neckT + 6, hT = `translate(${hx},${pivY + (o.headDY||0)}) rotate(${o.headRot||0}) scale(${HS}) translate(${-hx},${-pivY})`;
   p.push(`<g transform="${hT}">${hairBack(c, hx, hy, t)}</g>`);
   if(view==='q') p.push(arm(c, G, 'R', pose, view));
   p.push(legs(c, G, view));
@@ -727,7 +756,7 @@ function draw(id, o={}){
   // cheek warmth
   hp.push(`<ellipse cx="${hx+t*26-40}" cy="${hy+34}" rx="20" ry="11" fill="#FF7A6A" opacity=".16"/><ellipse cx="${hx+t*26+40}" cy="${hy+34}" rx="18" ry="10" fill="#FF7A6A" opacity=".14"/>`);
   hp.push(earrings(c, hx, hy, t, view));
-  hp.push(face(c, ex, hx, hy, t, o.look));
+  hp.push(face(c, ex, hx, hy, t, o.look, {blink:o.blink, talk:o.talk}));
   if(c.outfit==='kojo'){ // round glasses
     const fx = hx + t*26, sp = 29*(1-t*0.12);
     [fx-sp+t*3, fx+sp+t*3].forEach((x,i)=> hp.push(`<circle cx="${x}" cy="${hy+2}" r="${24*(i&&t?0.86:1)}" fill="#BFE6FF" fill-opacity=".14" stroke="${INK}" stroke-width="7"/><circle cx="${x}" cy="${hy+2}" r="${24*(i&&t?0.86:1)}" fill="none" stroke="${FIT.kojo.gold}" stroke-width="3"/><path d="M${x-12} ${hy-10}l8 -6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`));
@@ -735,7 +764,8 @@ function draw(id, o={}){
   }
   hp.push(hairFront(c, hx, hy, t));
   p.push(`<g transform="${hT}">${hp.join('')}</g>`);
-  const body = p.join('');
+  const br = 1 + (o.breath||0)*0.012;
+  const body = `<g transform="scale(${2-br},${br})">${p.join('')}</g>`;
   return flip ? `<g transform="scale(-1,1)">${body}</g>` : body;
 }
 

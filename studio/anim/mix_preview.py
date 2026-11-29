@@ -1,0 +1,152 @@
+"""Episode 01 preview: timeline + audio mix + lip-sync envelopes.
+python3 anim/mix_preview.py <preview_dir>
+Writes timeline.json / timeline.js (for the player) and audio.wav.
+"""
+import sys, json, numpy as np, soundfile as sf
+from numpy.fft import rfft, irfft
+
+D = sys.argv[1]
+SR = 48000; FPS = 30; TOTAL = 30.0
+rng = np.random.default_rng(7)
+dur = json.load(open(f"{D}/voice/durations.json"))
+
+# ---------------- timeline (seconds) ----------------
+LINES = [  # id, start, who, kind, text
+ ("N1", 0.5,  "narr", "vo",      "You've liked Mia for four months."),
+ ("N2", 2.9,  "narr", "vo",      "Today... you finally sit next to her."),
+ ("M1", 5.9,  "mia",  "say",     "Hey, Noah!"),
+ ("T1", 7.6,  "mia",  "thought", "Oh my God. He actually sat next to me. Don't act weird. Don't act weird."),
+ ("N3", 14.1, "narr", "vo",      "Nobody else heard that."),
+ ("M2", 16.25,"mia",  "say",     "...You okay?"),
+ ("T2", 17.75,"mia",  "thought", "Why is he staring at me like that?"),
+ ("N4", 20.1, "narr", "vo",      "Because right now... you can hear every single thing she's thinking."),
+]
+SHOTS = [  # id, cam, start, end
+ ("A","A",0.0,4.0), ("B","B",4.0,7.35), ("C","C",7.35,11.95), ("D","D",11.95,13.95),
+ ("E","E",13.95,16.0), ("B2","B",16.0,17.55), ("C2","C",17.55,19.85), ("D2","D",19.85,24.8), ("TITLE",None,24.8,30.0),
+]
+
+def load(lid):
+    a, sr = sf.read(f"{D}/voice/{lid}.wav")
+    if a.ndim > 1: a = a.mean(1)
+    n = int(len(a) * SR / sr)
+    return np.interp(np.linspace(0, len(a)-1, n), np.arange(len(a)), a)
+
+def conv(x, ir):
+    n = len(x) + len(ir) - 1; N = 1 << (n-1).bit_length()
+    return irfft(rfft(x, N) * rfft(ir, N), N)[:n]
+
+def reverb(x, secs=0.9, mix=0.35):
+    t = np.arange(int(SR*secs)) / SR
+    ir = rng.standard_normal(len(t)) * np.exp(-t*6.0); ir[0] = 0; ir /= np.abs(ir).sum() / 6
+    wet = conv(x, ir)[:len(x)+len(t)]
+    out = np.zeros(len(wet)); out[:len(x)] += x*(1-mix); out += wet*mix
+    return out
+
+def lowpass(x, cut):
+    a = np.exp(-2*np.pi*cut/SR); y = np.zeros_like(x); acc = 0.0
+    for i in range(len(x)): acc = (1-a)*x[i] + a*acc; y[i] = acc
+    return y
+
+N = int(SR*TOTAL)
+vo = np.zeros(N); amb = np.zeros(N); mus = np.zeros(N); sfx = np.zeros(N)
+
+def place(buf, sig, t, g=1.0):
+    i = int(t*SR); j = min(N, i+len(sig)); buf[i:j] += sig[:j-i]*g
+
+talk = {}
+for lid, st, who, kind, text in LINES:
+    a = load(lid)
+    if kind == "thought":
+        a = reverb(a, 1.1, 0.38) * 0.95
+        a = a - lowpass(a, 160)            # thin the lows: "inside her head"
+    place(vo, a, st, 1.0)
+    if kind == "say":                      # lip-sync envelope at 30 fps
+        hop = SR // FPS; env = []
+        for k in range(0, len(a), hop): env.append(float(np.sqrt(np.mean(a[k:k+hop]**2) + 1e-9)))
+        env = np.array(env); env = np.clip(env / (env.max()*0.7), 0, 1)
+        talk[lid] = {"start": st, "env": [round(v,3) for v in env]}
+
+# ---------------- cafeteria ambience: murmur + clinks ----------------
+noise = rng.standard_normal(N)
+murmur = lowpass(noise, 900) - lowpass(noise, 220)
+modu = 0.6 + 0.4*np.sin(2*np.pi*np.arange(N)/SR*0.7) * np.sin(2*np.pi*np.arange(N)/SR*1.9)
+amb += murmur * modu * 0.9
+for _ in range(38):
+    t0 = rng.uniform(0, TOTAL-0.3); f = rng.uniform(2500, 5200); L = int(SR*0.12)
+    tt = np.arange(L)/SR; place(amb, np.sin(2*np.pi*f*tt)*np.exp(-tt*45)*rng.uniform(.05,.14), t0)
+amb /= np.abs(amb).max(); amb *= 0.16
+# ducking: the room "drops away" during thoughts and the shocked close-up
+duck = np.ones(N)
+def env_seg(a, b, lvl, ramp=0.25):
+    i, j = int(a*SR), int(b*SR); r = int(ramp*SR)
+    duck[i:j] = np.minimum(duck[i:j], lvl)
+    duck[max(0,i-r):i] = np.minimum(duck[max(0,i-r):i], np.linspace(1, lvl, i-max(0,i-r)))
+    duck[j:j+r] = np.minimum(duck[j:j+r], np.linspace(lvl, 1, len(duck[j:j+r])))
+env_seg(7.45, 13.9, 0.08); env_seg(17.6, 19.6, 0.1); env_seg(19.85, 30, 0.0, 0.8)
+amb *= duck
+
+# ---------------- music: soft lo-fi keys, then strings ----------------
+def note(f, L, a=0.18, decay=2.2):
+    tt = np.arange(int(SR*L))/SR
+    s = np.sin(2*np.pi*f*tt) + 0.35*np.sin(2*np.pi*2*f*tt) + 0.12*np.sin(2*np.pi*3*f*tt)
+    return s*np.exp(-tt*decay)*a*np.minimum(1, tt/0.01)
+def m2f(m): return 440*2**((m-69)/12)
+chords = [[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]]   # Cmaj7 Am7 Fmaj7 G7
+beat = 60/84
+t = 0.0; ci = 0
+while t < 11.6:
+    ch = chords[ci % 4]
+    for k, m in enumerate(ch): place(mus, note(m2f(m), beat*4, 0.07), t + k*0.03)
+    for b in range(4):                                  # gentle plucked melody
+        m = ch[(b*2+ci) % 4] + 12
+        place(mus, note(m2f(m), beat, 0.05, 5), t + b*beat + beat*0.5)
+    # soft kick + brushed hat
+    for b in range(4):
+        tt = np.arange(int(SR*0.18))/SR
+        place(mus, np.sin(2*np.pi*(55+60*np.exp(-tt*30))*tt)*np.exp(-tt*18)*0.22, t + b*beat)
+        place(mus, (lowpass(rng.standard_normal(int(SR*0.05)), 8000) - lowpass(rng.standard_normal(int(SR*0.05)), 4000))*np.exp(-np.arange(int(SR*0.05))/SR*80)*0.08, t + b*beat + beat/2)
+    t += beat*4; ci += 1
+mus[int(11.95*SR):int(11.95*SR)+1] = 0
+mus[int(11.7*SR):int(12.1*SR)] *= np.linspace(1, 0, int(12.1*SR)-int(11.7*SR))
+mus[int(12.1*SR):] = 0
+# strings swell under N4 (wonder), resolve into the title
+def pad(freqs, a, b, amp):
+    L = int((b-a)*SR); tt = np.arange(L)/SR; s = np.zeros(L)
+    for f in freqs:
+        for det in (-0.6, 0, 0.6): s += np.sin(2*np.pi*(f+det)*tt + rng.uniform(0, 6))
+    s = lowpass(s, 1800); e = np.minimum(1, tt/1.6) * np.minimum(1, (L/SR - tt)/1.2)
+    place(mus, s*e*amp/len(freqs), a)
+pad([m2f(m) for m in (53,60,64,69)], 19.7, 24.9, 0.09)
+pad([m2f(m) for m in (48,55,64,67,72)], 24.8, 30.0, 0.1)
+
+# ---------------- sfx ----------------
+def shimmer(t0, amp=0.16):
+    for k, m in enumerate([84, 88, 91, 96, 100]):
+        tt = np.arange(int(SR*1.4))/SR
+        place(sfx, np.sin(2*np.pi*m2f(m)*tt)*np.exp(-tt*3)*amp*(0.7**k), t0 + k*0.05)
+shimmer(7.35); shimmer(17.55, 0.13)
+tt = np.arange(int(SR*0.6))/SR                                   # shock "hit" on Noah close-up
+place(sfx, np.sin(2*np.pi*(80*np.exp(-tt*4))*tt)*np.exp(-tt*5)*0.45, 11.95)
+wl = int(SR*0.35); w = (rng.standard_normal(wl)); w = lowpass(w, 3000)*np.hanning(wl)*0.25   # whoosh into reverse
+place(sfx, w, 13.8)
+tt = np.arange(int(SR*2.5))/SR                                   # title: sub drop + shimmer
+place(sfx, np.sin(2*np.pi*(45+40*np.exp(-tt*3))*tt)*np.exp(-tt*1.4)*0.55, 24.8)
+shimmer(24.85, 0.2)
+
+# ---------------- mix ----------------
+vo_env = np.convolve(np.abs(vo) > 0.01, np.ones(int(SR*0.3))/int(SR*0.3), 'same')
+mus_d = mus * (1 - 0.55*np.clip(vo_env*3, 0, 1))
+mix = vo*1.0 + amb + mus_d + sfx
+mix /= max(1e-6, np.abs(mix).max()) / 0.89
+fade = int(SR*0.8); mix[-fade:] *= np.linspace(1, 0, fade)
+st = np.stack([mix, mix], 1)
+sf.write(f"{D}/audio.wav", st, SR)
+
+tl = {"total": TOTAL, "fps": FPS,
+      "lines": [{"id":l, "start":s, "end": s+dur[l], "who":w, "kind":k, "text":t} for l,s,w,k,t in LINES],
+      "shots": [{"id":i, "cam":c, "start":a, "end":b} for i,c,a,b in SHOTS],
+      "talk": talk}
+json.dump(tl, open(f"{D}/timeline.json","w"), indent=1)
+open(f"{D}/timeline.js","w").write("const TL = " + json.dumps(tl) + ";\n")
+print("ok", {l: round(s+dur[l],2) for l,s,*_ in LINES})

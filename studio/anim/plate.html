@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-900.ttf);font-weight:900}@font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-800.ttf);font-weight:800}body{margin:0}</style></head><body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<script src="../vendor/three.min.js"></script><script src="../env/sets3d.js"></script><script src="../cast/cast.js"></script><script src="ep01_cams.js"></script>
+<script>
+/* Renders one camera setup into: bg (lens-blurred), fg (alpha), bloom, and screen anchors for seats. */
+const camKey = new URLSearchParams(location.search).get('cam');
+const C = CAMS[camKey];
+const K = 0.0023;                       // metres per rig unit
+function svgToTex(svg){ return new Promise(res=>{ const img = new Image(); img.onload = ()=>{ const cv = document.createElement('canvas'); cv.width = 340; cv.height = 694; cv.getContext('2d').drawImage(img,0,0,340,694); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; res(t); }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }); }
+(async()=>{
+  await document.fonts.load('900 60px Nunito');
+  const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('gl'), antialias:true, preserveDrawingBuffer:true, alpha:true});
+  renderer.setPixelRatio(1); renderer.setSize(1920,1080,false);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const cfg = SETS3D[C.set](scene);
+  renderer.toneMappingExposure = cfg.exposure || 1;
+  const cam = new THREE.PerspectiveCamera(C.fov, 1920/1080, 0.05, 200);
+  cam.position.set(...C.pos); cam.lookAt(new THREE.Vector3(...C.look)); cam.updateMatrixWorld();
+  // extras as depth-tested billboards
+  for(const [id, o, pos] of EXTRAS){
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-260 -1000 520 1060" width="340" height="694">${STUDIO.draw(id, o)}</svg>`;
+    const tex = await svgToTex(svg);
+    const w = 520*K, h = 1060*K;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({map:tex, transparent:true, alphaTest:0.4, color:0xE8E4E0}));
+    m.position.set(pos[0], pos[1] + (1060/2 - 60)*K, pos[2]);
+    m.lookAt(cam.position.x, m.position.y, cam.position.z);
+    scene.add(m);
+  }
+  const fgObjs = []; scene.traverse(o=>{ if(o.userData.fg) fgObjs.push(o); });
+  // pass 1: background (fg hidden)
+  fgObjs.forEach(o=> o.visible = false);
+  renderer.render(scene, cam);
+  const gl = document.getElementById('gl');
+  const blurCv = document.createElement('canvas'); blurCv.width = 1920; blurCv.height = 1080; const bx = blurCv.getContext('2d');
+  bx.filter = `blur(${C.blur}px)`; bx.drawImage(gl, -12, -7, 1944, 1094);
+  const bg = blurCv.toDataURL('image/jpeg', 0.93);
+  const b2 = document.createElement('canvas'); b2.width = 960; b2.height = 540; const b2x = b2.getContext('2d');
+  b2x.filter = 'brightness(.75) contrast(2.6) saturate(1.3) blur(14px)'; b2x.drawImage(gl, 0, 0, 960, 540);
+  const bloom = b2.toDataURL('image/jpeg', 0.9);
+  // pass 2: foreground only, transparent
+  const vis = []; scene.traverse(o=>{ if(o.isMesh){ vis.push([o,o.visible]); o.visible = !!o.userData.fg; } });
+  fgObjs.forEach(o=> o.visible = true);
+  const bgc = scene.background, fog = scene.fog; scene.background = null; scene.fog = null;
+  renderer.setClearColor(0x000000, 0); renderer.render(scene, cam);
+  const fc = document.createElement('canvas'); fc.width = 1920; fc.height = 1080; const fx = fc.getContext('2d');
+  fx.filter = `blur(${Math.max(0.6, C.blur*0.35)}px)`; fx.drawImage(gl, 0, 0);
+  const fg = fc.toDataURL('image/png');
+  // anchors: seat ground points (seated = 0.42 below floor so hips sit on the bench)
+  const proj = v => { const p = new THREE.Vector3(...v).project(cam); return [(p.x+1)/2*1920, (1-p.y)/2*1080]; };
+  const anchors = {};
+  for(const [k, v] of Object.entries(cfg.seats||{})){
+    const seated = k !== 'noahStand';
+    const g = [v[0], seated ? -0.2 : 0, v[2]];
+    const a = proj(g), b = proj([g[0], g[1]+1, g[2]]);
+    anchors[k] = { x: a[0], y: a[1], s: Math.abs(a[1]-b[1]) * K };
+  }
+  window.OUT = { bg, fg, bloom, anchors };
+  window.READY = true;
+})();
+</script></body></html>

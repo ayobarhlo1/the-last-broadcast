@@ -299,5 +299,71 @@ function school(scene){
   return { cam:{pos:[0,1.6,13], look:[0,2.6,-1], fov:40}, exposure:1.0 };
 }
 
-root.SETS3D = { bedroom, houses, living, school };
+
+/* ------------------------------------------------------------------ */
+/*  SET 5 — WESTBROOK CAFETERIA (midday, backlit by big windows)       */
+/*  Objects tagged userData.fg render on the transparent foreground    */
+/*  pass (the hero table in front of Noah & Mia).                      */
+/* ------------------------------------------------------------------ */
+function cafeteria(scene){
+  scene.background = new T.Color('#CFE6F2');
+  const W=18, D=16, H=4.2, BZ=-6.5;
+  const tiles = canvasTex(512,512,(g,w,h)=>{ const n=8, sz=w/n; for(let i=0;i<n;i++) for(let j=0;j<n;j++){ g.fillStyle=(i+j)%2?'#2F8F86':'#F1E8D4'; g.fillRect(i*sz,j*sz,sz,sz);} g.strokeStyle='rgba(0,0,0,.08)'; for(let i=0;i<=n;i++){g.beginPath();g.moveTo(i*sz,0);g.lineTo(i*sz,h);g.stroke();g.beginPath();g.moveTo(0,i*sz);g.lineTo(w,i*sz);g.stroke();} }, [W/4, D/4]);
+  const floor = mesh(new T.PlaneGeometry(W,D), M('#fff',0.45,{map:tiles}), 0,0,0, scene); floor.rotation.x=-Math.PI/2; floor.castShadow=false;
+  const wall = M('#F3E7CF',0.95);
+  mesh(new T.PlaneGeometry(W,H), wall, 0,H/2,BZ, scene);
+  const lw = mesh(new T.PlaneGeometry(D,H), M('#EBDDC2',0.95), -W/2,H/2,0, scene); lw.rotation.y=Math.PI/2;
+  const rw = mesh(new T.PlaneGeometry(D,H), M('#EBDDC2',0.95), W/2,H/2,0, scene); rw.rotation.y=-Math.PI/2;
+  const ceil = mesh(new T.PlaneGeometry(W,D), M('#F6F1E6',0.95), 0,H,0, scene); ceil.rotation.x=Math.PI/2;
+  // teal wainscot band
+  box(scene, W, 1.0, 0.05, '#2F8F86', 0,0.5,BZ+0.03, 0.01);
+  box(scene, 0.05, 1.0, D, '#2F8F86', -W/2+0.03,0.5,0, 0.01);
+  box(scene, 0.05, 1.0, D, '#2F8F86', W/2-0.03,0.5,0, 0.01);
+  // big daylight windows on the back wall
+  for(let i=0;i<5;i++) windowGlow(scene, 2.4, 2.2, -6.4+i*3.2, 2.35, BZ+0.02, 0x9FD2F2, 0, '#FFFDF6', 1.25);
+  const sun = new T.DirectionalLight(0xFFF1DA, 2.2); sun.position.set(-4,7,-12); sun.target.position.set(0,0,2); sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,far:40}); scene.add(sun); scene.add(sun.target);
+  // pendant lights
+  for(let i=-1;i<=1;i++) for(let j=0;j<3;j++){ const x=i*4.2, z=-4+j*3.2;
+    mesh(new T.CylinderGeometry(0.01,0.01,0.9,6), M('#333'), x,H-0.45,z, scene);
+    mesh(new T.CylinderGeometry(0.18,0.34,0.24,20,1,true), M('#2F8F86',0.5,{side:T.DoubleSide}), x,H-0.95,z, scene);
+    mesh(new T.SphereGeometry(0.1,10,8), E(0xFFE2A8,3), x,H-1.02,z, scene);
+    lamp(scene, x,H-1.1,z, 0xFFE0B0, 2.2, 6); }
+  // serving counter (left)
+  box(scene, 0.9, 1.0, 7, '#B8C2C8', -W/2+1.1,0.5,-1.5, 0.04, 0.35);
+  box(scene, 1.0, 0.05, 7.1, '#E8EEF2', -W/2+1.1,1.03,-1.5, 0.02, 0.3);
+  mesh(new T.BoxGeometry(0.02,0.5,7), new T.MeshStandardMaterial({color:0xDDF2FF, transparent:true, opacity:.35, roughness:.1}), -W/2+1.5,1.35,-1.5, scene);
+  ['#E8A23A','#7DB24A','#D9583F','#F2D27A'].forEach((c,i)=> box(scene,0.6,0.08,0.9,c,-W/2+1.1,1.1,-4+i*1.6,0.03,0.6));
+  const menu = canvasTex(1024,256,(c,w,h)=>{c.fillStyle='#22313A';c.fillRect(0,0,w,h);c.fillStyle='#FFC93C';c.font='900 96px Nunito';c.textAlign='center';c.fillText('TACO TUESDAY',w/2,150);c.fillStyle='#F3E7CF';c.font='800 44px Nunito';c.fillText('pizza · salad · fruit cups',w/2,215);});
+  const mb = mesh(new T.PlaneGeometry(3.6,0.9), M('#fff',0.6,{map:menu}), -W/2+0.06,2.6,-1.5, scene); mb.rotation.y=Math.PI/2;
+  // banner (right wall)
+  const ban = canvasTex(1024,256,(c,w,h)=>{c.fillStyle='#2F8F86';c.fillRect(0,0,w,h);c.fillStyle='#FFF4DC';c.font='900 120px Nunito';c.textAlign='center';c.fillText('GO WOLVES!',w/2,170);});
+  const bn = mesh(new T.PlaneGeometry(4,1), M('#fff',0.7,{map:ban}), W/2-0.06,2.7,-2, scene); bn.rotation.y=-Math.PI/2;
+  // tables + benches
+  const trayC = ['#E86A4F','#2F8F86','#F2B705','#7A6ADB','#FF6FAE'];
+  function table(x, z, fg){
+    const g = new T.Group(); g.position.set(x,0,z); scene.add(g);
+    const top = mesh(rbox(2.8,0.07,0.95,0.03), M('#F7F4EC',0.4), 0,0.76,0, g);
+    [[-1.2,-0.35],[1.2,-0.35],[-1.2,0.35],[1.2,0.35]].forEach(([lx,lz])=> mesh(new T.CylinderGeometry(0.035,0.035,0.74,8), M('#2F8F86',0.5), lx,0.37,lz, g));
+    [-0.72,0.72].forEach(bz=>{ mesh(rbox(2.8,0.06,0.34,0.03), M('#2F8F86',0.5), 0,0.45,bz, g); [-1.1,1.1].forEach(lx=>mesh(new T.CylinderGeometry(0.03,0.03,0.44,8), M('#244F4A'), lx,0.22,bz, g)); });
+    // trays + food
+    for(let k=0;k<3;k++){ const tx=-0.9+k*0.9, tz=(k%2?0.18:-0.18);
+      mesh(rbox(0.46,0.025,0.34,0.01), M(trayC[(k+Math.round(x+z))%5],0.5), tx,0.8,tz, g);
+      mesh(new T.CylinderGeometry(0.1,0.1,0.03,16), M('#FFFFFF',0.4), tx-0.08,0.83,tz, g);
+      mesh(new T.CylinderGeometry(0.035,0.03,0.12,10), M(k%2?'#FF5A4F':'#F2B705',0.4), tx+0.14,0.87,tz-0.08, g); }
+    if(fg) g.traverse(m=>{ m.userData.fg = true; });
+    return g;
+  }
+  [-3.6,-0.8].forEach(z=> [-4.4,0,4.4].forEach(x=> table(x,z)));
+  table(-4.4,1.9); table(4.4,1.9);
+  table(0,1.9,true);          // HERO table: Noah & Mia sit on its far bench (z = 1.18)
+  // plants
+  [[-7.6,-5.6],[7.6,-5.6]].forEach(([x,z])=>{ mesh(new T.CylinderGeometry(0.28,0.22,0.5,16), M('#E86A4F',0.6), x,0.25,z, scene);
+    for(let i=0;i<9;i++){ const lf=mesh(new T.SphereGeometry(0.26,8,6), M('#3F8F3A',0.8,{flatShading:true}), x+Math.cos(i*1.3)*0.25, 0.75+i*0.12, z+Math.sin(i*1.3)*0.18, scene); lf.scale.set(0.6,1.8,0.4); lf.rotation.z=Math.cos(i*2.1)*0.7; } });
+  scene.add(new T.HemisphereLight(0xEAF4FF, 0x8A7A60, 1.05));
+  scene.fog = new T.Fog('#E4EEF2', 9, 26);
+  return { cam:{pos:[0,1.7,7.5], look:[0,1.1,0], fov:42}, exposure:1.0,
+    seats:{ mia:[-0.48,0,1.18], noah:[0.48,0,1.18], noahStand:[1.05,0,1.0] } };
+}
+root.SETS3D = { bedroom, houses, living, school, cafeteria };
 })(window);

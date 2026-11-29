@@ -2,3 +2,8 @@ episodes/*/build/
 episodes/*/*.mp4
 __pycache__/
 *.pyc
+studio/episodes/*/preview/frames/
+studio/episodes/*/preview/stills/
+studio/episodes/*/preview/plates/
+studio/episodes/*/preview/audio.wav
+studio/episodes/*/preview/*.mp4
