@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-900.ttf);font-weight:900}
+@font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-800.ttf);font-weight:800}
+body{margin:0;background:#F4EEE2}
+</style></head><body>
+<svg id=s width=1920 height=1080 viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="cast.js"></script>
+<script src="info.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get('id') || 'you';
+const C = STUDIO.CAST[id], I = INFO[id], INK = STUDIO.INK;
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let h = '';
+// paper + grid
+h += `<rect width="1920" height="1080" fill="#F4EEE2"/>`;
+for(let x=0;x<1920;x+=40) h += `<path d="M${x} 0V1080" stroke="#E6DDCB" stroke-width="1"/>`;
+for(let y=0;y<1080;y+=40) h += `<path d="M0 ${y}H1920" stroke="#E6DDCB" stroke-width="1"/>`;
+// header band
+h += `<rect x="0" y="0" width="1920" height="118" fill="${INK}"/>`;
+h += `<rect x="0" y="118" width="1920" height="8" fill="${I.accent}"/>`;
+h += `<text x="56" y="52" font-family="Nunito" font-weight="800" font-size="22" letter-spacing="6" fill="${I.accent}">CHARACTER SHEET · ${I.no}</text>`;
+h += `<text x="56" y="100" font-family="Nunito" font-weight="900" font-size="50" fill="#FFF4DC">${esc(C.name)} <tspan font-size="30" fill="#BDB6D9" font-weight="800">— ${esc(C.role)}</tspan></text>`;
+h += `<text x="1864" y="72" text-anchor="end" font-family="Nunito" font-weight="800" font-size="24" fill="#FFF4DC" opacity=".9">${esc(I.tag)}</text>`;
+
+// hero panel
+h += `<rect x="40" y="150" width="560" height="890" rx="28" fill="#FFFDF6" stroke="${INK}" stroke-width="4"/>`;
+h += `<ellipse cx="320" cy="960" rx="230" ry="26" fill="${I.accent}" opacity=".18"/>`;
+const heroS = id==='biscuit' ? 1.9 : (I.heroScale || 1.12);
+h += `<g transform="translate(320,975) scale(${heroS})">${STUDIO.draw(id,{view:'q', expr:I.heroExpr, pose:I.heroPose})}</g>`;
+h += `<text x="64" y="192" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${I.accent}">SIGNATURE POSE</text>`;
+
+// turnaround
+h += `<text x="640" y="182" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${INK}">TURNAROUND</text>`;
+const ts = id==='biscuit' ? 1.0 : 0.62;
+[['front','FRONT'],['q','3/4'],['back','BACK']].forEach(([v,l],i)=>{
+  const x = 720 + i*190;
+  h += `<g transform="translate(${x},600) scale(${ts})">${STUDIO.draw(id,{view:v, expr:'neutral'})}</g>`;
+  h += `<text x="${x}" y="640" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#8A83A8">${l}</text>`;
+});
+// height line
+if(id!=='biscuit'){
+  const topY = 600 - (380*C.h + 74 + 110)*ts;
+  h += `<path d="M640 600V${topY}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 6"/>`;
+  h += `<text x="1240" y="182" text-anchor="end" font-family="Nunito" font-weight="800" font-size="17" fill="#8A83A8">${I.height}</text>`;
+}
+
+// expressions
+h += `<text x="1260" y="182" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${INK}">EXPRESSIONS</text>`;
+const ex = ['neutral','happy','laugh','flustered','shocked','sad','smug','awkward','angry','lovestruck','sleepy','crying'];
+ex.forEach((e,i)=>{
+  const col = i%4, row = (i/4)|0;
+  const x = 1260 + col*152, y = 200 + row*150, w = 140, hh = 138;
+  const cid = 'cl'+i;
+  h += `<defs><clipPath id="${cid}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="18"/></clipPath></defs>`;
+  h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="18" fill="#FFFDF6" stroke="${INK}" stroke-width="3"/>`;
+  let headY, sc;
+  if(id==='biscuit'){ headY = -170; sc = 0.62; }
+  else { headY = -380*C.h - 70 - (I.headLift||0); sc = 0.37; }
+  const hx = id==='biscuit' ? -30 : 10;
+  h += `<g clip-path="url(#${cid})"><g transform="translate(${x+w/2 - hx*sc},${y+hh/2+8 - headY*sc}) scale(${sc})">${STUDIO.draw(id,{view:'q', expr:e})}</g></g>`;
+  h += `<rect x="${x+8}" y="${y+hh-28}" width="${w-16}" height="22" rx="11" fill="${INK}" opacity=".85"/>`;
+  h += `<text x="${x+w/2}" y="${y+hh-12}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" letter-spacing="1.5" fill="#FFF4DC">${e.toUpperCase()}</text>`;
+});
+
+// palette
+h += `<text x="640" y="700" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${INK}">PALETTE</text>`;
+I.palette.forEach(([n,c],i)=>{
+  const x = 640 + i*94;
+  h += `<rect x="${x}" y="716" width="80" height="80" rx="16" fill="${c}" stroke="${INK}" stroke-width="3"/>`;
+  h += `<text x="${x+40}" y="818" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="${INK}">${n}</text>`;
+  h += `<text x="${x+40}" y="836" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#8A83A8">${c.toUpperCase()}</text>`;
+});
+
+// notes
+function wrap(txt, x, y, maxW, size, lh, col, weight=800){
+  const words = txt.split(' '); let lineS = '', out = '', yy = y; const cw = size*0.53;
+  words.forEach(w=>{ if((lineS+' '+w).length*cw > maxW){ out += `<text x="${x}" y="${yy}" font-family="Nunito" font-weight="${weight}" font-size="${size}" fill="${col}">${esc(lineS.trim())}</text>`; yy += lh; lineS = w; } else lineS += ' '+w; });
+  out += `<text x="${x}" y="${yy}" font-family="Nunito" font-weight="${weight}" font-size="${size}" fill="${col}">${esc(lineS.trim())}</text>`;
+  return [out, yy + lh];
+}
+h += `<rect x="1260" y="652" width="620" height="398" rx="24" fill="#FFFDF6" stroke="${INK}" stroke-width="3"/>`;
+let y = 688;
+I.notes.forEach(([k,v])=>{
+  h += `<text x="1288" y="${y}" font-family="Nunito" font-weight="900" font-size="16" letter-spacing="3" fill="${I.accent}">${k}</text>`;
+  const [o, ny] = wrap(v, 1288, y+23, 570, 17.5, 22, INK);
+  h += o; y = ny + 10;
+});
+// rules under palette
+h += `<text x="640" y="890" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${INK}">NEVER BREAK</text>`;
+let ry = 922;
+I.rules.forEach(r=>{ const [o,ny] = wrap('• '+r, 640, ry, 580, 19, 25, INK); h+=o; ry = ny+4; });
+
+document.getElementById('s').innerHTML = h;
+document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>

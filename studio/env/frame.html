@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-900.ttf);font-weight:900}
+@font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-800.ttf);font-weight:800}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;width:1920px;height:1080px}
+#fx{position:absolute;inset:0}
+</style></head><body>
+<canvas id="bg" width="1920" height="1080"></canvas>
+<svg id="fx" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script src="../vendor/three.min.js"></script>
+<script src="sets3d.js"></script>
+<script src="../cast/cast.js"></script>
+<script>
+/* Style frames: one per set, showing the finished look.
+   chars: [id, x, groundY, scale, {view, expr, pose}]  (screen space) */
+const FRAMES = {
+  bedroom: { blur:1.4, day:'DAY 1', cap:"It's 2 a.m. and <b>she's still online.</b>", tint:'rgba(40,40,110,.10)', particles:'dust',
+    chars:[['you', 1560, 1120, 1.3, {view:'qL', expr:'flustered', pose:'phone'}], ['biscuit', 330, 655, 0.5, {view:'q', expr:'neutral'}]] },
+  houses:  { blur:1.0, day:'DAY 1', cap:'Amara has lived <b>next door</b> since you were seven.', tint:'rgba(255,140,90,.06)', particles:'dust',
+    chars:[['you', 760, 1000, 0.62, {view:'q', expr:'awkward', pose:'idle'}], ['amara', 1140, 985, 0.6, {view:'qL', expr:'happy', pose:'wave'}]] },
+  living:  { blur:1.6, day:'DAY 2', cap:'Mum has <b>one question.</b>', tint:'rgba(255,150,60,.05)', particles:'dust',
+    chars:[['mum', 1340, 1040, 0.95, {view:'qL', expr:'angry', pose:'hips'}], ['you', 640, 1050, 0.92, {view:'q', expr:'shocked', pose:'shrug'}], ['biscuit', 330, 760, 0.42, {view:'q', expr:'neutral'}]] },
+  closeup: { set:'living', blur:5, day:'DAY 2', cap:"She hasn't said a word <b>in ten minutes.</b>", tint:'rgba(255,150,60,.06)', particles:'dust',
+    cam:{pos:[-1.2,1.3,2.6], look:[-1.0,1.1,-1.0], fov:40},
+    chars:[['you', 700, 1500, 2.05, {view:'q', expr:'awkward', pose:'idle', look:.4}], ['amara', 1250, 1480, 2.0, {view:'qL', expr:'smug', pose:'idle'}]] },
+  school:  { blur:1.0, day:'DAY 3', cap:'Tobi says he has <b>a perfect plan.</b>', tint:'rgba(255,240,200,.04)', particles:'none',
+    chars:[['kemi', 1500, 870, 0.46, {view:'qL', expr:'smug', pose:'phone'}], ['amara', 1640, 880, 0.47, {view:'qL', expr:'neutral', pose:'idle'}], ['you', 560, 1060, 0.86, {view:'q', expr:'awkward', pose:'idle'}], ['tobi', 900, 1075, 0.88, {view:'q', expr:'smug', pose:'point'}]] },
+};
+const set = new URLSearchParams(location.search).get('set') || 'bedroom';
+const F = FRAMES[set];
+
+// --- 3D background
+const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('bg'), antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(1920,1080,false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.fonts.load('900 60px Nunito').then(()=>document.fonts.ready).then(()=>{
+  const scene = new THREE.Scene();
+  const cfg = SETS3D[F.set || set](scene);
+  renderer.toneMappingExposure = cfg.exposure || 1;
+  const cm = F.cam || cfg.cam;
+  const cam = new THREE.PerspectiveCamera(cm.fov, 1920/1080, 0.05, 200);
+  cam.position.set(...cm.pos); cam.lookAt(new THREE.Vector3(...cm.look));
+  renderer.render(scene, cam);
+  document.getElementById('bg').style.filter = `blur(${F.blur}px) saturate(1.05)`;
+  composite();
+});
+
+function composite(){
+  let h = '';
+  h += `<defs>
+    <radialGradient id="vig" cx="50%" cy="48%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#0A0820" stop-opacity=".55"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="cs" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity=".28"/></filter>
+  </defs>`;
+  h += `<rect width="1920" height="1080" fill="${F.tint}"/>`;
+  // characters, back to front by groundY
+  [...F.chars].sort((a,b)=>a[2]-b[2]).forEach(([id,x,y,s,o])=>{
+    h += `<g filter="url(#cs)" transform="translate(${x},${y}) scale(${s})">${STUDIO.draw(id,o)}</g>`;
+  });
+  // floating dust motes (out of focus)
+  if(F.particles==='dust'){
+    let seed = 7; const rnd = ()=> (seed = (seed*16807)%2147483647)/2147483647;
+    for(let i=0;i<46;i++){ const r = 1.5 + rnd()*4; h += `<circle cx="${rnd()*1920}" cy="${rnd()*1080}" r="${r}" fill="#FFF3D6" opacity="${0.15+rnd()*0.45}" filter="url(#soft)"/>`; }
+  }
+  h += `<rect width="1920" height="1080" fill="url(#vig)"/>`;
+  // DAY badge (top-right) — the time-skip device
+  h += `<rect x="1738" y="34" width="148" height="50" rx="25" fill="#FFFDF6" stroke="#1E1B3A" stroke-width="4"/>`;
+  h += `<text x="1812" y="69" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="26" fill="#1E1B3A">${F.day}</text>`;
+  // caption: white Nunito 900, dark stroke, bottom centre, keyword in coral
+  const cap = F.cap.replace(/<b>(.*?)<\/b>/g, '<tspan fill="#FFC93C">$1</tspan>');
+  h += `<text x="960" y="1000" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="60" fill="#FFFFFF" stroke="#1E1B3A" stroke-width="12" stroke-linejoin="round" paint-order="stroke">${cap}</text>`;
+  document.getElementById('fx').innerHTML = h;
+  window.READY = true;
+}
+</script></body></html>
