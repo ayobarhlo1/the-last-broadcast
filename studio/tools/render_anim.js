@@ -10,12 +10,12 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   const times = opt('--stills') ? opt('--stills').split(',').map(Number) : idx.map(i => i/TL.fps);
   const W = +(opt('--workers') || 4);
   const rel = path.relative(path.resolve('anim'), path.resolve(dir));
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'] });
   let next = 0; const t0 = Date.now();
   await Promise.all(Array.from({length:W}, async () => {
     const p = await b.newPage({ viewport:{width:1920,height:1080} });
     p.on('pageerror', e => console.log('[err]', e.message));
-    await p.goto('file://' + path.resolve('anim/player.html') + '?dir=' + encodeURIComponent(rel));
+    await p.goto('file://' + path.resolve(opt('--player') || 'anim/player.html') + '?dir=' + encodeURIComponent(rel));
     await p.waitForFunction(() => window.READY === true, null, {timeout:120000});
     while(next < times.length){
       const i = next++; const t = times[i];

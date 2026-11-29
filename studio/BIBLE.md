@@ -161,3 +161,11 @@ cd studio
 for id in you amara tobi kemi mum biscuit; do node tools/snap.js "cast/sheet.html?id=$id" sheets/$id.png; done
 for s in keyart houses bedroom living closeup school; do node tools/snap.js "env/frame.html?set=$s" frames/$s.png; done
 ```
+
+## 8. Director's rules from preview feedback (v3, apply to every episode)
+
+1. **Mouths are closed unless the character is speaking.** Every open-mouth expression has a closed variant: shocked → small "o", happy → closed smile, awkward → tight nervous line. Mouths only open for that character's own voiced lines (lip-synced to the audio).
+2. **The voice is always on top.** Music sits about 20 dB under the voice and ducks a further ~10 dB while anyone speaks; room tone sits ~30 dB under. No SFX lands on a line. Thought lines are mixed at the same loudness as narration.
+3. **Young-adult proportions.** Body length ×1.2 relative to the head, so the characters read as adults, not kids. The neck length stays fixed.
+4. **Stage for full bodies.** Never hide characters behind furniture so only heads show. Seat them on benches or chairs with legs visible (the seated pose), and keep tables behind or beside them.
+5. **Real camera, no digital zoom.** The camera moves through the 3D set every frame (dolly, arc, pan, very subtle handheld drift) with cubic easing. Shock beats are **hard cuts** to a tighter shot, never zoom punches or shakes. Close-ups use 32° lenses with a 5 px background blur.

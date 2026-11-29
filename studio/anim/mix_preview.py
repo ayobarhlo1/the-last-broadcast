@@ -58,7 +58,7 @@ talk = {}
 for lid, st, who, kind, text in LINES:
     a = load(lid)
     if kind == "thought":
-        a = reverb(a, 1.1, 0.38) * 0.95
+        a = reverb(a, 1.1, 0.38) * 1.9
         a = a - lowpass(a, 160)            # thin the lows: "inside her head"
     place(vo, a, st, 1.0)
     if kind == "say":                      # lip-sync envelope at 30 fps
@@ -134,14 +134,34 @@ tt = np.arange(int(SR*2.5))/SR                                   # title: sub dr
 place(sfx, np.sin(2*np.pi*(45+40*np.exp(-tt*3))*tt)*np.exp(-tt*1.4)*0.55, 24.8)
 shimmer(24.85, 0.2)
 
-# ---------------- mix ----------------
-vo_env = np.convolve(np.abs(vo) > 0.01, np.ones(int(SR*0.3))/int(SR*0.3), 'same')
-mus_d = mus * (1 - 0.55*np.clip(vo_env*3, 0, 1))
-mix = vo*1.0 + amb + mus_d + sfx
-mix /= max(1e-6, np.abs(mix).max()) / 0.89
+# ---------------- mix: voice first ----------------
+def rms(x): return float(np.sqrt(np.mean(x**2) + 1e-12))
+active = np.abs(vo) > 0.02
+vo_rms = rms(vo[active]) if active.any() else 0.1
+# sidechain: smooth envelope of voice activity (attack ~80 ms, release ~450 ms)
+act = active.astype(float); win = int(SR*0.08)
+act = np.convolve(act, np.ones(win)/win, 'same')
+env = np.zeros_like(act); a_up, a_dn = 1/(SR*0.08), 1/(SR*0.45); e = 0.0
+step = 64
+for i in range(0, len(act), step):
+    target = 1.0 if act[i] > 0.05 else 0.0
+    e += (target - e) * (step*(a_up if target > e else a_dn)); e = min(1, max(0, e))
+    env[i:i+step] = e
+def level(x, free_db, duck_db):
+    g = rms(x[x != 0]) if np.any(x != 0) else 1.0
+    base = vo_rms * 10**(free_db/20) / max(g, 1e-9)
+    duck = 10**((duck_db - free_db)/20)
+    return x * base * (1 - env*(1-duck))
+mus_m = level(mus, -18, -30)
+amb_m = level(amb, -24, -34)
+sfx_m = sfx / max(1e-9, np.abs(sfx).max()) * (np.abs(vo).max()*0.35)
+sfx_m *= (1 - env*0.75)                     # nothing sits on top of a line
+mix = vo + mus_m + amb_m + sfx_m
+mix /= max(1e-6, np.abs(mix).max()) / 0.9
 fade = int(SR*0.8); mix[-fade:] *= np.linspace(1, 0, fade)
 st = np.stack([mix, mix], 1)
 sf.write(f"{D}/audio.wav", st, SR)
+print("levels dB (rel. voice rms):", {k: round(20*np.log10(rms(v[v!=0])/vo_rms),1) for k,v in [("music",mus_m),("amb",amb_m),("sfx",sfx_m)]})
 
 tl = {"total": TOTAL, "fps": FPS,
       "lines": [{"id":l, "start":s, "end": s+dur[l], "who":w, "kind":k, "text":t} for l,s,w,k,t in LINES],

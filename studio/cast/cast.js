@@ -252,6 +252,18 @@ function mouth(c, type, mx, my, t, amt=0, base='soft'){
   }
   const lipLine = lip ? `stroke="${INK}"` : `stroke="${INK}"`;
   switch(type){
+    case 'smileC':
+      out.push(line(`M${mx-17} ${my-3}Q${mx} ${my+13} ${mx+17} ${my-3}`, 5));
+      out.push(line(`M${mx-19} ${my-6}l4 4M${mx+19} ${my-6}l-4 4`, 3));
+      if(lip) out.push(`<path d="M${mx-10} ${my+6}Q${mx} ${my+12} ${mx+10} ${my+6}" fill="none" stroke="${lip}" stroke-width="3.5" stroke-linecap="round"/>`);
+      break;
+    case 'shockC':
+      out.push(`<ellipse cx="${mx}" cy="${my+4}" rx="7" ry="5" fill="none" stroke="${INK}" stroke-width="4.5"/>`);
+      break;
+    case 'tightC':
+      out.push(line(`M${mx-15} ${my+3}Q${mx-7} ${my-1} ${mx} ${my+3}T${mx+15} ${my+1}`, 4.5));
+      out.push(line(`M${mx+15} ${my+1}l3 -4`, 3));
+      break;
     case 'soft':
       out.push(line(`M${mx-11} ${my}Q${mx} ${my+7} ${mx+11} ${my-1}`, 4.5));
       if(lip) out.push(`<path d="M${mx-8} ${my+4}Q${mx} ${my+10} ${mx+8} ${my+4}" fill="none" stroke="${lip}" stroke-width="4" stroke-linecap="round"/>`);
@@ -335,8 +347,9 @@ function face(c, ex, cx, cy, t, lookIn, fo={}){
   out.push(t ? line(`M${nx-1} ${ny-10}q${8*Math.sign(t)} 8 ${-1*Math.sign(t)} 12`, 3.2, shade(c.skin,.55))
              : line(`M${nx-4} ${ny}q4 3 8 0`, 3.2, shade(c.skin,.55)));
   const tk = fo.talk || 0;
-  if(tk > 0.06 && !['laugh','shock','wail'].includes(e.mouth)) out.push(mouth(c, 'talk', fx + t*8, cy + 50, t, tk, e.mouth));
-  else out.push(mouth(c, e.mouth, fx + t*8, cy + 50, t));
+  const CLOSED = {grin:'smileC', laugh:'smileC', shock:'shockC', nervous:'tightC', gritted:'set', wail:'frown'};
+  if(tk > 0.06) out.push(mouth(c, 'talk', fx + t*8, cy + 50, t, tk, e.mouth));
+  else out.push(mouth(c, fo.open ? e.mouth : (CLOSED[e.mouth] || e.mouth), fx + t*8, cy + 50, t));
   // extras
   if(e.sweat){ const sx = fx + (t>=0?66:-66), sy = cy - 30;
     out.push(`<path d="M${sx} ${sy}q-13 20 0 25q13 -5 0 -25Z" fill="#8FDCFF" stroke="${INK}" stroke-width="3"/><path d="M${sx-3} ${sy+12}q-1 5 2 7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`);
@@ -398,16 +411,18 @@ const POSE = {
   think: {L:[16,-120,'fist'],  R:[20,-150,'point']},
   face:  {L:[20,-160,'open'],  R:[20,-160,'open']},
   hold:  {L:[14,-122,'fist'],  R:[14,-122,'fist']},
+  lap:   {L:[12,-78,'relax'],  R:[18,-70,'relax']},
 };
 
 /* ------------------------------------------------------------------ */
 /*  BODY GEOMETRY                                                      */
 /* ------------------------------------------------------------------ */
+const ADULT = 1.2;   // body length vs head: young-adult proportions
 function geo(c, t){
-  const h = c.h, b = c.build, n = 1 - t*0.16;
+  const h = c.h*ADULT, b = c.build*1.05, n = 1 - t*0.16;
   return {
     h, b, t, ox: t*10,
-    headCY: -588*h, neckT: -510*h, neckB: -470*h,
+    headCY: -470*h - 118, neckT: -470*h - 40, neckB: -470*h,
     shY: -470*h, shW: 72*b*n, chY: -420*h, waY: -330*h, waW: 52*b*n, hipY: -282*h, hipW: 60*b*n,
     crY: -262*h, knY: -150*h, anY: -40,
     legX: 26*b*n,
@@ -466,6 +481,32 @@ function arm(c, G, side, pose, view){
   return s.join('');
 }
 
+const SEAT = 222;    // bench height in rig units (~0.45 m)
+function legsSit(c, G, view, drop){
+  const F = FIT[c.outfit], s = [], b = G.b;
+  const wide = c.outfit==='mia', cargo = c.outfit==='kemi' || c.outfit==='noah';
+  const hipY = -SEAT;
+  const W = wide ? [52*b,50*b,62*b] : [46*b,38*b,30*b];
+  const feet = [];
+  [1,-1].forEach(d=>{                       // far leg first
+    const hip = [G.ox + d*12, hipY + 4];
+    const knee = [G.ox + 150*G.h*0.92 + d*8, hipY + 10 - (d>0?8:0)];
+    const ank = [knee[0] + 10, wide ? -24 : G.anY];
+    const P = [hip, knee, ank];
+    s.push(part(limbD(P, W), d>0 ? shade(F.pants,.86) : F.pants, {extra:`<rect x="-500" y="-800" width="1000" height="800" fill="url(#denim)"/>`}));
+    s.push(line(`M${knee[0]-26} ${knee[1]-14}q14 4 22 18`, 2.4, shade(F.pants,.6)));
+    if(cargo && d<0){ const px = (hip[0]+knee[0])/2; s.push(part(`M${px-18} ${hipY+4}h34v26q0 6 -6 6h-22q-6 0 -6 -6Z`, shade(F.pants,1.08), {sw:3.4, dx:-3, dy:-3, hl:false})); }
+    feet.push([ank[0], d]);
+  });
+  s.push(part(`M${G.ox-G.hipW} ${G.waY+drop+4}H${G.ox+G.hipW}Q${G.ox+G.hipW+30} ${hipY-10} ${G.ox+G.hipW+40} ${hipY+30}H${G.ox-G.hipW+6}Q${G.ox-G.hipW-6} ${hipY+10} ${G.ox-G.hipW} ${G.waY+drop+4}Z`, F.pants, {extra:`<rect x="-500" y="-800" width="1000" height="800" fill="url(#denim)"/>`}));
+  feet.forEach(([x, d])=>{
+    const hi = c.outfit==='kojo' ? 20 : 0, plat = c.outfit==='mia' ? 8 : 0;
+    s.push(part(`M${x-34} 0Q${x-36} ${-14-plat} ${x-24} ${-14-plat}H${x+44}Q${x+52} ${-14-plat} ${x+48} 0Z`, F.sole, {sw:4, dx:-3, dy:-3, hl:false}));
+    s.push(part(`M${x-30} ${-2-plat}Q${x-34} ${-34-hi} ${x-14} ${-40-hi}H${x+4}Q${x+16} ${-30} ${x+40} ${-22}Q${x+48} ${-14} ${x+44} ${-2-plat}Z`, d>0 ? shade(F.shoe,.9) : F.shoe,
+      {extra: (F.accent? `<path d="M${x-22} ${-14-plat}Q${x} ${-30-plat} ${x+30} ${-18-plat}" fill="none" stroke="${F.accent}" stroke-width="6" stroke-linecap="round"/>`:'')}));
+  });
+  return s.join('');
+}
 function legs(c, G, view){
   const F = FIT[c.outfit], s = [], t = G.t, b = G.b;
   if(c.outfit==='mum'){
@@ -741,10 +782,14 @@ function drawInner(c, o){
   p.push(patterns());
   p.push(`<defs><filter id="blurS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`);
   p.push(`<ellipse cx="${G.ox}" cy="4" rx="${110*G.b}" ry="16" fill="#000" opacity=".22"/>`);
+  const sit = !!o.sit && c.outfit !== 'mum' && view === 'q';
+  const drop = sit ? (-G.hipY - SEAT) : 0;
   const HS = 1.46, pivY = G.neckT + 6, hT = `translate(${hx},${pivY + (o.headDY||0)}) rotate(${o.headRot||0}) scale(${HS}) translate(${-hx},${-pivY})`;
+  if(sit) p.push(legsSit(c, G, view, drop));
+  p.push(`<g transform="translate(0,${drop})">`);
   p.push(`<g transform="${hT}">${hairBack(c, hx, hy, t)}</g>`);
   if(view==='q') p.push(arm(c, G, 'R', pose, view));
-  p.push(legs(c, G, view));
+  if(!sit) p.push(legs(c, G, view));
   p.push(torso(c, G, view));
   p.push(arm(c, G, 'L', pose, view));
   if(view!=='q') p.push(arm(c, G, 'R', pose, view));
@@ -756,7 +801,7 @@ function drawInner(c, o){
   // cheek warmth
   hp.push(`<ellipse cx="${hx+t*26-40}" cy="${hy+34}" rx="20" ry="11" fill="#FF7A6A" opacity=".16"/><ellipse cx="${hx+t*26+40}" cy="${hy+34}" rx="18" ry="10" fill="#FF7A6A" opacity=".14"/>`);
   hp.push(earrings(c, hx, hy, t, view));
-  hp.push(face(c, ex, hx, hy, t, o.look, {blink:o.blink, talk:o.talk}));
+  hp.push(face(c, ex, hx, hy, t, o.look, {blink:o.blink, talk:o.talk, open:o.mouthOpen}));
   if(c.outfit==='kojo'){ // round glasses
     const fx = hx + t*26, sp = 29*(1-t*0.12);
     [fx-sp+t*3, fx+sp+t*3].forEach((x,i)=> hp.push(`<circle cx="${x}" cy="${hy+2}" r="${24*(i&&t?0.86:1)}" fill="#BFE6FF" fill-opacity=".14" stroke="${INK}" stroke-width="7"/><circle cx="${x}" cy="${hy+2}" r="${24*(i&&t?0.86:1)}" fill="none" stroke="${FIT.kojo.gold}" stroke-width="3"/><path d="M${x-12} ${hy-10}l8 -6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`));
@@ -764,6 +809,7 @@ function drawInner(c, o){
   }
   hp.push(hairFront(c, hx, hy, t));
   p.push(`<g transform="${hT}">${hp.join('')}</g>`);
+  p.push(`</g>`);
   const br = 1 + (o.breath||0)*0.012;
   const body = `<g transform="scale(${2-br},${br})">${p.join('')}</g>`;
   return flip ? `<g transform="scale(-1,1)">${body}</g>` : body;
