@@ -1,10 +1,12 @@
-# THE LAST BROADCAST · STORIES: Series Bible v2
+# STORY SERIES: Series Bible v2.1
 
-**A new format on The Last Broadcast channel.** A long-form (12–20 min), second-person animated story series. Illustrated 2D characters perform inside cinematic 3D-rendered worlds. Everything is rendered in code: $0 per episode, identical every time.
+**A new format on The Last Broadcast channel** (the episodes themselves carry no channel branding). A long-form (12–20 min), second-person animated story series. Illustrated 2D characters perform inside cinematic 3D-rendered worlds. Everything is rendered in code: $0 per episode, identical every time.
 
 > Status: pre-production v2. The cast has been redesigned (bigger, more expressive, styled), the sets have a cinematic finish, and the on-screen identity is our own. No episodes yet.
 
-**v2 changes:** ~4-head proportions with big glossy eyes and real lids; sculpted hair, real hands and fashion outfits; 13 expressions with tears, sparkles, blush streaks and sweat; a cinematic compositor (lens blur, bloom, light shafts, depth-blurred background cast, out-of-focus foregrounds, grade, grain, vignette); the reference-style DAY badge has been **removed** and replaced with Last Broadcast branding.
+**v2 changes:** ~4-head proportions with big glossy eyes and real lids; sculpted hair, real hands and fashion outfits; 13 expressions with tears, sparkles, blush streaks and sweat; a cinematic compositor (lens blur, bloom, light shafts, depth-blurred background cast, out-of-focus foregrounds, grade, grain, vignette); the reference-style DAY badge has been **removed** and replaced with our own signal lower-third.
+
+**v2.1:** heads enlarged (~1.46× head scale) so faces read bigger; YOU's beanie and Tobi's bucket hat resized to fit snugly, Mum's gele trimmed; channel logo removed from all frames and key art.
 
 ---
 
@@ -104,10 +106,10 @@ Per-set palettes stay fixed, so viewers know where they are from colour alone.
 ## 4c. Our on-screen identity (not the reference's)
 
 - **No DAY badge.** Time is told our way:
-- **Broadcast bug** (top-left, always): ● THE LAST BROADCAST · STORIES, with a red "on-air" dot. It ties the format to the main show.
 - **Signal lower-third** (scene openers only): coral bar + broadcast-signal icon + LOCATION in big cream + DAY · TIME in mustard. This replaces the reference's DAY counter and establishing-caption habit.
 - **Caption pill** (Last Broadcast house style): cream Nunito 900 on a soft ink pill, with the keyword in mustard `#FFC93C`, 2–4 words per chunk.
-- **Key art:** "THE LAST BROADCAST / STORIES" title lockup with the on-air signal rings, over the two houses at dusk.
+- **No channel logo or series bug on screen.** The picture stays clean.
+- **Key art:** the full cast in front of the two houses at dusk, title-free until the series has a name.
 
 ## 5. House style (editing grammar for every episode)
 

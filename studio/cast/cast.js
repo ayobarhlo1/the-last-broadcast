@@ -419,6 +419,7 @@ function arm(c, G, side, pose, view){
     case 'tobi':  sleeve = F.sleeve; cuff = F.trim; break;
     case 'kemi':  sleeve = F.jacket; cuff = F.top; break;
     case 'mum':   sleeve = 'url(#ankara)'; sleeveS = 'url(#ankaraD)'; wide = true; break;
+    { const hat = out.splice(-2).join(''); out.push(`<g transform="translate(${cx},${cy-30}) scale(.9) translate(${-cx},${-(cy-30)})">${hat}</g>`); }
   }
   if(c.outfit==='kemi'){ // puffy sleeves
     s.push(part(limbD([[sx,sy],[ex,ey],[wx,wy]],[50*b,44*b,38*b]), sleeve, {extra:`<rect x="-400" y="-900" width="800" height="900" fill="url(#quilt)"/>`}));
@@ -633,7 +634,7 @@ function hairFront(c, cx, cy, t){
     const tilt = -6 + t*4;
     const bd = `M${cx-84} ${cy-38}Q${cx-92} ${cy-150} ${cx+6} ${cy-152}Q${cx+64} ${cy-152} ${cx+88} ${cy-104}Q${cx+100} ${cy-74} ${cx+84} ${cy-38}Z`;
     let ribs=''; for(let i=-5;i<=5;i++) ribs += line(`M${cx+i*16} ${cy-40}Q${cx+i*14} ${cy-96} ${cx+i*9} ${cy-146}`, 2.4, shade(F.hat,.72));
-    out.push(`<g transform="rotate(${tilt} ${cx} ${cy-70})">${part(bd, F.hat, {extra:ribs})}
+    out.push(`<g transform="translate(${cx},${cy-34}) scale(.84) translate(${-cx},${-(cy-34)}) rotate(${tilt} ${cx} ${cy-70})">${part(bd, F.hat, {extra:ribs})}
       ${part(`M${cx-90} ${cy-62}h180q8 0 8 9v20q0 9 -9 9h-178q-9 0 -9 -9v-20q0 -9 8 -9Z`, shade(F.hat,.94), {extra: Array.from({length:14},(_,i)=>line(`M${cx-82+i*12.6} ${cy-58}v22`,2.4,shade(F.hat,.7))).join('')})}
       <g transform="translate(${cx+30+t*22},${cy-56})"><rect x="0" y="0" width="34" height="18" rx="4" fill="#1C1730"/><path d="M8 13l5 -8l5 6l3 -3l5 5" fill="none" stroke="#FF5A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`);
   }
@@ -681,6 +682,7 @@ function hairFront(c, cx, cy, t){
     out.push(part(fan, 'url(#gele)', {shade:'#C99405', extra: pleatsD}));
     out.push(part(`M${cx-78} ${cy-4}Q${cx-86} ${cy-94} ${px} ${cy-98}Q${cx+86} ${cy-94} ${cx+78} ${cy-4}Q${cx+66} ${cy-52} ${px} ${cy-58}Q${cx-66} ${cy-52} ${cx-78} ${cy-4}Z`, 'url(#gele)', {shade:'#C99405', extra: line(`M${cx-74} ${cy-40}Q${px} ${cy-96} ${cx+74} ${cy-42}`,3,'#A07A0A')+line(`M${cx-70} ${cy-62}Q${px} ${cy-108} ${cx+70} ${cy-64}`,3,'#A07A0A')}));
     out.push(part(`M${px+46} ${cy-78}q34 -14 50 8q-20 22 -50 8Z`, 'url(#gele)', {shade:'#C99405', sw:4}));
+    { const g = out.splice(-3).join(''); out.push(`<g transform="translate(${cx},${cy-40}) scale(.86) translate(${-cx},${-(cy-40)})">${g}</g>`); }
   }
   return out.join('');
 }
@@ -709,7 +711,7 @@ function draw(id, o={}){
   p.push(patterns());
   p.push(`<defs><filter id="blurS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`);
   p.push(`<ellipse cx="${G.ox}" cy="4" rx="${110*G.b}" ry="16" fill="#000" opacity=".22"/>`);
-  const HS = 1.3, pivY = G.neckT + 6, hT = `translate(${hx},${pivY}) scale(${HS}) translate(${-hx},${-pivY})`;
+  const HS = 1.46, pivY = G.neckT + 6, hT = `translate(${hx},${pivY}) scale(${HS}) translate(${-hx},${-pivY})`;
   p.push(`<g transform="${hT}">${hairBack(c, hx, hy, t)}</g>`);
   if(view==='q') p.push(arm(c, G, 'R', pose, view));
   p.push(legs(c, G, view));

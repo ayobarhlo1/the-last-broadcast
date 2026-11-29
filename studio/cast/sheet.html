@@ -27,8 +27,7 @@ h += `<rect width="1920" height="1080" fill="url(#bgG)"/>`;
 for(let i=1;i<8;i++) h += `<circle cx="330" cy="610" r="${i*90}" fill="none" stroke="${A}" stroke-opacity="${0.09-i*0.01}" stroke-width="2"/>`;
 // header
 h += `<rect x="0" y="0" width="1920" height="112" fill="#0B0918"/><rect x="0" y="112" width="1920" height="5" fill="${A}"/>`;
-h += `<g transform="translate(56,40)"><circle r="7" fill="#FF3B30"/><circle r="13" fill="none" stroke="#FF3B30" stroke-opacity=".45" stroke-width="3"/></g>`;
-h += T(78,48,'THE LAST BROADCAST · STORIES  —  CHARACTER SHEET '+I.no,20,'#BDB6D9',800,'letter-spacing="5"');
+h += T(56,48,'CHARACTER SHEET '+I.no,20,'#BDB6D9',800,'letter-spacing="5"');
 h += T(56,98,esc(C.name),52,'#FFF4DC') + T(56 + C.name.length*40 + 30,98,'— '+esc(C.role),30,A,800);
 h += T(1864,72,esc(I.tag),24,'#FFF4DC',800,'text-anchor="end" opacity=".92"');
 
@@ -44,7 +43,7 @@ if(I.height) h += T(600,180,esc(I.height),18,'#BDB6D9',800,'text-anchor="end"');
 const midX = 650, midW = 590;
 h += `<rect x="${midX}" y="140" width="${midW}" height="440" rx="26" fill="#fff" fill-opacity=".04"/>`;
 h += T(midX+24,178,'TURNAROUND',18,'#FFF4DC',900,'letter-spacing="5"');
-const FITK = {you:1, amara:.94, tobi:.92, kemi:1.04, mum:.86}; const ts = id==='biscuit' ? 0.62 : 0.45*(FITK[id]||1);
+const FITK = {you:.95, amara:.9, tobi:.88, kemi:.98, mum:.84}; const ts = id==='biscuit' ? 0.62 : 0.45*(FITK[id]||1);
 [['front','FRONT'],['q','3/4 RIGHT'],['qL','3/4 LEFT']].forEach(([v,l],i)=>{
   const x = midX + 110 + i*185;
   h += `<ellipse cx="${x}" cy="548" rx="70" ry="10" fill="#000" opacity=".3"/>`;
@@ -72,7 +71,7 @@ ex.forEach((e,i)=>{
   h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="22" fill="url(#eg${i})"/>`;
   let cy, sc, cx = 0;
   if(id==='biscuit'){ cy = -186; sc = 0.6; cx = -26; }
-  else { cy = -504*C.h - 96; sc = 0.5; cx = 13; }
+  else { cy = -504*C.h - 112; sc = 0.44; cx = 13; }
   h += `<g clip-path="url(#${cid})"><g transform="translate(${x+w/2 - cx*sc},${y+hh/2+6 - cy*sc}) scale(${sc})">${STUDIO.draw(id,{view:'q', expr:e})}</g></g>`;
   h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="22" fill="none" stroke="${A}" stroke-opacity=".55" stroke-width="2"/>`;
   h += `<rect x="${x+14}" y="${y+hh-30}" width="${w-28}" height="22" rx="11" fill="#0B0918" opacity=".88"/>`;

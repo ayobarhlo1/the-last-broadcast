@@ -13,7 +13,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
 <script src="../cast/cast.js"></script>
 <script>
 /* =====================================================================
-   THE LAST BROADCAST · STORIES — cinematic compositor v2
+   STORY SERIES — cinematic compositor v2
    3D set -> lens blur + bloom -> 2D cast (rim-lit, depth-blurred) ->
    foreground occluders -> light shafts -> grade -> grain -> vignette ->
    LB overlay (bug, signal lower-third, caption pill)
@@ -139,21 +139,8 @@ function composite(bg, bloom, proj){
   h += `<rect width="1920" height="1080" filter="url(#grain)" opacity=".07" style="mix-blend-mode:overlay"/>`;
   h += `<rect width="1920" height="1080" fill="url(#vig)"/>`;
 
-  // 7. LB overlay — our own identity
-  if(F.keyart){
-    h += `<rect width="1920" height="300" fill="url(#gradeT)" opacity="0"/>`;
-    h += `<g transform="translate(960,96)" text-anchor="middle">
-      <text y="0" font-family="Nunito" font-weight="800" font-size="30" letter-spacing="14" fill="#FFE2B8">THE LAST BROADCAST</text>
-      <text y="118" font-family="Nunito" font-weight="900" font-size="138" fill="#FFF4DC" stroke="#1C1730" stroke-width="16" paint-order="stroke" letter-spacing="4">STORIES</text>
-      <g transform="translate(-300,74)"><circle r="12" fill="#FF3B30"/><circle r="26" fill="none" stroke="#FF3B30" stroke-width="5" opacity=".6"/><circle r="42" fill="none" stroke="#FF3B30" stroke-width="4" opacity=".3"/></g>
-      <text y="176" font-family="Nunito" font-weight="800" font-size="30" fill="#FFF4DC" opacity=".92">Every episode, one rule changes. <tspan fill="#FFC93C">You still have to survive her.</tspan></text>
-    </g>`;
-  } else {
-    // broadcast bug (top-left)
-    const bugW = 64 + measure('THE LAST BROADCAST', '800 17px Nunito')*1.0 + 17*0.25*18 + measure('STORIES','900 17px Nunito') + 40;
-    h += `<g transform="translate(44,40)" opacity=".92"><rect x="0" y="0" width="${bugW}" height="42" rx="21" fill="#0B0918" fill-opacity=".62" stroke="#FFF4DC" stroke-opacity=".18"/>
-      <circle cx="24" cy="21" r="6.5" fill="#FF3B30"/><circle cx="24" cy="21" r="12" fill="none" stroke="#FF3B30" stroke-opacity=".45" stroke-width="2.5"/>
-      <text x="46" y="27.5" font-family="Nunito" font-weight="800" font-size="17" letter-spacing="4" fill="#FFF4DC">THE LAST BROADCAST <tspan fill="#FF7A6B" font-weight="900">· STORIES</tspan></text></g>`;
+  // 7. overlay: signal lower-third + caption pill (no channel bug)
+  if(!F.keyart){
     // signal lower-third: location + time (scene openers only)
     if(F.lower){
       const [loc, time] = F.lower;

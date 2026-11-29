@@ -2,12 +2,12 @@
 const INFO = {
   you: {
     no:'01', accent:'#FF5A4F', tag:'The audience. Every story is told to him.', height:'18 · 5\'9"',
-    heroPose:'phone', heroExpr:'flustered', heroScale:0.98,
+    heroPose:'phone', heroExpr:'flustered', heroScale:0.92,
     actions:[['lovestruck','heart'],['shocked','shrug'],['flustered','face']],
     palette:[['Beanie','#FF5A4F'],['Jacket','#C47A3E'],['Hoodie','#F3E9D2'],['Cargo','#2B2B3D'],['Skin','#A8673F'],['Hair','#1E120C']],
     notes:[
       ['WHO','18. Smart, kind, overthinks everything. Brave in his head, awkward out loud. Has loved Amara since he was eight (everybody knows).'],
-      ['STYLE','Coral ribbed beanie with the LB signal tag, caramel suede trucker with sherpa collar, cream knit hoodie, coral strings, silver chain, charcoal cargos, chunky white-and-coral sneakers.'],
+      ['STYLE','Coral ribbed beanie with a small signal tag, caramel suede trucker with sherpa collar, cream knit hoodie, coral strings, silver chain, charcoal cargos, chunky white-and-coral sneakers.'],
       ['ON SCREEN','Never speaks. The narrator talks TO him. He acts with his face, his hands and the beanie.'],
       ['GAG','Rehearses the perfect line in his head, then says something completely different.'],
     ],
@@ -15,7 +15,7 @@ const INFO = {
   },
   amara: {
     no:'02', accent:'#14B8A6', tag:'The girl next door. Always one step ahead of you.', height:'18 · 5\'6"',
-    heroPose:'hips', heroExpr:'smug', heroScale:0.92,
+    heroPose:'hips', heroExpr:'smug', heroScale:0.86,
     actions:[['laugh','idle'],['smug','cross'],['determined','point']],
     palette:[['Blazer','#B9A2EC'],['Silk scarf','#14B8A6'],['Denim','#7FA7DA'],['Gold','#F2B705'],['Skin','#6E3F27'],['Hair','#150C09']],
     notes:[
@@ -28,7 +28,7 @@ const INFO = {
   },
   tobi: {
     no:'03', accent:'#F2B705', tag:'Your best friend. 100% confidence, 0% success.', height:'18 · 6\'1"',
-    heroPose:'point', heroExpr:'happy', heroScale:0.9,
+    heroPose:'point', heroExpr:'happy', heroScale:0.85,
     actions:[['determined','point'],['laugh','shrug'],['shocked','face']],
     palette:[['Varsity','#F2B705'],['Sleeves','#FFF4DC'],['Bucket','#3F8F5A'],['High-tops','#E8413C'],['Skin','#85502F'],['Denim','#2C3350']],
     notes:[
@@ -41,7 +41,7 @@ const INFO = {
   },
   kemi: {
     no:'04', accent:'#FF6FAE', tag:"Amara's best friend. Knows everything first.", height:'18 · 5\'3"',
-    heroPose:'phone', heroExpr:'smug', heroScale:1.0,
+    heroPose:'phone', heroExpr:'smug', heroScale:0.95,
     actions:[['smug','phone'],['shocked','face'],['laugh','wave']],
     palette:[['Puffer','#FF6FAE'],['Cargo','#8E7CC3'],['Gold cuffs','#F2B705'],['Skin','#C18556'],['Braids','#2A1810'],['Shades','#1C1730']],
     notes:[
@@ -54,7 +54,7 @@ const INFO = {
   },
   mum: {
     no:'05', accent:'#0E8F6E', tag:'The boss of the house. Loves Amara more than you.', height:'5\'5" (feels 7ft)',
-    heroPose:'hips', heroExpr:'angry', heroScale:0.84,
+    heroPose:'hips', heroExpr:'angry', heroScale:0.8,
     actions:[['angry','point'],['happy','shrug'],['crying','heart']],
     palette:[['Ankara','#0E8F6E'],['Gele','#F2B705'],['Coral beads','#E8413C'],['Slippers','#D4A62A'],['Skin','#7B4A2D'],['Sash','#0A5A45']],
     notes:[
