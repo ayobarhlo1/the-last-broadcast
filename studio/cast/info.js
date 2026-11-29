@@ -1,19 +1,19 @@
 /* Character bible data for the sheets (v2). Keep in sync with studio/BIBLE.md */
 const INFO = {
-  you: {
-    no:'01', accent:'#FF5A4F', tag:'The audience. Every story is told to him.', height:'18 · 5\'9"',
+  noah: {
+    no:'01', accent:'#FF5A4F', tag:'The lead. Brave in his head, awkward out loud.', height:'18 · 5\'9"',
     heroPose:'phone', heroExpr:'flustered', heroScale:0.92,
     actions:[['lovestruck','heart'],['shocked','shrug'],['flustered','face']],
     palette:[['Beanie','#FF5A4F'],['Jacket','#C47A3E'],['Hoodie','#F3E9D2'],['Cargo','#2B2B3D'],['Skin','#A8673F'],['Hair','#1E120C']],
     notes:[
-      ['WHO','18. Smart, kind, overthinks everything. Brave in his head, awkward out loud. Has loved Amara since he was eight (everybody knows).'],
+      ['WHO','18. Smart, kind, overthinks everything. Brave in his head, awkward out loud. Has loved Mia since he was eight (everybody knows).'],
       ['STYLE','Coral ribbed beanie with a small signal tag, caramel suede trucker with sherpa collar, cream knit hoodie, coral strings, silver chain, charcoal cargos, chunky white-and-coral sneakers.'],
-      ['ON SCREEN','Never speaks. The narrator talks TO him. He acts with his face, his hands and the beanie.'],
+      ['ON SCREEN','The viewer lives the story through Noah. He acts with his face, his hands and the beanie.'],
       ['GAG','Rehearses the perfect line in his head, then says something completely different.'],
     ],
     rules:['Coral beanie on in EVERY shot.','Coral appears only on the beanie, strings and sneakers.','Lovable, never smooth.'],
   },
-  amara: {
+  mia: {
     no:'02', accent:'#14B8A6', tag:'The girl next door. Always one step ahead of you.', height:'18 · 5\'6"',
     heroPose:'hips', heroExpr:'smug', heroScale:0.86,
     actions:[['laugh','idle'],['smug','cross'],['determined','point']],
@@ -26,7 +26,7 @@ const INFO = {
     ],
     rules:['Teal scarf and gold hoops always on.','The puff is her silhouette. Never flatten it.','Never a prize. She has her own goal every episode.'],
   },
-  tobi: {
+  kojo: {
     no:'03', accent:'#F2B705', tag:'Your best friend. 100% confidence, 0% success.', height:'18 · 6\'1"',
     heroPose:'point', heroExpr:'happy', heroScale:0.85,
     actions:[['determined','point'],['laugh','shrug'],['shocked','face']],
@@ -40,28 +40,28 @@ const INFO = {
     rules:['Bucket hat + round glasses = his silhouette.','Wrong, never toxic.','Tallest in every two-shot.'],
   },
   kemi: {
-    no:'04', accent:'#FF6FAE', tag:"Amara's best friend. Knows everything first.", height:'18 · 5\'3"',
+    no:'04', accent:'#FF6FAE', tag:"Mia's best friend. Knows everything first.", height:'18 · 5\'3"',
     heroPose:'phone', heroExpr:'smug', heroScale:0.95,
     actions:[['smug','phone'],['shocked','face'],['laugh','wave']],
     palette:[['Puffer','#FF6FAE'],['Cargo','#8E7CC3'],['Gold cuffs','#F2B705'],['Skin','#C18556'],['Braids','#2A1810'],['Shades','#1C1730']],
     notes:[
-      ['WHO','18. Protective of Amara, terrifyingly observant, runs the gossip network from her phone. Secretly rooting for you.'],
+      ['WHO','18. Protective of Mia, terrifyingly observant, runs the gossip network from her phone. Secretly rooting for you.'],
       ['STYLE','Long knotless braids with gold cuffs, shades pushed up, cropped pink puffer, white crop top, belly chain, lavender cargos, chunky white-pink sneakers, pink phone.'],
-      ['ROLE','The gatekeeper. She tests YOU, and she spills the twist that turns the episode.'],
+      ['ROLE','The gatekeeper. She tests Noah, and she spills the twist that turns the episode.'],
       ['GAG','Appears silently in the background of shots she shouldn\'t be in.'],
     ],
     rules:['Braids with gold cuffs always visible.','Sharp, never cruel.','Pink is hers alone.'],
   },
   mum: {
-    no:'05', accent:'#0E8F6E', tag:'The boss of the house. Loves Amara more than you.', height:'5\'5" (feels 7ft)',
+    no:'05', accent:'#0E8F6E', tag:'The boss of the house. Loves Mia more than you.', height:'5\'5" (feels 7ft)',
     heroPose:'hips', heroExpr:'angry', heroScale:0.8,
     actions:[['angry','point'],['happy','shrug'],['crying','heart']],
     palette:[['Ankara','#0E8F6E'],['Gele','#F2B705'],['Coral beads','#E8413C'],['Slippers','#D4A62A'],['Skin','#7B4A2D'],['Sash','#0A5A45']],
     notes:[
-      ['WHO','Your mum. Strict, dramatic, hilarious, a fantastic cook. Has been planning your wedding to Amara for ten years.'],
+      ['WHO','Your mum. Strict, dramatic, hilarious, a fantastic cook. Has been planning your wedding to Mia for ten years.'],
       ['STYLE','Sculpted gold gele with pleated fan, emerald Ankara buba and wrapper, deep-green sash, coral bead necklace, gold drop earrings, gold slippers.'],
-      ['TELL','Hands on hips = you are in trouble. Arms open = Amara just walked in.'],
-      ['GAG','Every scene: "Have you eaten?" She asks Amara first.'],
+      ['TELL','Hands on hips = you are in trouble. Arms open = Mia just walked in.'],
+      ['GAG','Every scene: "Have you eaten?" She asks Mia first.'],
     ],
     rules:['Gele always on, always gold-on-emerald.','Comic anger, never frightening.','One tender moment per episode, max.'],
   },
@@ -71,7 +71,7 @@ const INFO = {
     actions:[['neutral','idle'],['shocked','idle'],['lovestruck','idle']],
     palette:[['Fur','#F29A3E'],['Stripes','#D77C26'],['Belly','#FFF1DC'],['Eyes','#5BAE3C'],['Nose','#E86A7A']],
     notes:[
-      ['WHO','Fluffy orange tabby. Belongs to the house, loyal to Amara. Has seen every embarrassing thing you have ever done.'],
+      ['WHO','Fluffy orange tabby. Belongs to the house, loyal to Mia. Has seen every embarrassing thing you have ever done.'],
       ['ROLE','The reaction cutaway. After your most awkward beat, cut to Biscuit\'s half-lidded stare and 1 second of silence.'],
       ['TELL','Default face is unimpressed. Biscuit smiling means something has gone very right.'],
       ['GAG','Always sits exactly where you need to be: your chair, your laptop, the last slice of pizza.'],

@@ -9,7 +9,7 @@ body{margin:0;background:#120F24}
 <script src="info.js"></script>
 <script>
 /* Character sheet v2 — cinematic dark layout, The Last Broadcast · Stories */
-const id = new URLSearchParams(location.search).get('id') || 'you';
+const id = new URLSearchParams(location.search).get('id') || 'noah';
 const C = STUDIO.CAST[id], I = INFO[id], INK = STUDIO.INK, A = I.accent;
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const T = (x,y,txt,sz,col,w=900,extra='') => `<text x="${x}" y="${y}" font-family="Nunito" font-weight="${w}" font-size="${sz}" fill="${col}" ${extra}>${txt}</text>`;
@@ -43,7 +43,7 @@ if(I.height) h += T(600,180,esc(I.height),18,'#BDB6D9',800,'text-anchor="end"');
 const midX = 650, midW = 590;
 h += `<rect x="${midX}" y="140" width="${midW}" height="440" rx="26" fill="#fff" fill-opacity=".04"/>`;
 h += T(midX+24,178,'TURNAROUND',18,'#FFF4DC',900,'letter-spacing="5"');
-const FITK = {you:.95, amara:.9, tobi:.88, kemi:.98, mum:.84}; const ts = id==='biscuit' ? 0.62 : 0.45*(FITK[id]||1);
+const FITK = {noah:.95, mia:.9, kojo:.88, kemi:.98, mum:.84}; const ts = id==='biscuit' ? 0.62 : 0.45*(FITK[id]||1);
 [['front','FRONT'],['q','3/4 RIGHT'],['qL','3/4 LEFT']].forEach(([v,l],i)=>{
   const x = midX + 110 + i*185;
   h += `<ellipse cx="${x}" cy="548" rx="70" ry="10" fill="#000" opacity=".3"/>`;

@@ -6,7 +6,7 @@
 
 **v2 changes:** ~4-head proportions with big glossy eyes and real lids; sculpted hair, real hands and fashion outfits; 13 expressions with tears, sparkles, blush streaks and sweat; a cinematic compositor (lens blur, bloom, light shafts, depth-blurred background cast, out-of-focus foregrounds, grade, grain, vignette); the reference-style DAY badge has been **removed** and replaced with our own signal lower-third.
 
-**v2.1:** heads enlarged (~1.46× head scale) so faces read bigger; YOU's beanie and Tobi's bucket hat resized to fit snugly, Mum's gele trimmed; channel logo removed from all frames and key art.
+**v2.1:** heads enlarged (~1.46× head scale) so faces read bigger; Noah's beanie and Kojo's bucket hat resized to fit snugly, Mum's gele trimmed; channel logo removed from all frames and key art.
 
 ---
 
@@ -50,19 +50,23 @@ I studied both screen recordings frame by frame. Recording 1 is Zack Mils, *"Wha
 - **Premise engine:** each episode = one "What if…" rule (you can hear her thoughts / you swap bodies / you're snowed in / your mum reads your texts / the power goes out for a week). The cast and world never change.
 - **Signature visual:** **your window faces hers.** Two lit windows across a gap at night is our recurring shot, our thumbnail language and our ending image.
 - **Tone:** warm, funny, a little heartbreaking. Never cringe, never mean.
-- **What's ours (not borrowed):** an original cast with African-diaspora warmth (Mum, the headwrap, jollof on the stove), the coral-beanie signature, Biscuit's judging cutaways, the window motif, and Tobi's "Expert Advice" chapter as a recurring segment with its own title card.
+- **What's ours (not borrowed):** an original cast with African-diaspora warmth (Mum, the headwrap, jollof on the stove), the coral-beanie signature, Biscuit's judging cutaways, the window motif, and Kojo's "Expert Advice" chapter as a recurring segment with its own title card.
 
 ---
 
-## 3. Cast v2 (sheets in `studio/sheets/`)
+## 3. Cast v2 (names: Noah = lead, Mia = girl next door, Kojo = best friend)
+
+Eyes v2.2: brighter amber irises with a dark rim, a clear black pupil, two large catchlights, a lower-iris glow, and a thin outline around the whites, so they stay readable on deep skin tones and at small sizes.
+
+### Cast table (sheets in `studio/sheets/`)
 
 Design language: ~4 heads tall, big round heads with soft chins, large glossy eyes (coloured iris, two highlights, thick lash line, movable upper/lower lids), shaped brows, a small nose, mouths with teeth and tongue, real 4-finger hands, and layered streetwear with seams, pockets, quilting, knit and denim texture. Each character has a signature silhouette you can read in shadow.
 
 | Character | Wardrobe |
 |---|---|
-| YOU | Coral ribbed beanie with a small signal tag, caramel suede trucker with sherpa collar, cream knit hoodie with coral strings, silver chain, charcoal cargos, chunky white/coral sneakers |
-| AMARA | Big curly puff tied with a teal silk scarf, oversized lavender blazer, ribbed white top, high-waisted wide-leg denim, gold hoops + pendant, teal crossbody, white platforms |
-| TOBI | Green bucket hat, gold round glasses, mustard varsity with cream sleeves and green rib, star patch, gold chain, black tee, dark denim, red high-tops |
+| NOAH | Coral ribbed beanie with a small signal tag, caramel suede trucker with sherpa collar, cream knit hoodie with coral strings, silver chain, charcoal cargos, chunky white/coral sneakers |
+| MIA | Big curly puff tied with a teal silk scarf, oversized lavender blazer, ribbed white top, high-waisted wide-leg denim, gold hoops + pendant, teal crossbody, white platforms |
+| KOJO | Green bucket hat, gold round glasses, mustard varsity with cream sleeves and green rib, star patch, gold chain, black tee, dark denim, red high-tops |
 | KEMI | Long knotless braids with gold cuffs, shades pushed up, cropped pink puffer, white crop top, belly chain, lavender cargos, pink phone |
 | MUM | Sculpted pleated gold gele, emerald Ankara buba + wrapper, green sash, coral bead necklace, gold drop earrings and slippers |
 | BISCUIT | Fluffy orange tabby, huge green eyes, cheek tufts. Unimpressed by default |
@@ -70,17 +74,17 @@ Design language: ~4 heads tall, big round heads with soft chins, large glossy ey
 
 | # | Character | Role | Silhouette key | Running gag |
 |---|---|---|---|---|
-| 01 | **YOU** | The lead (the viewer) | Tilted coral beanie, cream hoodie with coral strings | Rehearses a line in his head, then says something else |
-| 02 | **AMARA** | The girl next door | Big hair puff, teal headband, gold hoops, lilac cardigan | Pulls her headphones off when she really wants to listen |
-| 03 | **TOBI** | Best friend / "love expert" | Tallest; bucket hat, round glasses, mustard varsity | Pushes glasses up before every terrible plan |
-| 04 | **KEMI** | Amara's best friend | Box braids with gold beads, pink top, phone | Appears silently in the background of shots |
-| 05 | **MUM** | Boss of the house | Emerald/gold headwrap and dress, hands on hips | "Have you eaten?" She asks Amara first |
+| 01 | **NOAH** | The lead (the viewer) | Tilted coral beanie, cream hoodie with coral strings | Rehearses a line in his head, then says something else |
+| 02 | **MIA** | The girl next door | Big hair puff, teal headband, gold hoops, lilac cardigan | Pulls her headphones off when she really wants to listen |
+| 03 | **KOJO** | Best friend / "love expert" | Tallest; bucket hat, round glasses, mustard varsity | Pushes glasses up before every terrible plan |
+| 04 | **KEMI** | Mia's best friend | Box braids with gold beads, pink top, phone | Appears silently in the background of shots |
+| 05 | **MUM** | Boss of the house | Emerald/gold headwrap and dress, hands on hips | "Have you eaten?" She asks Mia first |
 | 06 | **BISCUIT** | The cat who judges | Orange tabby, half-lidded stare | Reaction cutaway after your worst moment (max 3/ep) |
 
 Rules that never bend:
-- YOU never speaks. The narrator speaks to him.
-- Amara is never a prize. She has her own goal every episode.
-- Each character owns their colour: coral = YOU, teal/lilac = Amara, mustard = Tobi, pink = Kemi, emerald/gold = Mum, orange = Biscuit. Extras never wear these.
+- Noah never speaks. The narrator speaks to him.
+- Mia is never a prize. She has her own goal every episode.
+- Each character owns their colour: coral = YOU, teal/lilac = Mia, mustard = Kojo, pink = Kemi, emerald/gold = Mum, orange = Biscuit. Extras never wear these.
 - Expressions come from the shared set of 12: neutral, happy, laugh, flustered, shocked, sad, smug, awkward, angry, lovestruck, sleepy, crying.
 
 ## 4. World (frames in `studio/frames/`)
@@ -90,8 +94,8 @@ Rules that never bend:
 | **The Two Houses** (ext) | Establishing shot for every home scene; the window motif | Dusk sky, warm windows, street lamp. Coral door = yours, teal door = hers |
 | **Your Bedroom** (int) | Night thoughts, phone scenes, window-to-window | Sage walls, string lights, coral bed, desk lamp, her lit window outside |
 | **Living Room + Kitchen** (int) | Mum scenes, family chaos, "trapped together" | Warm amber pendants, cream sofa with coral/teal cushions, jollof pot |
-| **Westbrook High** (ext) | School day, Tobi's plans, Kemi's intel | Bright saturated day, brick and cream portico |
-| *Next to build:* Amara's bedroom, school hallway + lockers, the corner café, the bus stop at night, the rooftop | | |
+| **Westbrook High** (ext) | School day, Kojo's plans, Kemi's intel | Bright saturated day, brick and cream portico |
+| *Next to build:* Mia's bedroom, school hallway + lockers, the corner café, the bus stop at night, the rooftop | | |
 
 Per-set palettes stay fixed, so viewers know where they are from colour alone.
 
@@ -130,7 +134,7 @@ Per-set palettes stay fixed, so viewers know where they are from colour alone.
 
 1. **Premise + beat sheet** (8 chapters, one rule, one emotional question).
 2. **Script:** short second-person lines, each tagged with shot size, location, expression and an ElevenLabs direction.
-3. **Voice:** ElevenLabs narrator (warm, intimate, ~150 wpm). Optional short voiced lines for Amara/Mum.
+3. **Voice:** ElevenLabs narrator (warm, intimate, ~150 wpm). Optional short voiced lines for Mia/Mum.
 4. **Shot list:** generated from the script; timing comes from the voice files.
 5. **Render:** 3D set (three.js) → 2D cast (SVG) → camera move + blur + particles → captions → ffmpeg. Same engine approach as The Last Broadcast.
 6. **Music + SFX** mix, then the thumbnail (the window motif + one huge expression).

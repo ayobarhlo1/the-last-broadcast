@@ -97,7 +97,7 @@ function patterns(){
   <pattern id="denim" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
     <path d="M0 0v6" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
   </pattern>
-  <radialGradient id="irisG" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+  <linearGradient id="irisG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".42" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#FFE7B0" stop-opacity=".38"/></linearGradient>
   </defs>`;
 }
 
@@ -105,29 +105,29 @@ function patterns(){
 /*  CAST                                                               */
 /* ------------------------------------------------------------------ */
 const CAST = {
-  you: { name:'YOU', role:'The Lead', h:1.0, build:1.0, sex:'m',
-    skin:'#A8673F', hair:'#1E120C', iris:'#6B3A1E', lip:null,
-    outfit:'you' },
-  amara: { name:'AMARA', role:'The Girl Next Door', h:0.97, build:0.9, sex:'f',
-    skin:'#6E3F27', hair:'#150C09', iris:'#8A4B22', lip:'#8E3B46',
-    outfit:'amara' },
-  tobi: { name:'TOBI', role:'The Best Friend', h:1.09, build:0.94, sex:'m',
-    skin:'#85502F', hair:'#160E0A', iris:'#5A3218', lip:null,
-    outfit:'tobi' },
-  kemi: { name:'KEMI', role:"Amara's Best Friend", h:0.93, build:0.88, sex:'f',
-    skin:'#C18556', hair:'#2A1810', iris:'#6E3D1C', lip:'#B4475E',
+  noah: { name:'NOAH', role:'The Lead', h:1.0, build:1.0, sex:'m',
+    skin:'#A8673F', hair:'#1E120C', iris:'#A0602C', lip:null,
+    outfit:'noah' },
+  mia: { name:'MIA', role:'The Girl Next Door', h:0.97, build:0.9, sex:'f',
+    skin:'#6E3F27', hair:'#150C09', iris:'#C27A34', lip:'#8E3B46',
+    outfit:'mia' },
+  kojo: { name:'KOJO', role:'The Best Friend', h:1.09, build:0.94, sex:'m',
+    skin:'#85502F', hair:'#160E0A', iris:'#8E5A2E', lip:null,
+    outfit:'kojo' },
+  kemi: { name:'KEMI', role:"Mia's Best Friend", h:0.93, build:0.88, sex:'f',
+    skin:'#C18556', hair:'#2A1810', iris:'#B5743A', lip:'#B4475E',
     outfit:'kemi' },
   mum: { name:'MUM', role:'The Boss of the House', h:0.98, build:1.16, sex:'f',
-    skin:'#7B4A2D', hair:'#1A110C', iris:'#5A3218', lip:'#7E2F38',
+    skin:'#7B4A2D', hair:'#1A110C', iris:'#96602F', lip:'#7E2F38',
     outfit:'mum' },
   biscuit: { name:'BISCUIT', role:'The Cat Who Judges' },
 };
 
 /* outfit colour tables */
 const FIT = {
-  you:   { top:'#F3E9D2', strings:'#FF5A4F', jacket:'#C47A3E', collar:'#FBF3E2', pants:'#2B2B3D', shoe:'#FFFFFF', sole:'#F1ECE4', accent:'#FF5A4F', hat:'#FF5A4F', chain:'#D9DCE6' },
-  amara: { top:'#FFFDF6', jacket:'#B9A2EC', pants:'#7FA7DA', shoe:'#FFFDF6', sole:'#F0E9F7', accent:'#14B8A6', scarf:'#14B8A6', gold:'#F2B705', bag:'#14B8A6' },
-  tobi:  { top:'#1E1B2C', jacket:'#F2B705', sleeve:'#FFF4DC', trim:'#2F7A4A', pants:'#2C3350', shoe:'#E8413C', sole:'#FFFDF6', hat:'#3F8F5A', gold:'#F2B705' },
+  noah:   { top:'#F3E9D2', strings:'#FF5A4F', jacket:'#C47A3E', collar:'#FBF3E2', pants:'#2B2B3D', shoe:'#FFFFFF', sole:'#F1ECE4', accent:'#FF5A4F', hat:'#FF5A4F', chain:'#D9DCE6' },
+  mia: { top:'#FFFDF6', jacket:'#B9A2EC', pants:'#7FA7DA', shoe:'#FFFDF6', sole:'#F0E9F7', accent:'#14B8A6', scarf:'#14B8A6', gold:'#F2B705', bag:'#14B8A6' },
+  kojo:  { top:'#1E1B2C', jacket:'#F2B705', sleeve:'#FFF4DC', trim:'#2F7A4A', pants:'#2C3350', shoe:'#E8413C', sole:'#FFFDF6', hat:'#3F8F5A', gold:'#F2B705' },
   kemi:  { top:'#FFFDF6', jacket:'#FF6FAE', pants:'#8E7CC3', shoe:'#FFFDF6', sole:'#FFD1E6', accent:'#FF6FAE', gold:'#F2B705', shades:'#1C1730' },
   mum:   { top:'url(#ankara)', topS:'url(#ankaraD)', skirt:'url(#ankara)', skirtS:'url(#ankaraD)', shoe:'#D4A62A', sole:'#8A6A12', gold:'#F2B705', beads:'#E8413C' },
 };
@@ -137,8 +137,8 @@ const FIT = {
 /*  u = upper lid (0 open..1 closed), l = lower lid raise, ps = pupil   */
 /* ------------------------------------------------------------------ */
 const EXPR = {
-  neutral:   {eye:'open', u:.12, l:0,   ps:1,   brow:[0,0],     mouth:'soft'},
-  happy:     {eye:'open', u:.05, l:.32, ps:1.05,brow:[-5,-3],   mouth:'grin', blush:1},
+  neutral:   {eye:'open', u:.05, l:0,   ps:1,   brow:[0,0],     mouth:'soft'},
+  happy:     {eye:'open', u:.02, l:.32, ps:1.05,brow:[-5,-3],   mouth:'grin', blush:1},
   laugh:     {eye:'arc',                        brow:[-9,-6],   mouth:'laugh', blush:1, tearJoy:1},
   flustered: {eye:'open', u:.1,  l:.25, ps:.9,  brow:[6,10],    mouth:'wobble', blush:3, sweat:1, look:[.8,.3]},
   shocked:   {eye:'tiny',                       brow:[-16,-12], mouth:'shock', lines:1},
@@ -195,7 +195,7 @@ function eye(c, e, x, y, s, side, look, isFar){
   out.push(`<defs><clipPath id="${id}"><path d="${ap}"/></clipPath></defs>`);
   out.push(`<path d="${ap}" fill="#FFFFFF"/>`);
   out.push(`<g clip-path="url(#${id})">`);
-  out.push(`<path d="M${x-ew} ${topY-6}H${x+ew}V${topY+7}H${x-ew}Z" fill="#000" opacity=".1"/>`); // lid shadow
+  out.push(`<path d="M${x-ew} ${topY-6}H${x+ew}V${topY+7}H${x-ew}Z" fill="#000" opacity=".05"/>`); // lid shadow
   const ix = x + lx, iy = y + ly + 1;
   if(e.eye === 'star'){
     out.push(`<ellipse cx="${ix}" cy="${iy}" rx="${ir*0.92*s+1}" ry="${ir+1}" fill="${c.iris}"/>`);
@@ -204,14 +204,15 @@ function eye(c, e, x, y, s, side, look, isFar){
     out.push(`<path transform="translate(${ix+6},${iy-8}) scale(.6)" d="M0 -6c2 -6 10 -4 8 2c-1 4 -8 8 -8 8s-7 -4 -8 -8c-2 -6 6 -8 8 -2Z" fill="#FF8FAB"/>`);
   } else {
     out.push(`<ellipse cx="${ix}" cy="${iy}" rx="${ir*0.92*s+0.5}" ry="${ir}" fill="${c.iris}"/>`);
-    out.push(`<ellipse cx="${ix}" cy="${iy}" rx="${ir*0.92*s+0.5}" ry="${ir}" fill="url(#irisG)"/>`);
-    out.push(`<ellipse cx="${ix}" cy="${iy}" rx="${pr*ps*s}" ry="${pr*ps}" fill="#140E14"/>`);
-    out.push(`<ellipse cx="${ix}" cy="${iy+ir*0.45}" rx="${ir*0.6*s}" ry="${ir*0.28}" fill="#fff" opacity=".18"/>`);
-    out.push(dot(ix-4.5*s, iy-5, e.eye==='tiny'?2:4.6, '#fff'));
-    out.push(dot(ix+4*s, iy+4, e.eye==='tiny'?1:2, '#fff'));
+    out.push(`<ellipse cx="${ix}" cy="${iy}" rx="${ir*0.92*s+0.5}" ry="${ir}" fill="url(#irisG)" stroke="${shade(c.iris,.45)}" stroke-width="2.4"/>`);
+    out.push(`<ellipse cx="${ix}" cy="${iy}" rx="${pr*ps*s}" ry="${pr*ps}" fill="#0B0710"/>`);
+    out.push(`<ellipse cx="${ix}" cy="${iy+ir*0.5}" rx="${ir*0.62*s}" ry="${ir*0.3}" fill="${shade(c.iris,1.6)}" opacity=".55"/>`);
+    out.push(dot(ix-5*s, iy-6, e.eye==='tiny'?2.2:5.6, '#fff'));
+    out.push(dot(ix+4.5*s, iy+4.5, e.eye==='tiny'?1.1:2.6, '#fff'));
     if(e.gloss){ out.push(`<path d="M${x-ew} ${y+eh*0.45}Q${x} ${y+eh*0.25} ${x+ew} ${y+eh*0.45}V${y+eh}H${x-ew}Z" fill="#9BE0FF" opacity=".55"/>`); out.push(dot(ix+5*s, iy-1, 2.5,'#fff')); }
   }
   out.push(`</g>`);
+  out.push(`<path d="${ap}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-opacity=".7"/>`);
   // lash line (top), lower line
   out.push(line(`M${f1(x-ew-1)} ${f1(y+1)}Q${f1(x)} ${f1(2*topY - y - 1)} ${f1(x+ew+1)} ${f1(y+1)}`, fem?6.5:5.5));
   if(fem){
@@ -299,7 +300,7 @@ function face(c, ex, cx, cy, t, lookIn){
   const sp = 31*(1 - t*0.12);
   const eyeY = cy + 4;
   const xs = [fx - sp + t*3, fx + sp + t*3];
-  const sc = [t>0 ? 1 : 1 - Math.abs(t)*0.3, t>0 ? 1 - t*0.3 : 1];
+  const sc = [t>0 ? 1 : 1 - Math.abs(t)*0.22, t>0 ? 1 - t*0.22 : 1];
   // blush (under everything)
   if(e.blush){
     const o = e.blush>=2 ? .8 : .5;
@@ -414,9 +415,9 @@ function arm(c, G, side, pose, view){
   const b = G.b;
   let sleeve, sleeveS, cuff = null, forearmSkin = false, wide = false;
   switch(c.outfit){
-    case 'you':   sleeve = F.jacket; cuff = F.top; break;
-    case 'amara': sleeve = F.jacket; forearmSkin = true; break;
-    case 'tobi':  sleeve = F.sleeve; cuff = F.trim; break;
+    case 'noah':   sleeve = F.jacket; cuff = F.top; break;
+    case 'mia': sleeve = F.jacket; forearmSkin = true; break;
+    case 'kojo':  sleeve = F.sleeve; cuff = F.trim; break;
     case 'kemi':  sleeve = F.jacket; cuff = F.top; break;
     case 'mum':   sleeve = 'url(#ankara)'; sleeveS = 'url(#ankaraD)'; wide = true; break;
     { const hat = out.splice(-2).join(''); out.push(`<g transform="translate(${cx},${cy-30}) scale(.9) translate(${-cx},${-(cy-30)})">${hat}</g>`); }
@@ -433,7 +434,7 @@ function arm(c, G, side, pose, view){
     s.push(part(limbD([[sx,sy],[ex,ey],[mx,my]],[44*b,40*b,38*b]), sleeve));
     s.push(line(`M${ex-14} ${ey+4}q8 8 18 2`, 2.5, shade(sleeve,.65)));
   } else {
-    s.push(part(limbD([[sx,sy],[ex,ey],[wx,wy]],[40*b,34*b,30*b]), sleeve, {extra: c.outfit==='you'?`<rect x="-600" y="-900" width="1200" height="1000" fill="url(#knit)" opacity=".0"/>`:''}));
+    s.push(part(limbD([[sx,sy],[ex,ey],[wx,wy]],[40*b,34*b,30*b]), sleeve, {extra: c.outfit==='noah'?`<rect x="-600" y="-900" width="1200" height="1000" fill="url(#knit)" opacity=".0"/>`:''}));
     s.push(line(`M${f1(ex - dir*6)} ${f1(ey-8)}q${dir*6} 10 ${dir*-4} 18`, 2.5, shade(sleeve,.62)));
   }
   if(cuff){
@@ -458,7 +459,7 @@ function legs(c, G, view){
     s.push(part(sk, F.skirt, {shade:F.skirtS, extra: line(`M${G.ox+G.waW-6} ${G.waY+10}Q${G.ox+20} ${G.hipY+90} ${G.ox+36} -24`, 4, '#0A5A45')}));
     return s.join('');
   }
-  const wide = c.outfit==='amara', baggy = c.outfit==='tobi', cargo = c.outfit==='kemi' || c.outfit==='you';
+  const wide = c.outfit==='mia', baggy = c.outfit==='kojo', cargo = c.outfit==='kemi' || c.outfit==='noah';
   [-1,1].forEach(d=>{
     const x0 = G.ox + d*G.legX, x1 = x0 + d*(wide?10:4) + t*6;
     const kx = (x0+x1)/2 + (baggy?d*3:0);
@@ -476,7 +477,7 @@ function legs(c, G, view){
   // shoes
   [-1,1].forEach(d=>{
     const x = G.ox + d*G.legX + d*(wide?10:4) + t*14;
-    const hi = c.outfit==='tobi' ? 20 : 0, plat = c.outfit==='amara' ? 8 : 0;
+    const hi = c.outfit==='kojo' ? 20 : 0, plat = c.outfit==='mia' ? 8 : 0;
     const toe = view==='front' ? 0 : 1;
     const S = toe
       ? `M${x-30} ${-2-plat}Q${x-34} ${-34-hi} ${x-14} ${-40-hi}H${x+4}Q${x+16} ${-30} ${x+40} ${-22}Q${x+48} ${-14} ${x+44} ${-2-plat}Z`
@@ -497,7 +498,7 @@ function torso(c, G, view){
   // neck
   s.push(part(`M${cxm-20} ${G.neckT}L${cxm-22} ${G.neckB+10}H${cxm+22}L${cxm+20} ${G.neckT}Z`, c.skin, {shade:shade(c.skin,.72), sw:4}));
   switch(c.outfit){
-  case 'you': {
+  case 'noah': {
     // hoodie (inner) — hem shows below jacket
     s.push(part(base(0, G.hipY+18), F.top, {extra:`<rect x="-500" y="-900" width="1000" height="900" fill="url(#knit)"/>`}));
     s.push(part(`M${ox-G.hipW+2} ${G.hipY-8}H${ox+G.hipW-2}V${G.hipY+18}H${ox-G.hipW+2}Z`, shade(F.top,.92), {sw:4, hl:false}));
@@ -522,7 +523,7 @@ function torso(c, G, view){
     // chain
     s.push(`<path d="M${cxm-24} ${G.shY+14}Q${cxm} ${G.shY+58} ${cxm+24} ${G.shY+14}" fill="none" stroke="${INK}" stroke-width="6"/><path d="M${cxm-24} ${G.shY+14}Q${cxm} ${G.shY+58} ${cxm+24} ${G.shY+14}" fill="none" stroke="${F.chain}" stroke-width="3" stroke-dasharray="4 2"/>`);
     break; }
-  case 'amara': {
+  case 'mia': {
     // fitted ribbed top
     s.push(part(base(-6, G.waY+40), F.top, {extra: Array.from({length:12},(_,i)=>line(`M${ox-60+i*11} ${G.shY}v200`,1.5,'#000','opacity=".06"')).join('')}));
     // oversized blazer: open, long, strong shoulders
@@ -541,7 +542,7 @@ function torso(c, G, view){
     s.push(`<path d="M${ox-G.shW+6} ${G.shY+2}L${ox+G.hipW+8} ${G.hipY-8}" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M${ox-G.shW+6} ${G.shY+2}L${ox+G.hipW+8} ${G.hipY-8}" stroke="${F.bag}" stroke-width="5" stroke-linecap="round"/>`);
     s.push(part(`M${ox+G.hipW-22} ${G.hipY-18}h52q6 0 6 6v34q0 6 -6 6h-52q-6 0 -6 -6v-34q0 -6 6 -6Z`, F.bag, {sw:4, extra: line(`M${ox+G.hipW-28} ${G.hipY-2}h64`,3,shade(F.bag,.6))+dot(ox+G.hipW+4, G.hipY+2, 4, F.gold)}));
     break; }
-  case 'tobi': {
+  case 'kojo': {
     s.push(part(base(0), F.top));
     const jy = G.hipY + 6;
     s.push(part(torsoD(G, G.shY-6, jy, G.shW+6, G.waW+10, G.hipW+6, G.waY), F.jacket, {extra:
@@ -600,7 +601,7 @@ function cloud(px, py, rx, ry, n, amp, rot=0){
 }
 function hairBack(c, cx, cy, t){
   const H = c.hair, hl = shade(c.hair, 1.35);
-  if(c.outfit==='amara'){
+  if(c.outfit==='mia'){
     const px = cx - t*20, py = cy - 116;
     let curls = '';
     for(let i=0;i<26;i++){ const a = i*2.39, r = 18 + (i*7)%60; const x = px + Math.cos(a)*r*1.2, y = py + Math.sin(a)*r*0.85;
@@ -626,7 +627,7 @@ function hairBack(c, cx, cy, t){
 function hairFront(c, cx, cy, t){
   const H = c.hair, F = FIT[c.outfit], hl = shade(H, 1.4), out = [];
   const fx = cx + t*20;
-  if(c.outfit==='you'){
+  if(c.outfit==='noah'){
     // curls under beanie
     const curls = [[-60,-36,15],[-40,-48,16],[-16,-54,16],[10,-54,16],[34,-50,15],[56,-38,14],[-70,-12,13],[70,-14,13],[-66,8,11]];
     curls.forEach(([x,y,r])=> out.push(part(ell(cx+x+t*12, cy+y, r, r*0.9), H, {shade:shade(H,.8), dx:-3, dy:-3, sw:3.6, extra:`<path d="M${cx+x+t*12-6} ${cy+y-2}q5 -6 10 0" fill="none" stroke="${hl}" stroke-width="3" stroke-linecap="round"/>`})));
@@ -638,7 +639,7 @@ function hairFront(c, cx, cy, t){
       ${part(`M${cx-90} ${cy-62}h180q8 0 8 9v20q0 9 -9 9h-178q-9 0 -9 -9v-20q0 -9 8 -9Z`, shade(F.hat,.94), {extra: Array.from({length:14},(_,i)=>line(`M${cx-82+i*12.6} ${cy-58}v22`,2.4,shade(F.hat,.7))).join('')})}
       <g transform="translate(${cx+30+t*22},${cy-56})"><rect x="0" y="0" width="34" height="18" rx="4" fill="#1C1730"/><path d="M8 13l5 -8l5 6l3 -3l5 5" fill="none" stroke="#FF5A4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`);
   }
-  if(c.outfit==='amara'){
+  if(c.outfit==='mia'){
     // hairline + edges
     out.push(part(`M${cx-68} ${cy+4}Q${cx-74} ${cy-74} ${fx} ${cy-84}Q${cx+74} ${cy-76} ${cx+68} ${cy+4}Q${cx+60} ${cy-44} ${fx+6} ${cy-56}Q${cx-56} ${cy-48} ${cx-68} ${cy+4}Z`, H, {shade:shade(H,.9), sw:4}));
     out.push(line(`M${fx-30} ${cy-54}q6 -6 12 0q6 6 12 0`, 2.5, '#3A2620'));
@@ -646,13 +647,13 @@ function hairFront(c, cx, cy, t){
     [[-64,1],[66,-1]].forEach(([x,d])=> out.push(`<path d="M${cx+x} ${cy-30}c${-d*10} 10 ${d*8} 18 ${-d*2} 28c${-d*10} 10 ${d*8} 18 ${-d*2} 28" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M${cx+x} ${cy-30}c${-d*10} 10 ${d*8} 18 ${-d*2} 28c${-d*10} 10 ${d*8} 18 ${-d*2} 28" fill="none" stroke="${H}" stroke-width="5" stroke-linecap="round"/>`));
     // silk scarf band with bow
     out.push(part(`M${cx-74} ${cy-44}Q${fx} ${cy-108} ${cx+74} ${cy-46}L${cx+70} ${cy-26}Q${fx} ${cy-88} ${cx-70} ${cy-24}Z`, F.scarf, {extra: line(`M${cx-60} ${cy-38}Q${fx} ${cy-92} ${cx+60} ${cy-40}`,2.5,shade(F.scarf,1.4))}));
-    const bx = cx + 70 - t*130, by = cy - 50;
+    const bx = cx + 74 - t*20, by = cy - 46;
     out.push(part(`M${bx} ${by}q30 -30 44 -6q-14 22 -44 6Z`, F.scarf, {sw:4}));
     out.push(part(`M${bx} ${by}q-22 -32 -40 -14q8 24 40 14Z`, F.scarf, {sw:4}));
-    out.push(part(`M${bx} ${by}q18 22 10 50l-12 -4q4 -24 2 -46Z`, shade(F.scarf,.9), {sw:4}));
+    out.push(part(`M${bx} ${by}q16 16 12 34l-12 -2q2 -16 0 -30Z`, shade(F.scarf,.9), {sw:4}));
     out.push(part(ell(bx, by, 8, 7), shade(F.scarf,.85), {sw:4, hl:false}));
   }
-  if(c.outfit==='tobi'){
+  if(c.outfit==='kojo'){
     out.push(part(`M${cx-66} ${cy+6}Q${cx-72} ${cy-56} ${cx-58} ${cy-66}H${cx+58}Q${cx+72} ${cy-56} ${cx+66} ${cy+6}Q${cx+60} ${cy-26} ${cx+52} ${cy-40}H${cx-52}Q${cx-60} ${cy-26} ${cx-66} ${cy+6}Z`, H, {shade:shade(H,.8), sw:4}));
     // bucket hat
     out.push(part(`M${cx-118} ${cy-40}Q${cx} ${cy-82} ${cx+118} ${cy-40}Q${cx+126} ${cy-16} ${cx+104} ${cy-14}Q${cx} ${cy-44} ${cx-104} ${cy-14}Q${cx-126} ${cy-16} ${cx-118} ${cy-40}Z`, shade(F.hat,.92), {extra: line(`M${cx-100} ${cy-28}Q${cx} ${cy-60} ${cx+100} ${cy-28}`,2,'#fff','stroke-dasharray="5 5" opacity=".5"')}));
@@ -688,7 +689,7 @@ function hairFront(c, cx, cy, t){
 }
 
 function earrings(c, cx, cy, t, view){
-  const F = FIT[c.outfit]; if(!F.gold || c.outfit==='tobi') return '';
+  const F = FIT[c.outfit]; if(!F.gold || c.outfit==='kojo') return '';
   const xs = view==='front' ? [cx-64, cx+64] : [cx-60];
   return xs.map(x => c.outfit==='mum'
     ? `<path d="M${x} ${cy+16}v10" stroke="${INK}" stroke-width="3"/><path d="M${x-8} ${cy+26}h16l-8 22Z" fill="${F.gold}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`
@@ -727,9 +728,9 @@ function draw(id, o={}){
   hp.push(`<ellipse cx="${hx+t*26-40}" cy="${hy+34}" rx="20" ry="11" fill="#FF7A6A" opacity=".16"/><ellipse cx="${hx+t*26+40}" cy="${hy+34}" rx="18" ry="10" fill="#FF7A6A" opacity=".14"/>`);
   hp.push(earrings(c, hx, hy, t, view));
   hp.push(face(c, ex, hx, hy, t, o.look));
-  if(c.outfit==='tobi'){ // round glasses
+  if(c.outfit==='kojo'){ // round glasses
     const fx = hx + t*26, sp = 29*(1-t*0.12);
-    [fx-sp+t*3, fx+sp+t*3].forEach((x,i)=> hp.push(`<circle cx="${x}" cy="${hy+2}" r="${24*(i&&t?0.86:1)}" fill="#BFE6FF" fill-opacity=".14" stroke="${INK}" stroke-width="7"/><circle cx="${x}" cy="${hy+2}" r="${24*(i&&t?0.86:1)}" fill="none" stroke="${FIT.tobi.gold}" stroke-width="3"/><path d="M${x-12} ${hy-10}l8 -6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`));
+    [fx-sp+t*3, fx+sp+t*3].forEach((x,i)=> hp.push(`<circle cx="${x}" cy="${hy+2}" r="${24*(i&&t?0.86:1)}" fill="#BFE6FF" fill-opacity=".14" stroke="${INK}" stroke-width="7"/><circle cx="${x}" cy="${hy+2}" r="${24*(i&&t?0.86:1)}" fill="none" stroke="${FIT.kojo.gold}" stroke-width="3"/><path d="M${x-12} ${hy-10}l8 -6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`));
     hp.push(line(`M${fx-sp+t*3+22} ${hy}q${sp-22} -8 ${2*sp-44} 0`, 4));
   }
   hp.push(hairFront(c, hx, hy, t));
