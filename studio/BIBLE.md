@@ -1,6 +1,6 @@
 # STORY SERIES: Series Bible v2.1
 
-**A new format on The Last Broadcast channel** (the episodes themselves carry no channel branding). A long-form (12–20 min), second-person animated story series. Illustrated 2D characters perform inside cinematic 3D-rendered worlds. Everything is rendered in code: $0 per episode, identical every time.
+**A new format on the Story Voltage channel.** The channel name appears only on the end card, never during the story. A long-form (12–20 min), second-person animated story series. Illustrated 2D characters perform inside cinematic 3D-rendered worlds. Everything is rendered in code: $0 per episode, identical every time.
 
 > Status: pre-production v2. The cast has been redesigned (bigger, more expressive, styled), the sets have a cinematic finish, and the on-screen identity is our own. No episodes yet.
 
@@ -50,7 +50,7 @@ I studied both screen recordings frame by frame. Recording 1 is Zack Mils, *"Wha
 - **Premise engine:** each episode = one "What if…" rule (you can hear her thoughts / you swap bodies / you're snowed in / your mum reads your texts / the power goes out for a week). The cast and world never change.
 - **Signature visual:** **your window faces hers.** Two lit windows across a gap at night is our recurring shot, our thumbnail language and our ending image.
 - **Tone:** warm, funny, a little heartbreaking. Never cringe, never mean.
-- **What's ours (not borrowed):** an original cast with African-diaspora warmth (Mum, the headwrap, jollof on the stove), the coral-beanie brand from The Last Broadcast, Biscuit's judging cutaways, the window motif, and Tobi's "Expert Advice" chapter as a recurring segment with its own title card.
+- **What's ours (not borrowed):** an original cast with African-diaspora warmth (Mum, the headwrap, jollof on the stove), the coral-beanie signature, Biscuit's judging cutaways, the window motif, and Tobi's "Expert Advice" chapter as a recurring segment with its own title card.
 
 ---
 
@@ -60,7 +60,7 @@ Design language: ~4 heads tall, big round heads with soft chins, large glossy ey
 
 | Character | Wardrobe |
 |---|---|
-| YOU | Coral ribbed beanie with the LB signal tag, caramel suede trucker with sherpa collar, cream knit hoodie with coral strings, silver chain, charcoal cargos, chunky white/coral sneakers |
+| YOU | Coral ribbed beanie with a small signal tag, caramel suede trucker with sherpa collar, cream knit hoodie with coral strings, silver chain, charcoal cargos, chunky white/coral sneakers |
 | AMARA | Big curly puff tied with a teal silk scarf, oversized lavender blazer, ribbed white top, high-waisted wide-leg denim, gold hoops + pendant, teal crossbody, white platforms |
 | TOBI | Green bucket hat, gold round glasses, mustard varsity with cream sleeves and green rib, star patch, gold chain, black tee, dark denim, red high-tops |
 | KEMI | Long knotless braids with gold cuffs, shades pushed up, cropped pink puffer, white crop top, belly chain, lavender cargos, pink phone |
@@ -107,8 +107,9 @@ Per-set palettes stay fixed, so viewers know where they are from colour alone.
 
 - **No DAY badge.** Time is told our way:
 - **Signal lower-third** (scene openers only): coral bar + broadcast-signal icon + LOCATION in big cream + DAY · TIME in mustard. This replaces the reference's DAY counter and establishing-caption habit.
-- **Caption pill** (Last Broadcast house style): cream Nunito 900 on a soft ink pill, with the keyword in mustard `#FFC93C`, 2–4 words per chunk.
+- **Caption pill** (house style): cream Nunito 900 on a soft ink pill, with the keyword in mustard `#FFC93C`, 2–4 words per chunk.
 - **No channel logo or series bug on screen.** The picture stays clean.
+- **Channel = Story Voltage.** The name appears in ONE place per episode: the **end card** (last 10–15 s). It has the lightning-bolt wordmark, a comment prompt, and safe zones for YouTube's next-video and subscribe elements. It never appears during the story, in captions or in lower-thirds. Titles, thumbnails and descriptions carry the channel identity instead.
 - **Key art:** the full cast in front of the two houses at dusk, title-free until the series has a name.
 
 ## 5. House style (editing grammar for every episode)
@@ -121,7 +122,7 @@ Per-set palettes stay fixed, so viewers know where they are from colour alone.
 6. **Prop inserts** for time and texts (phone screens, clocks, the window).
 7. **Signal lower-third** for every new location/time skip. A **chapter card** every ~2.5 min.
 8. **Biscuit cutaway** + 1 s of silence after the most awkward beat of a chapter.
-9. **Captions:** LB caption pill: cream Nunito 900 on ink, 2–4 words, the keyword in mustard `#FFC93C`.
+9. **Captions:** Caption pill: cream Nunito 900 on ink, 2–4 words, the keyword in mustard `#FFC93C`.
 10. **Music:** soft lo-fi/piano bed, ducked under the voice. Drop it to silence for the big honest line.
 11. **The end:** answer the "what if" with one image (usually the two windows), then leave one thread open.
 
@@ -144,7 +145,7 @@ studio/
   cast/info.js        sheet text and palettes
   cast/sheet.html     character sheet layout
   env/sets3d.js       3D sets: bedroom, houses, living, school
-  env/frame.html      cinematic compositor: lens blur, bloom, shafts, rim light, grade, grain + LB overlays
+  env/frame.html      cinematic compositor: lens blur, bloom, shafts, rim light, grade, grain + overlays + Story Voltage end card
   tools/snap.js       node tools/snap.js "cast/sheet.html?id=you" out.png
   sheets/*.png        6 character sheets (1920×1080)
   frames/*.png        6 cinematic frames incl. key art (1920×1080)

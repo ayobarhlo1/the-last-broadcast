@@ -42,6 +42,9 @@ const FRAMES = {
     lower:['WESTBROOK HIGH','MON · 8:15 AM'], cap:['Tobi has','*a perfect plan.*'],
     chars:[['kemi', 1520, 880, .6, {view:'qL', expr:'smug', pose:'phone'}, {blur:3}], ['amara', 1690, 890, .62, {view:'qL', expr:'neutral', pose:'cross'}, {blur:3}],
            ['you', 520, 1470, 1.45, {view:'q', expr:'awkward', pose:'idle'}, {}], ['tobi', 960, 1500, 1.42, {view:'q', expr:'determined', pose:'point'}, {}]] },
+  endcard: { set:'houses', blur:3.2, rim:'#FFB07A', rimDir:1, grade:'dusk', endcard:true,
+    cam:{pos:[0,1.1,11.5], look:[0,2.4,0], fov:34},
+    chars:[['you', 1240, 1000, .5, {view:'q', expr:'lovestruck', pose:'idle'}, {blur:1.5}], ['amara', 1560, 990, .48, {view:'qL', expr:'happy', pose:'wave'}, {blur:1.5}]] },
   keyart: { set:'houses', blur:1.6, rim:'#FFB07A', rimDir:1, grade:'dusk', keyart:true,
     cam:{pos:[0,0.9,9.8], look:[0,2.6,0], fov:36},
     chars:[['biscuit', 1500, 1060, 0.56, {view:'qL', expr:'smug'}, {}], ['tobi', 560, 1075, 0.74, {view:'q', expr:'happy', pose:'point'}, {}], ['kemi', 1330, 1075, 0.74, {view:'qL', expr:'smug', pose:'phone'}, {}],
@@ -140,7 +143,22 @@ function composite(bg, bloom, proj){
   h += `<rect width="1920" height="1080" fill="url(#vig)"/>`;
 
   // 7. overlay: signal lower-third + caption pill (no channel bug)
-  if(!F.keyart){
+  if(F.endcard){
+    // Story Voltage end card: the ONLY place the channel name appears in an episode.
+    h += `<rect width="1920" height="1080" fill="#0B0918" opacity=".38"/>`;
+    h += `<g transform="translate(96,300)">
+      <path d="M44 0L8 74H38L22 140L84 52H52L70 0Z" fill="#FFC93C" stroke="#1C1730" stroke-width="6" stroke-linejoin="round"/>
+      <text x="110" y="62" font-family="Nunito" font-weight="900" font-size="74" fill="#FFF4DC" letter-spacing="3">STORY</text>
+      <text x="110" y="134" font-family="Nunito" font-weight="900" font-size="74" fill="#FFC93C" letter-spacing="3">VOLTAGE</text>
+      <text x="4" y="206" font-family="Nunito" font-weight="800" font-size="30" fill="#FFF4DC" opacity=".9">What would <tspan fill="#FFC93C">you</tspan> have done? Tell us below.</text>
+    </g>`;
+    // safe zones for YouTube end-screen elements (next video + subscribe)
+    h += `<g transform="translate(96,600)"><rect width="560" height="315" rx="26" fill="#0B0918" fill-opacity=".55" stroke="#FFF4DC" stroke-opacity=".5" stroke-width="3"/>
+      <text x="280" y="170" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="34" fill="#FFF4DC" letter-spacing="4">NEXT STORY</text></g>`;
+    h += `<g transform="translate(870,757)"><circle r="120" fill="#0B0918" fill-opacity=".55" stroke="#FFC93C" stroke-width="4"/>
+      <path d="M-14 -60L-44 6H-18L-30 62L32 -14H4L20 -60Z" fill="#FFC93C"/></g>`;
+  }
+  if(!F.keyart && !F.endcard){
     // signal lower-third: location + time (scene openers only)
     if(F.lower){
       const [loc, time] = F.lower;
