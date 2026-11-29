@@ -113,7 +113,7 @@ function bedroom(scene){
   windowGlow(scene, 2.0,1.5, winX,1.75,-D/2+0.02, 0x000000, 0, '#F7F2E8', 0, null, true);
   box(scene, 2.3, 0.08, 0.28, '#F7F2E8', winX,0.98,-D/2+0.14, 0.02);
   // moonlight through window
-  const moon = new T.DirectionalLight(0x7F8CFF, 0.6); moon.position.set(winX+1, 4, -6); moon.target.position.set(0,0,0); moon.castShadow=true;
+  const moon = new T.DirectionalLight(0x6F7DFF, 1.5); moon.position.set(winX+1, 4, -6); moon.target.position.set(0,0,0); moon.castShadow=true;
   moon.shadow.mapSize.set(2048,2048); Object.assign(moon.shadow.camera,{left:-5,right:5,top:5,bottom:-5}); scene.add(moon); scene.add(moon.target);
   // bed (left) — coral blanket
   box(scene, 2.0, 0.35, 2.4, '#7A5236', -2.0,0.25,-1.2, 0.05);
@@ -132,7 +132,7 @@ function bedroom(scene){
   lamp(scene, 2.0,1.1,-1.8, 0x9FD4FF, 1.2, 3);
   mesh(new T.CylinderGeometry(0.02,0.02,0.5,8), M('#2B2A40'), 2.75,1.06,-2.25, scene);
   mesh(new T.ConeGeometry(0.2,0.25,20,1,true), M('#FF5A4F',0.6,{side:T.DoubleSide}), 2.75,1.35,-2.2, scene);
-  lamp(scene, 2.75,1.25,-2.15, 0xFFB45C, 5, 5);
+  lamp(scene, 2.75,1.25,-2.15, 0xFFA040, 9, 6);
   box(scene, 0.55, 0.06, 0.55, '#2E2B6B', 1.9,0.48,-1.4, 0.03); // chair seat
   box(scene, 0.55, 0.6, 0.06, '#2E2B6B', 1.9,0.8,-1.15, 0.03);
   // shelf + books
@@ -150,8 +150,8 @@ function bedroom(scene){
   mesh(new T.TorusGeometry(0.95,0.03,6,40), M('#F3E9D2',0.9), 0.2,0.025,0.2, scene).rotation.x = Math.PI/2;
   mesh(new T.CylinderGeometry(0.16,0.12,0.35,16), M('#E86A4F',0.7), -0.4,0.18+0.0,-D/2+0.35, scene);
   for(let i=0;i<6;i++){ const l=mesh(new T.SphereGeometry(0.16,8,6), M('#4E9A45',0.8,{flatShading:true}), -0.4+Math.cos(i)*0.12, 0.5+i*0.06, -D/2+0.35+Math.sin(i)*0.1, scene); l.scale.set(1,1.6,0.5); l.rotation.z = Math.cos(i*2)*0.6; }
-  scene.add(new T.HemisphereLight(0x8E96D8, 0x3A2A2A, 0.55));
-  scene.fog = new T.Fog('#2A2648', 7, 16);
+  scene.add(new T.HemisphereLight(0x7A84D0, 0x2A1E22, 0.32));
+  scene.fog = new T.Fog('#1E1B3C', 6, 15);
   return { cam:{pos:[0.4,1.55,3.6], look:[0,1.2,-1.6], fov:42}, exposure:1.05 };
 }
 
@@ -159,7 +159,7 @@ function bedroom(scene){
 /*  SET 2 — THE TWO HOUSES (dusk exterior, establishing)               */
 /* ------------------------------------------------------------------ */
 function houses(scene){
-  scene.background = skyTex([[0,'#3F4C9A'],[0.45,'#B67FB8'],[0.75,'#FFB58A'],[1,'#FFD9A0']]);
+  scene.background = skyTex([[0,'#1C2260'],[0.4,'#4A3E8E'],[0.7,'#C2709A'],[0.88,'#FF9E7A'],[1,'#FFC58E']]);
   const g = mesh(new T.PlaneGeometry(80,80), M('#fff',1,{map:grassTex()}), 0,0,0, scene); g.rotation.x=-Math.PI/2;
   // road + sidewalk
   const road = mesh(new T.PlaneGeometry(80,4), M('#4A4858',0.9), 0,0.01,5.5, scene); road.rotation.x=-Math.PI/2;
@@ -201,10 +201,10 @@ function houses(scene){
   mesh(new T.CylinderGeometry(0.06,0.08,3.6,10), M('#2B2A40',0.5), 6.4,1.8,3.6, scene);
   mesh(new T.SphereGeometry(0.2,12,10), E(0xFFD88A,3), 6.4,3.65,3.6, scene);
   lamp(scene, 6.4,3.5,3.6, 0xFFC27A, 10, 10);
-  const sun = new T.DirectionalLight(0xFFB37A, 1.6); sun.position.set(-12,6,8); sun.castShadow=true;
+  const sun = new T.DirectionalLight(0xFF9A6A, 1.1); sun.position.set(-14,3.5,6); sun.castShadow=true;
   sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-14,right:14,top:10,bottom:-6,far:40}); scene.add(sun);
-  scene.add(new T.HemisphereLight(0xB8A6E6, 0x4A5A3A, 0.9));
-  scene.fog = new T.Fog('#C99AB0', 14, 42);
+  scene.add(new T.HemisphereLight(0x8A7ED8, 0x2A3226, 0.55));
+  scene.fog = new T.Fog('#7A5A8E', 12, 40);
   return { cam:{pos:[0,1.7,13.5], look:[0,2.0,0], fov:38}, exposure:1.0 };
 }
 
@@ -251,12 +251,12 @@ function living(scene){
   // floor lamp
   mesh(new T.CylinderGeometry(0.02,0.02,1.6,8), M('#2B2A40'), -3.3,0.8,-1.0, scene);
   mesh(new T.CylinderGeometry(0.22,0.3,0.35,20,1,true), M('#F7E6C4',0.8,{side:T.DoubleSide, emissive:0xFFB45C, emissiveIntensity:0.4}), -3.3,1.7,-1.0, scene);
-  lamp(scene, -3.3,1.6,-1.0, 0xFFB45C, 7, 6);
+  lamp(scene, -3.3,1.6,-1.0, 0xFFA040, 10, 7);
   // family photos + plant
   [['#F2B705',-2.6,2.1],['#14B8A6',-2.0,2.25],['#FF5A4F',-2.6,1.65]].forEach(([c,x,y])=>{ box(scene,0.42,0.5,0.04,'#3A2A22',x,y,-D/2+0.03,0.01); mesh(new T.PlaneGeometry(0.32,0.4), M(c,0.9), x,y,-D/2+0.06, scene); });
   mesh(new T.CylinderGeometry(0.22,0.18,0.45,16), M('#F3E9D2',0.6), 0.4,0.23,-2.5, scene);
   for(let i=0;i<8;i++){ const lf=mesh(new T.SphereGeometry(0.2,8,6), M('#3F8F3A',0.8,{flatShading:true}), 0.4+Math.cos(i*1.3)*0.2, 0.7+i*0.1, -2.5+Math.sin(i*1.3)*0.15, scene); lf.scale.set(0.6,1.8,0.4); lf.rotation.z = Math.cos(i*2.1)*0.7; }
-  scene.add(new T.HemisphereLight(0xFFE2C0, 0x4A3530, 0.7));
+  scene.add(new T.HemisphereLight(0xFFD6A8, 0x3A2620, 0.42));
   const key = new T.DirectionalLight(0xFFD6A8, 0.5); key.position.set(3,5,4); key.castShadow=true; key.shadow.mapSize.set(2048,2048); Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6}); scene.add(key);
   scene.fog = new T.Fog('#3A2E3A', 9, 18);
   return { cam:{pos:[-0.3,1.6,4.6], look:[0,1.0,-1.2], fov:44}, exposure:1.0 };
@@ -266,7 +266,7 @@ function living(scene){
 /*  SET 4 — WESTBROOK HIGH (front steps, bright day)                   */
 /* ------------------------------------------------------------------ */
 function school(scene){
-  scene.background = skyTex([[0,'#5FA8E8'],[0.6,'#A9D6F5'],[1,'#E8F4FB']]);
+  scene.background = skyTex([[0,'#4F8FD8'],[0.55,'#9CC6EC'],[0.85,'#FFD9A8'],[1,'#FFC48A']]);
   const g = mesh(new T.PlaneGeometry(90,90), M('#fff',1,{map:grassTex()}), 0,0,0, scene); g.rotation.x=-Math.PI/2;
   const plaza = mesh(new T.PlaneGeometry(16,9), M('#fff',0.9,{map:canvasTex(256,256,(c,w,h)=>{c.fillStyle='#E4DCCB';c.fillRect(0,0,w,h);c.strokeStyle='#CFC5B1';c.lineWidth=3;for(let i=0;i<=w;i+=64){c.beginPath();c.moveTo(i,0);c.lineTo(i,h);c.stroke();c.beginPath();c.moveTo(0,i);c.lineTo(w,i);c.stroke();}},[6,4])}), 0,0.01,2.5, scene); plaza.rotation.x=-Math.PI/2;
   const brick = M('#fff',0.9,{map:brickTex()});
@@ -292,10 +292,10 @@ function school(scene){
   box(scene, 2.0,0.08,0.5,'#B07448', -6.5,0.5,3.6, 0.02); [-0.8,0.8].forEach(x=>box(scene,0.08,0.5,0.45,'#2B2A40',-6.5+x,0.25,3.6,0.02));
   // clouds (soft spheres)
   [[-12,14,-30],[6,16,-34],[18,13,-28]].forEach(([x,y,z])=>{ for(let i=0;i<5;i++) mesh(new T.SphereGeometry(1.6+i%2,12,10), M('#FFFFFF',1,{emissive:0xffffff,emissiveIntensity:0.35}), x+i*1.6, y+(i%2)*0.6, z, scene); });
-  const sun = new T.DirectionalLight(0xFFF1D6, 2.4); sun.position.set(-10,14,10); sun.castShadow=true;
+  const sun = new T.DirectionalLight(0xFFC98A, 2.6); sun.position.set(-16,7,9); sun.castShadow=true;
   sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-16,right:16,top:12,bottom:-8,far:50}); scene.add(sun);
-  scene.add(new T.HemisphereLight(0xCFE6FF, 0x7A8A5A, 1.1));
-  scene.fog = new T.Fog('#CFE6F5', 22, 60);
+  scene.add(new T.HemisphereLight(0xBFD8FF, 0x6A5A3A, 0.75));
+  scene.fog = new T.Fog('#F2D2B0', 20, 60);
   return { cam:{pos:[0,1.6,13], look:[0,2.6,-1], fov:40}, exposure:1.0 };
 }
 

@@ -2,94 +2,103 @@
 <style>
 @font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-900.ttf);font-weight:900}
 @font-face{font-family:Nunito;src:url(../../engine/fonts/Nunito-800.ttf);font-weight:800}
-body{margin:0;background:#F4EEE2}
+body{margin:0;background:#120F24}
 </style></head><body>
 <svg id=s width=1920 height=1080 viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <script src="cast.js"></script>
 <script src="info.js"></script>
 <script>
+/* Character sheet v2 — cinematic dark layout, The Last Broadcast · Stories */
 const id = new URLSearchParams(location.search).get('id') || 'you';
-const C = STUDIO.CAST[id], I = INFO[id], INK = STUDIO.INK;
+const C = STUDIO.CAST[id], I = INFO[id], INK = STUDIO.INK, A = I.accent;
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-let h = '';
-// paper + grid
-h += `<rect width="1920" height="1080" fill="#F4EEE2"/>`;
-for(let x=0;x<1920;x+=40) h += `<path d="M${x} 0V1080" stroke="#E6DDCB" stroke-width="1"/>`;
-for(let y=0;y<1080;y+=40) h += `<path d="M0 ${y}H1920" stroke="#E6DDCB" stroke-width="1"/>`;
-// header band
-h += `<rect x="0" y="0" width="1920" height="118" fill="${INK}"/>`;
-h += `<rect x="0" y="118" width="1920" height="8" fill="${I.accent}"/>`;
-h += `<text x="56" y="52" font-family="Nunito" font-weight="800" font-size="22" letter-spacing="6" fill="${I.accent}">CHARACTER SHEET · ${I.no}</text>`;
-h += `<text x="56" y="100" font-family="Nunito" font-weight="900" font-size="50" fill="#FFF4DC">${esc(C.name)} <tspan font-size="30" fill="#BDB6D9" font-weight="800">— ${esc(C.role)}</tspan></text>`;
-h += `<text x="1864" y="72" text-anchor="end" font-family="Nunito" font-weight="800" font-size="24" fill="#FFF4DC" opacity=".9">${esc(I.tag)}</text>`;
+const T = (x,y,txt,sz,col,w=900,extra='') => `<text x="${x}" y="${y}" font-family="Nunito" font-weight="${w}" font-size="${sz}" fill="${col}" ${extra}>${txt}</text>`;
+let h = `<defs>
+  <radialGradient id="spot" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="${A}" stop-opacity=".55"/><stop offset=".55" stop-color="${A}" stop-opacity=".12"/><stop offset="1" stop-color="${A}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1636"/><stop offset="1" stop-color="#0D0B1C"/></linearGradient>
+  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter>
+  <filter id="rim" x="-10%" y="-10%" width="120%" height="120%">
+    <feOffset in="SourceAlpha" dx="-7" dy="3" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/>
+    <feFlood flood-color="${A}"/><feComposite in2="edge" operator="in" result="rimc"/><feGaussianBlur in="rimc" stdDeviation="2" result="rb"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="rb"/></feMerge></filter>
+</defs>`;
+h += `<rect width="1920" height="1080" fill="url(#bgG)"/>`;
+// signal waves watermark
+for(let i=1;i<8;i++) h += `<circle cx="330" cy="610" r="${i*90}" fill="none" stroke="${A}" stroke-opacity="${0.09-i*0.01}" stroke-width="2"/>`;
+// header
+h += `<rect x="0" y="0" width="1920" height="112" fill="#0B0918"/><rect x="0" y="112" width="1920" height="5" fill="${A}"/>`;
+h += `<g transform="translate(56,40)"><circle r="7" fill="#FF3B30"/><circle r="13" fill="none" stroke="#FF3B30" stroke-opacity=".45" stroke-width="3"/></g>`;
+h += T(78,48,'THE LAST BROADCAST · STORIES  —  CHARACTER SHEET '+I.no,20,'#BDB6D9',800,'letter-spacing="5"');
+h += T(56,98,esc(C.name),52,'#FFF4DC') + T(56 + C.name.length*40 + 30,98,'— '+esc(C.role),30,A,800);
+h += T(1864,72,esc(I.tag),24,'#FFF4DC',800,'text-anchor="end" opacity=".92"');
 
-// hero panel
-h += `<rect x="40" y="150" width="560" height="890" rx="28" fill="#FFFDF6" stroke="${INK}" stroke-width="4"/>`;
-h += `<ellipse cx="320" cy="960" rx="230" ry="26" fill="${I.accent}" opacity=".18"/>`;
-const heroS = id==='biscuit' ? 1.9 : (I.heroScale || 1.12);
-h += `<g transform="translate(320,975) scale(${heroS})">${STUDIO.draw(id,{view:'q', expr:I.heroExpr, pose:I.heroPose})}</g>`;
-h += `<text x="64" y="192" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${I.accent}">SIGNATURE POSE</text>`;
+// HERO
+h += `<rect x="36" y="140" width="590" height="910" rx="30" fill="#ffffff" fill-opacity=".04" stroke="${A}" stroke-opacity=".5" stroke-width="2"/>`;
+h += `<ellipse cx="330" cy="620" rx="330" ry="430" fill="url(#spot)"/>`;
+h += `<ellipse cx="330" cy="1000" rx="220" ry="26" fill="#000" opacity=".35"/>`;
+h += `<g filter="url(#glow)"><g filter="url(#rim)" transform="translate(${id==='biscuit'?360:330},1000) scale(${I.heroScale})">${STUDIO.draw(id,{view:'q', expr:I.heroExpr, pose:I.heroPose})}</g></g>`;
+h += T(64,180,'SIGNATURE',18,A,900,'letter-spacing="5"');
+if(I.height) h += T(600,180,esc(I.height),18,'#BDB6D9',800,'text-anchor="end"');
 
-// turnaround
-h += `<text x="640" y="182" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${INK}">TURNAROUND</text>`;
-const ts = id==='biscuit' ? 1.0 : 0.62;
-[['front','FRONT'],['q','3/4'],['back','BACK']].forEach(([v,l],i)=>{
-  const x = 720 + i*190;
-  h += `<g transform="translate(${x},600) scale(${ts})">${STUDIO.draw(id,{view:v, expr:'neutral'})}</g>`;
-  h += `<text x="${x}" y="640" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="20" fill="#8A83A8">${l}</text>`;
+// TURNAROUND + ACTION POSES (middle column)
+const midX = 650, midW = 590;
+h += `<rect x="${midX}" y="140" width="${midW}" height="440" rx="26" fill="#fff" fill-opacity=".04"/>`;
+h += T(midX+24,178,'TURNAROUND',18,'#FFF4DC',900,'letter-spacing="5"');
+const FITK = {you:1, amara:.94, tobi:.92, kemi:1.04, mum:.86}; const ts = id==='biscuit' ? 0.62 : 0.45*(FITK[id]||1);
+[['front','FRONT'],['q','3/4 RIGHT'],['qL','3/4 LEFT']].forEach(([v,l],i)=>{
+  const x = midX + 110 + i*185;
+  h += `<ellipse cx="${x}" cy="548" rx="70" ry="10" fill="#000" opacity=".3"/>`;
+  h += `<g transform="translate(${x},548) scale(${ts})">${STUDIO.draw(id,{view:v, expr:'neutral'})}</g>`;
+  h += T(x,570,l,14,'#8A83A8',900,'text-anchor="middle" letter-spacing="2"');
 });
-// height line
-if(id!=='biscuit'){
-  const topY = 600 - (380*C.h + 74 + 110)*ts;
-  h += `<path d="M640 600V${topY}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 6"/>`;
-  h += `<text x="1240" y="182" text-anchor="end" font-family="Nunito" font-weight="800" font-size="17" fill="#8A83A8">${I.height}</text>`;
-}
+h += `<rect x="${midX}" y="600" width="${midW}" height="450" rx="26" fill="#fff" fill-opacity=".04"/>`;
+h += T(midX+24,638,'ACTION POSES',18,'#FFF4DC',900,'letter-spacing="5"');
+I.actions.forEach(([e,p],i)=>{
+  const x = midX + 110 + i*185;
+  h += `<ellipse cx="${x}" cy="1012" rx="70" ry="10" fill="#000" opacity=".3"/>`;
+  h += `<g transform="translate(${x},1008) scale(${ts})">${STUDIO.draw(id,{view: i===1?'qL':'q', expr:e, pose:p})}</g>`;
+  h += T(x,1036,e.toUpperCase(),14,A,900,'text-anchor="middle" letter-spacing="2"');
+});
 
-// expressions
-h += `<text x="1260" y="182" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${INK}">EXPRESSIONS</text>`;
-const ex = ['neutral','happy','laugh','flustered','shocked','sad','smug','awkward','angry','lovestruck','sleepy','crying'];
+// EXPRESSIONS (right)
+const ex = ['neutral','happy','laugh','flustered','shocked','sad','smug','awkward','angry','lovestruck','crying','determined'];
+h += T(1262,170,'EXPRESSIONS',18,'#FFF4DC',900,'letter-spacing="5"');
 ex.forEach((e,i)=>{
   const col = i%4, row = (i/4)|0;
-  const x = 1260 + col*152, y = 200 + row*150, w = 140, hh = 138;
+  const x = 1262 + col*156, y = 186 + row*156, w = 146, hh = 146;
   const cid = 'cl'+i;
-  h += `<defs><clipPath id="${cid}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="18"/></clipPath></defs>`;
-  h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="18" fill="#FFFDF6" stroke="${INK}" stroke-width="3"/>`;
-  let headY, sc;
-  if(id==='biscuit'){ headY = -170; sc = 0.62; }
-  else { headY = -380*C.h - 70 - (I.headLift||0); sc = 0.37; }
-  const hx = id==='biscuit' ? -30 : 10;
-  h += `<g clip-path="url(#${cid})"><g transform="translate(${x+w/2 - hx*sc},${y+hh/2+8 - headY*sc}) scale(${sc})">${STUDIO.draw(id,{view:'q', expr:e})}</g></g>`;
-  h += `<rect x="${x+8}" y="${y+hh-28}" width="${w-16}" height="22" rx="11" fill="${INK}" opacity=".85"/>`;
-  h += `<text x="${x+w/2}" y="${y+hh-12}" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" letter-spacing="1.5" fill="#FFF4DC">${e.toUpperCase()}</text>`;
+  h += `<defs><clipPath id="${cid}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="22"/></clipPath>
+    <radialGradient id="eg${i}" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="${A}" stop-opacity=".35"/><stop offset="1" stop-color="#1B1636" stop-opacity="1"/></radialGradient></defs>`;
+  h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="22" fill="url(#eg${i})"/>`;
+  let cy, sc, cx = 0;
+  if(id==='biscuit'){ cy = -186; sc = 0.6; cx = -26; }
+  else { cy = -504*C.h - 96; sc = 0.5; cx = 13; }
+  h += `<g clip-path="url(#${cid})"><g transform="translate(${x+w/2 - cx*sc},${y+hh/2+6 - cy*sc}) scale(${sc})">${STUDIO.draw(id,{view:'q', expr:e})}</g></g>`;
+  h += `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="22" fill="none" stroke="${A}" stroke-opacity=".55" stroke-width="2"/>`;
+  h += `<rect x="${x+14}" y="${y+hh-30}" width="${w-28}" height="22" rx="11" fill="#0B0918" opacity=".88"/>`;
+  h += T(x+w/2,y+hh-14,e.toUpperCase(),12,'#FFF4DC',900,'text-anchor="middle" letter-spacing="1.5"');
 });
 
-// palette
-h += `<text x="640" y="700" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${INK}">PALETTE</text>`;
-I.palette.forEach(([n,c],i)=>{
-  const x = 640 + i*94;
-  h += `<rect x="${x}" y="716" width="80" height="80" rx="16" fill="${c}" stroke="${INK}" stroke-width="3"/>`;
-  h += `<text x="${x+40}" y="818" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="${INK}">${n}</text>`;
-  h += `<text x="${x+40}" y="836" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#8A83A8">${c.toUpperCase()}</text>`;
-});
-
-// notes
+// NOTES + PALETTE (right bottom)
+h += `<rect x="1262" y="660" width="620" height="390" rx="26" fill="#fff" fill-opacity=".04"/>`;
 function wrap(txt, x, y, maxW, size, lh, col, weight=800){
-  const words = txt.split(' '); let lineS = '', out = '', yy = y; const cw = size*0.53;
-  words.forEach(w=>{ if((lineS+' '+w).length*cw > maxW){ out += `<text x="${x}" y="${yy}" font-family="Nunito" font-weight="${weight}" font-size="${size}" fill="${col}">${esc(lineS.trim())}</text>`; yy += lh; lineS = w; } else lineS += ' '+w; });
-  out += `<text x="${x}" y="${yy}" font-family="Nunito" font-weight="${weight}" font-size="${size}" fill="${col}">${esc(lineS.trim())}</text>`;
+  const words = txt.split(' '); let ln = '', out = '', yy = y; const cw = size*0.52;
+  words.forEach(w=>{ if((ln+' '+w).length*cw > maxW){ out += T(x,yy,esc(ln.trim()),size,col,weight); yy += lh; ln = w; } else ln += ' '+w; });
+  out += T(x,yy,esc(ln.trim()),size,col,weight);
   return [out, yy + lh];
 }
-h += `<rect x="1260" y="652" width="620" height="398" rx="24" fill="#FFFDF6" stroke="${INK}" stroke-width="3"/>`;
-let y = 688;
+let y = 694;
 I.notes.forEach(([k,v])=>{
-  h += `<text x="1288" y="${y}" font-family="Nunito" font-weight="900" font-size="16" letter-spacing="3" fill="${I.accent}">${k}</text>`;
-  const [o, ny] = wrap(v, 1288, y+23, 570, 17.5, 22, INK);
-  h += o; y = ny + 10;
+  h += T(1288,y,k,14,A,900,'letter-spacing="3"');
+  const [o, ny] = wrap(v, 1288, y+21, 575, 16.5, 21, '#EDE8FA');
+  h += o; y = ny + 8;
 });
-// rules under palette
-h += `<text x="640" y="890" font-family="Nunito" font-weight="900" font-size="20" letter-spacing="4" fill="${INK}">NEVER BREAK</text>`;
-let ry = 922;
-I.rules.forEach(r=>{ const [o,ny] = wrap('• '+r, 640, ry, 580, 19, 25, INK); h+=o; ry = ny+4; });
+// palette chips
+I.palette.forEach(([n,c],i)=>{
+  const x = 1288 + i*96, py = 984;
+  h += `<rect x="${x}" y="${py}" width="84" height="34" rx="10" fill="${c}" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>`;
+  h += T(x+42,py+52,esc(n),12,'#BDB6D9',900,'text-anchor="middle"');
+});
 
 document.getElementById('s').innerHTML = h;
 document.fonts.ready.then(()=>window.READY=true);

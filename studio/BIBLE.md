@@ -1,8 +1,10 @@
-# STORY STUDIO: Series Bible v1
+# THE LAST BROADCAST · STORIES: Series Bible v2
 
-Working title: **"What If…" stories with YOU & Amara**. A long-form (12–20 min), second-person animated story series. Flat 2D cut-out characters live in warm 3D-rendered worlds. Everything is rendered in code: $0 per episode, identical every time.
+**A new format on The Last Broadcast channel.** A long-form (12–20 min), second-person animated story series. Illustrated 2D characters perform inside cinematic 3D-rendered worlds. Everything is rendered in code: $0 per episode, identical every time.
 
-> Status: pre-production. Cast, look and core sets are built and locked for review. No episodes yet.
+> Status: pre-production v2. The cast has been redesigned (bigger, more expressive, styled), the sets have a cinematic finish, and the on-screen identity is our own. No episodes yet.
+
+**v2 changes:** ~4-head proportions with big glossy eyes and real lids; sculpted hair, real hands and fashion outfits; 13 expressions with tears, sparkles, blush streaks and sweat; a cinematic compositor (lens blur, bloom, light shafts, depth-blurred background cast, out-of-focus foregrounds, grade, grain, vignette); the reference-style DAY badge has been **removed** and replaced with Last Broadcast branding.
 
 ---
 
@@ -25,7 +27,7 @@ I studied both screen recordings frame by frame. Recording 1 is Zack Mils, *"Wha
 - **Shot-size ladder inside a scene:** wide → medium two-shot → close-up → (cutaway) → back to medium. They almost never repeat the same size twice in a row.
 - **Camera:** characters are puppets, so the *camera* does the moving: slow push-ins on emotion, gentle drift/pan on wides, a quick punch-in on a reaction. It is never perfectly still.
 - **Prop inserts** carry time and plot ("6:58" alarm clock, phone screen). Cheap to make, and they reset attention.
-- **Time device:** a small **DAY 1 / DAY 2** badge top-right. Time skips are told by a card, never animated.
+- **Time device:** a small **DAY 1 / DAY 2** badge top-right. *(We don't copy this. See 4c for our own signal lower-third.)*
 - **Captions:** white heavy rounded sans with dark stroke, bottom centre, **2–4 words per chunk**, synced to the voice.
 - **Animation is limited:** pose swaps, blinks, mouth flaps, head tilts, sweat drops and blush pops. That's enough when the cutting is good.
 
@@ -50,7 +52,19 @@ I studied both screen recordings frame by frame. Recording 1 is Zack Mils, *"Wha
 
 ---
 
-## 3. Cast (sheets in `studio/sheets/`)
+## 3. Cast v2 (sheets in `studio/sheets/`)
+
+Design language: ~4 heads tall, big round heads with soft chins, large glossy eyes (coloured iris, two highlights, thick lash line, movable upper/lower lids), shaped brows, a small nose, mouths with teeth and tongue, real 4-finger hands, and layered streetwear with seams, pockets, quilting, knit and denim texture. Each character has a signature silhouette you can read in shadow.
+
+| Character | Wardrobe |
+|---|---|
+| YOU | Coral ribbed beanie with the LB signal tag, caramel suede trucker with sherpa collar, cream knit hoodie with coral strings, silver chain, charcoal cargos, chunky white/coral sneakers |
+| AMARA | Big curly puff tied with a teal silk scarf, oversized lavender blazer, ribbed white top, high-waisted wide-leg denim, gold hoops + pendant, teal crossbody, white platforms |
+| TOBI | Green bucket hat, gold round glasses, mustard varsity with cream sleeves and green rib, star patch, gold chain, black tee, dark denim, red high-tops |
+| KEMI | Long knotless braids with gold cuffs, shades pushed up, cropped pink puffer, white crop top, belly chain, lavender cargos, pink phone |
+| MUM | Sculpted pleated gold gele, emerald Ankara buba + wrapper, green sash, coral bead necklace, gold drop earrings and slippers |
+| BISCUIT | Fluffy orange tabby, huge green eyes, cheek tufts. Unimpressed by default |
+
 
 | # | Character | Role | Silhouette key | Running gag |
 |---|---|---|---|---|
@@ -79,6 +93,22 @@ Rules that never bend:
 
 Per-set palettes stay fixed, so viewers know where they are from colour alone.
 
+## 4b. Cinematic finish (every frame)
+
+1. **Lens:** longer focal lengths (32–40°) and low, human-height cameras. Background blur of 1–2 px on wides and 6–7 px on close-ups.
+2. **Light:** a practical key (lamp, window, sun) plus a coloured rim on the cast that matches the scene's light. Bloom on every light source.
+3. **Depth:** background characters get blurred (3 px); out-of-focus foreground objects frame close shots.
+4. **Atmosphere:** light shafts from windows, floating dust, fog.
+5. **Grade per location:** night = blue shadows with warm practicals; living room = amber; houses = dusk violet/peach; school = golden hour. Then film grain and a vignette.
+
+## 4c. Our on-screen identity (not the reference's)
+
+- **No DAY badge.** Time is told our way:
+- **Broadcast bug** (top-left, always): ● THE LAST BROADCAST · STORIES, with a red "on-air" dot. It ties the format to the main show.
+- **Signal lower-third** (scene openers only): coral bar + broadcast-signal icon + LOCATION in big cream + DAY · TIME in mustard. This replaces the reference's DAY counter and establishing-caption habit.
+- **Caption pill** (Last Broadcast house style): cream Nunito 900 on a soft ink pill, with the keyword in mustard `#FFC93C`, 2–4 words per chunk.
+- **Key art:** "THE LAST BROADCAST / STORIES" title lockup with the on-air signal rings, over the two houses at dusk.
+
 ## 5. House style (editing grammar for every episode)
 
 1. **Cold open:** the premise in one sentence over an establishing shot. No logo, no "hey guys".
@@ -87,9 +117,9 @@ Per-set palettes stay fixed, so viewers know where they are from colour alone.
 4. **Shot ladder:** never the same shot size twice in a row.
 5. **Close-ups** get a heavy background blur (5 px) and dust motes.
 6. **Prop inserts** for time and texts (phone screens, clocks, the window).
-7. **DAY badge** top-right for time skips. A **chapter card** every ~2.5 min.
+7. **Signal lower-third** for every new location/time skip. A **chapter card** every ~2.5 min.
 8. **Biscuit cutaway** + 1 s of silence after the most awkward beat of a chapter.
-9. **Captions:** Nunito 900 white, dark stroke, 2–4 words, the keyword in yellow `#FFC93C`.
+9. **Captions:** LB caption pill: cream Nunito 900 on ink, 2–4 words, the keyword in mustard `#FFC93C`.
 10. **Music:** soft lo-fi/piano bed, ducked under the voice. Drop it to silence for the big honest line.
 11. **The end:** answer the "what if" with one image (usually the two windows), then leave one thread open.
 
@@ -107,19 +137,20 @@ Per-set palettes stay fixed, so viewers know where they are from colour alone.
 ```
 studio/
   BIBLE.md            this document
-  cast/cast.js        the character builder: draw(id, {view, expr, pose, look})
+  cast/cast.js        cast rig v2: draw(id, {view:'front'|'q'|'qL', expr, pose, look})
+  cast/cast_v1.js     archived v1 rig
   cast/info.js        sheet text and palettes
   cast/sheet.html     character sheet layout
   env/sets3d.js       3D sets: bedroom, houses, living, school
-  env/frame.html      compositor: 3D set + 2D cast + blur, dust, caption, DAY badge
+  env/frame.html      cinematic compositor: lens blur, bloom, shafts, rim light, grade, grain + LB overlays
   tools/snap.js       node tools/snap.js "cast/sheet.html?id=you" out.png
   sheets/*.png        6 character sheets (1920×1080)
-  frames/*.png        5 style frames (1920×1080)
+  frames/*.png        6 cinematic frames incl. key art (1920×1080)
 ```
 
 Re-render everything:
 ```bash
 cd studio
 for id in you amara tobi kemi mum biscuit; do node tools/snap.js "cast/sheet.html?id=$id" sheets/$id.png; done
-for s in houses bedroom living closeup school; do node tools/snap.js "env/frame.html?set=$s" frames/$s.png; done
+for s in keyart houses bedroom living closeup school; do node tools/snap.js "env/frame.html?set=$s" frames/$s.png; done
 ```
