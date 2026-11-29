@@ -117,10 +117,19 @@ async function build(){
 function setCamera(shot, t){
   const P = CAMPLAN[shot.id];
   const pos = kf(P.pos, t), look = kf(P.look, t).slice();
-  look[0] += Math.sin(t*0.71)*0.006 + Math.sin(t*1.9)*0.002;      // subtle handheld breathing
-  look[1] += Math.sin(t*0.53+1)*0.005;
+  // HANDHELD: layered pseudo-noise (slow sway + breathing + micro-corrections + roll).
+  // Stronger on long lenses (close-ups), like a real operator.
+  const HH = (P.handheld ?? 1) * (P.fov < 34 ? 1.35 : 1.0);
+  const n = (f, ph) => Math.sin(t*f + ph);
+  const sway = [ n(0.47,0.3)*0.022 + n(1.13,1.7)*0.009 + n(2.9,0.2)*0.003,
+                 n(0.61,2.1)*0.016 + n(1.37,0.9)*0.007 + n(3.4,1.1)*0.0025 ];
+  look[0] += sway[0]*HH; look[1] += sway[1]*HH;
+  const breathe = [n(0.33,0.8)*0.012*HH, n(0.42,2.4)*0.009*HH, n(0.29,1.3)*0.010*HH];
   cam.fov = P.fov; cam.updateProjectionMatrix();
-  cam.position.set(...pos); cam.lookAt(new THREE.Vector3(...look)); cam.updateMatrixWorld();
+  cam.position.set(pos[0]+breathe[0], pos[1]+breathe[1], pos[2]+breathe[2]);
+  cam.lookAt(new THREE.Vector3(...look));
+  cam.rotateZ((n(0.39,0.5)*0.006 + n(1.05,2.2)*0.0022) * HH);   // ~0.4 deg roll
+  cam.updateMatrixWorld();
   scene.traverse(o=>{ if(o.userData.billboard) o.lookAt(cam.position.x, o.position.y, cam.position.z); });
   return Array.isArray(P.blur) ? kf(P.blur, t) : (shot.id==='D2' ? kf([[19.85,3],[24.8,5.5]], t) : P.blur);
 }
