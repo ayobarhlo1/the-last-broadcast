@@ -8,3 +8,8 @@ studio/episodes/*/preview/plates/
 studio/episodes/*/preview/audio.wav
 studio/episodes/*/preview/*.mp4
 studio/episodes/*/voice/*.wav
+studio/episodes/*/preview_edit/frames/
+studio/episodes/*/preview_edit/stills/
+studio/episodes/*/preview_edit/audio.wav
+studio/episodes/*/preview_edit/*.mp4
+studio/episodes/*/preview/voice_fast/
