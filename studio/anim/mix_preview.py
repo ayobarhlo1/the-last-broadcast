@@ -6,9 +6,12 @@ import sys, json, numpy as np, soundfile as sf
 from numpy.fft import rfft, irfft
 
 D = sys.argv[1]
-SR = 48000; FPS = 30; TOTAL = 30.0
+SR = 48000; FPS = 30; TOTAL = 30.0   # replaced after re-timing
 rng = np.random.default_rng(7)
-dur = json.load(open(f"{D}/voice/durations.json"))
+VOICE = sys.argv[2] if len(sys.argv) > 2 else f"{D}/voice"
+IDMAP = {"N1":"N01","N2":"N02","M1":"M01","T1":"T01","N3":"N03","M2":"M02","T2":"T02","N4":"N04"}
+dur_new = json.load(open(f"{VOICE}/durations.json"))
+OLD_DUR = {"N1":1.96,"N2":2.39,"M1":0.92,"T1":4.2,"N3":1.56,"M2":0.9,"T2":1.71,"N4":4.27}
 
 # ---------------- timeline (seconds) ----------------
 LINES = [  # id, start, who, kind, text
@@ -21,13 +24,25 @@ LINES = [  # id, start, who, kind, text
  ("T2", 17.75,"mia",  "thought", "Why is he staring at me like that?"),
  ("N4", 20.1, "narr", "vo",      "Because right now... you can hear every single thing she's thinking."),
 ]
-SHOTS = [  # id, cam, start, end
+# re-time: keep the designed gaps between lines, stretch to the real takes
+_new = []; prev_old_end = None; prev_new_end = None; anchors = [[0.0, 0.0]]
+for lid, st, who, kind, text in LINES:
+    d = dur_new[IDMAP[lid]]
+    ns = st if prev_old_end is None else prev_new_end + (st - prev_old_end)
+    anchors += [[st, ns], [st + OLD_DUR[lid], ns + d]]
+    _new.append((lid, ns, who, kind, text)); prev_old_end = st + OLD_DUR[lid]; prev_new_end = ns + d
+TITLE_OLD = 24.8; TITLE_NEW = prev_new_end + (TITLE_OLD - prev_old_end)
+anchors += [[TITLE_OLD, TITLE_NEW], [30.0, TITLE_NEW + 5.2]]
+TOTAL = round(TITLE_NEW + 5.2, 3)
+LINES = _new
+dur = {lid: dur_new[IDMAP[lid]] for lid in IDMAP}
+SHOTS = [  # id, cam, start, end   (designed in the original 30 s timebase; player unwarps)
  ("A","A",0.0,4.0), ("B","B",4.0,7.35), ("C","C",7.35,11.95), ("D","D",11.95,13.95),
  ("E","E",13.95,16.0), ("B2","B",16.0,17.55), ("C2","C",17.55,19.85), ("D2","D",19.85,24.8), ("TITLE",None,24.8,30.0),
 ]
 
 def load(lid):
-    a, sr = sf.read(f"{D}/voice/{lid}.wav")
+    a, sr = sf.read(f"{VOICE}/{IDMAP[lid]}.wav")
     if a.ndim > 1: a = a.mean(1)
     n = int(len(a) * SR / sr)
     return np.interp(np.linspace(0, len(a)-1, n), np.arange(len(a)), a)
@@ -51,6 +66,7 @@ def lowpass(x, cut):
 N = int(SR*TOTAL)
 vo = np.zeros(N); amb = np.zeros(N); mus = np.zeros(N); sfx = np.zeros(N)
 
+def W(t): return float(np.interp(t, [a for a,b in anchors], [b for a,b in anchors]))
 def place(buf, sig, t, g=1.0):
     i = int(t*SR); j = min(N, i+len(sig)); buf[i:j] += sig[:j-i]*g
 
@@ -58,8 +74,11 @@ talk = {}
 for lid, st, who, kind, text in LINES:
     a = load(lid)
     if kind == "thought":
-        a = reverb(a, 1.1, 0.38) * 1.9
+        a = reverb(a, 1.1, 0.38)
         a = a - lowpass(a, 160)            # thin the lows: "inside her head"
+    act = np.abs(a) > 0.01 * np.abs(a).max()
+    r = np.sqrt(np.mean(a[act]**2)) if act.any() else 1.0
+    a = a * ((0.12 if kind == "thought" else 0.13) / max(r, 1e-6))   # per-line loudness match
     place(vo, a, st, 1.0)
     if kind == "say":                      # lip-sync envelope at 30 fps
         hop = SR // FPS; env = []
@@ -83,7 +102,7 @@ def env_seg(a, b, lvl, ramp=0.25):
     duck[i:j] = np.minimum(duck[i:j], lvl)
     duck[max(0,i-r):i] = np.minimum(duck[max(0,i-r):i], np.linspace(1, lvl, i-max(0,i-r)))
     duck[j:j+r] = np.minimum(duck[j:j+r], np.linspace(lvl, 1, len(duck[j:j+r])))
-env_seg(7.45, 13.9, 0.08); env_seg(17.6, 19.6, 0.1); env_seg(19.85, 30, 0.0, 0.8)
+env_seg(W(7.45), W(13.9), 0.08); env_seg(W(17.6), W(19.6), 0.1); env_seg(W(19.85), TOTAL, 0.0, 0.8)
 amb *= duck
 
 # ---------------- music: soft lo-fi keys, then strings ----------------
@@ -95,7 +114,7 @@ def m2f(m): return 440*2**((m-69)/12)
 chords = [[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]]   # Cmaj7 Am7 Fmaj7 G7
 beat = 60/84
 t = 0.0; ci = 0
-while t < 11.6:
+while t < W(11.6):
     ch = chords[ci % 4]
     for k, m in enumerate(ch): place(mus, note(m2f(m), beat*4, 0.07), t + k*0.03)
     for b in range(4):                                  # gentle plucked melody
@@ -107,9 +126,9 @@ while t < 11.6:
         place(mus, np.sin(2*np.pi*(55+60*np.exp(-tt*30))*tt)*np.exp(-tt*18)*0.22, t + b*beat)
         place(mus, (lowpass(rng.standard_normal(int(SR*0.05)), 8000) - lowpass(rng.standard_normal(int(SR*0.05)), 4000))*np.exp(-np.arange(int(SR*0.05))/SR*80)*0.08, t + b*beat + beat/2)
     t += beat*4; ci += 1
-mus[int(11.95*SR):int(11.95*SR)+1] = 0
-mus[int(11.7*SR):int(12.1*SR)] *= np.linspace(1, 0, int(12.1*SR)-int(11.7*SR))
-mus[int(12.1*SR):] = 0
+_a, _b = W(11.7), W(11.95)+0.15
+mus[int(_a*SR):int(_b*SR)] *= np.linspace(1, 0, int(_b*SR)-int(_a*SR))
+mus[int(_b*SR):] = 0
 # strings swell under N4 (wonder), resolve into the title
 def pad(freqs, a, b, amp):
     L = int((b-a)*SR); tt = np.arange(L)/SR; s = np.zeros(L)
@@ -117,22 +136,22 @@ def pad(freqs, a, b, amp):
         for det in (-0.6, 0, 0.6): s += np.sin(2*np.pi*(f+det)*tt + rng.uniform(0, 6))
     s = lowpass(s, 1800); e = np.minimum(1, tt/1.6) * np.minimum(1, (L/SR - tt)/1.2)
     place(mus, s*e*amp/len(freqs), a)
-pad([m2f(m) for m in (53,60,64,69)], 19.7, 24.9, 0.09)
-pad([m2f(m) for m in (48,55,64,67,72)], 24.8, 30.0, 0.1)
+pad([m2f(m) for m in (53,60,64,69)], W(19.7), W(24.9), 0.09)
+pad([m2f(m) for m in (48,55,64,67,72)], W(24.8), TOTAL, 0.1)
 
 # ---------------- sfx ----------------
 def shimmer(t0, amp=0.16):
     for k, m in enumerate([84, 88, 91, 96, 100]):
         tt = np.arange(int(SR*1.4))/SR
         place(sfx, np.sin(2*np.pi*m2f(m)*tt)*np.exp(-tt*3)*amp*(0.7**k), t0 + k*0.05)
-shimmer(7.35); shimmer(17.55, 0.13)
+shimmer(W(7.35)); shimmer(W(17.55), 0.13)
 tt = np.arange(int(SR*0.6))/SR                                   # shock "hit" on Noah close-up
-place(sfx, np.sin(2*np.pi*(80*np.exp(-tt*4))*tt)*np.exp(-tt*5)*0.45, 11.95)
+place(sfx, np.sin(2*np.pi*(80*np.exp(-tt*4))*tt)*np.exp(-tt*5)*0.45, W(11.95))
 wl = int(SR*0.35); w = (rng.standard_normal(wl)); w = lowpass(w, 3000)*np.hanning(wl)*0.25   # whoosh into reverse
-place(sfx, w, 13.8)
+place(sfx, w, W(13.8))
 tt = np.arange(int(SR*2.5))/SR                                   # title: sub drop + shimmer
-place(sfx, np.sin(2*np.pi*(45+40*np.exp(-tt*3))*tt)*np.exp(-tt*1.4)*0.55, 24.8)
-shimmer(24.85, 0.2)
+place(sfx, np.sin(2*np.pi*(45+40*np.exp(-tt*3))*tt)*np.exp(-tt*1.4)*0.55, W(24.8))
+shimmer(W(24.85), 0.2)
 
 # ---------------- mix: voice first ----------------
 def rms(x): return float(np.sqrt(np.mean(x**2) + 1e-12))
@@ -163,7 +182,7 @@ st = np.stack([mix, mix], 1)
 sf.write(f"{D}/audio.wav", st, SR)
 print("levels dB (rel. voice rms):", {k: round(20*np.log10(rms(v[v!=0])/vo_rms),1) for k,v in [("music",mus_m),("amb",amb_m),("sfx",sfx_m)]})
 
-tl = {"total": TOTAL, "fps": FPS,
+tl = {"total": TOTAL, "fps": FPS, "warp": anchors,
       "lines": [{"id":l, "start":s, "end": s+dur[l], "who":w, "kind":k, "text":t} for l,s,w,k,t in LINES],
       "shots": [{"id":i, "cam":c, "start":a, "end":b} for i,c,a,b in SHOTS],
       "talk": talk}

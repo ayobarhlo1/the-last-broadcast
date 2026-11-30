@@ -38,7 +38,9 @@ function blink(t, seed=0, extra=[]){
   for(const e of extra){ const d = Math.abs(t-e); if(d < 0.09) b = Math.max(b, 1 - d/0.09); }
   return b;
 }
-function talk(id, t){ const L = TL.talk[id]; if(!L) return 0; const k = Math.floor((t - L.start) * TL.fps); return (k < 0 || k >= L.env.length) ? 0 : L.env[k]; }
+let TNOW = 0;
+function unwarp(t){ const W = TL.warp; if(!W) return t; for(let i=0;i<W.length-1;i++){ const [o0,n0]=W[i],[o1,n1]=W[i+1]; if(t<=n1) return o0 + (o1-o0)*clamp((t-n0)/Math.max(1e-6,n1-n0)); } return W[W.length-1][0] + (t - W[W.length-1][1]); }
+function talk(id, t){ t = TNOW; const L = TL.talk[id]; if(!L) return 0; const k = Math.floor((t - L.start) * TL.fps); return (k < 0 || k >= L.env.length) ? 0 : L.env[k]; }
 const breath = (t, s=0) => Math.sin(t*2.1 + s);
 
 /* ---------- world positions ---------- */
@@ -189,7 +191,8 @@ function overlayDefs(t){ return `<defs>
     <linearGradient id="ltG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0918" stop-opacity=".88"/><stop offset=".75" stop-color="#0B0918" stop-opacity=".55"/><stop offset="1" stop-color="#0B0918" stop-opacity="0"/></linearGradient>
   </defs>`; }
 
-function renderFrame(t){
+function renderFrame(tReal){
+  TNOW = tReal; const t = unwarp(tReal);
   const shot = TL.shots.find(s => t >= s.start && t < s.end) || TL.shots[TL.shots.length-1];
   const gl = document.getElementById('gl'), bl = document.getElementById('bloom');
   let h = overlayDefs(t);
@@ -201,7 +204,7 @@ function renderFrame(t){
     [['What If You Could Hear','#FFF4DC',0.15],['Everything Your Crush','#FFF4DC',0.55],['Thinks About You?','#FFC93C',0.95]].forEach(([txt,col,at],i)=>{
       const u = clamp((lt-at)/0.45), s = 0.92 + 0.08*(1-Math.pow(1-u,3));
       h += `<g transform="translate(960,${400 + i*136}) scale(${s})" opacity="${u}"><text text-anchor="middle" font-family="Nunito" font-weight="900" font-size="${i==2?124:108}" fill="${col}" stroke="${INK}" stroke-width="10" paint-order="stroke">${txt}</text></g>`; });
-    const fade = clamp((t - 29.2)/0.8); if(fade > 0) h += `<rect width="1920" height="1080" fill="#000" opacity="${fade}"/>`;
+    const fade = clamp((tReal - (TL.total-0.8))/0.8); if(fade > 0) h += `<rect width="1920" height="1080" fill="#000" opacity="${fade}"/>`;
     return h;
   }
   gl.style.visibility = bl.style.visibility = 'visible';
@@ -221,14 +224,14 @@ function renderFrame(t){
     h += `<g filter="url(#cshadow)"><g filter="url(#rim)"><g transform="translate(${c.x},${c.y}) scale(${c.s}) translate(0,${c.dyRig})">${inner}</g></g></g>`;
   }
   // signal rings from Mia's head while her thoughts play (close-ups)
-  const th = TL.lines.find(L => L.kind === 'thought' && t >= L.start - 0.2 && t <= L.end + 0.3);
+  const th = TL.lines.find(L => L.kind === 'thought' && tReal >= L.start - 0.2 && tReal <= L.end + 0.3);
   if(th && (shot.id === 'C' || shot.id === 'C2')){
     const hp = project([POS.mia[0]+0.04, 1.28, POS.mia[2]]);
-    for(let i=0;i<4;i++){ const ph = ((t - th.start)*0.9 + i/4) % 1;
+    for(let i=0;i<4;i++){ const ph = ((tReal - th.start)*0.9 + i/4) % 1;
       h += `<ellipse cx="${hp.x}" cy="${hp.y}" rx="${180 + ph*700}" ry="${160 + ph*620}" fill="none" stroke="#3FE0D0" stroke-width="${6*(1-ph)+1}" stroke-opacity="${0.45*(1-ph)}"/>`; }
   }
   h += `<rect width="1920" height="1080" fill="url(#gradeT)"/>`;
-  if(th) h += `<rect width="1920" height="1080" fill="#0E6F73" opacity="${0.10*clamp((t-th.start+0.2)/0.3)*clamp((th.end+0.3-t)/0.3)}" style="mix-blend-mode:multiply"/>`;
+  if(th) h += `<rect width="1920" height="1080" fill="#0E6F73" opacity="${0.10*clamp((tReal-th.start+0.2)/0.3)*clamp((th.end+0.3-tReal)/0.3)}" style="mix-blend-mode:multiply"/>`;
   h += `<rect width="1920" height="1080" filter="url(#grain)" opacity=".05" style="mix-blend-mode:overlay"/>`;
   h += `<rect width="1920" height="1080" fill="url(#vig)"/>`;
   if(shot.id === 'A'){
@@ -239,8 +242,8 @@ function renderFrame(t){
       <text x="152" y="62" font-family="Nunito" font-weight="900" font-size="50" fill="#FFF4DC">WESTBROOK CAFETERIA</text>
       <text x="154" y="96" font-family="Nunito" font-weight="800" font-size="24" fill="#FFC93C" letter-spacing="6">TUE · 12:10 PM</text></g>`;
   }
-  h += drawCaption(captionFor(t));
-  const fin = clamp(1 - t/0.4); if(fin > 0) h += `<rect width="1920" height="1080" fill="#000" opacity="${fin}"/>`;
+  h += drawCaption(captionFor(tReal));
+  const fin = clamp(1 - tReal/0.4); if(fin > 0) h += `<rect width="1920" height="1080" fill="#000" opacity="${fin}"/>`;
   return h;
 }
 window.renderAt = async (t) => {

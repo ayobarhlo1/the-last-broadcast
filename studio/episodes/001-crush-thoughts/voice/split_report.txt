@@ -1,0 +1,97 @@
+narrator  N01    2.35s   33 chars  x1.20  | You've liked Mia for four months.
+narrator  N02    2.70s   35 chars  x1.30  | Today… you finally sit next to her.
+narrator  N03    1.16s   23 chars  x0.85  | Nobody else heard that.
+narrator  N04    4.68s   66 chars  x1.19  | Because right now… you can hear every single thing she's thi
+narrator  N05    2.52s   41 chars  x1.03  | Even the things she'd never say out loud.
+narrator  N06    3.73s   75 chars  x0.84  | You're the kind of person who rehearses conversations before
+narrator  N07    4.79s   75 chars  x1.07  | You practise every line. And when the moment comes… you forg
+narrator  N08    2.36s   49 chars  x0.81  | By the end of the day, you figure out two things.
+narrator  N09    2.62s   44 chars  x1.00  | One: it only works when you're close to her.
+narrator  N10    2.04s   15 chars  x2.29  <-- CHECK  | Two: it's real.
+narrator  N11    1.77s   20 chars  x1.49  | And Kojo has a plan.
+narrator  N12    3.02s   55 chars  x0.92  | Suddenly you're the most confident version of yourself.
+narrator  N13    4.13s   84 chars  x0.83  | You know when to joke. When to flirt. When to pretend you di
+narrator  N14    2.53s   40 chars  x1.06  | Within days, you're texting every night.
+narrator  N15    2.29s   46 chars  x0.84  | You think you've found the cheat code to love.
+narrator  N16    1.89s   24 chars  x1.32  | Friday night. The party.
+narrator  N17    2.97s   47 chars  x1.06  | For the first time… you don't know what to say.
+narrator  N18    2.37s   37 chars  x1.08  | You don't notice the static. Not yet.
+narrator  N19    2.08s   40 chars  x0.87  | Because you've realised something worse.
+narrator  N20    6.52s   92 chars  x1.19  | Her favourite songs. Her favourite food. The things that mak
+narrator  N21    2.66s   45 chars  x0.99  | But she doesn't know anything real about you.
+narrator  N22    3.70s   63 chars  x0.99  | You've been playing a version of yourself… designed to win h
+narrator  N23    3.56s   60 chars  x1.00  | So does she like you? Or the person you're pretending to be?
+narrator  N24    2.17s   56 chars  x0.65  | So you do the only thing that feels safe. You pull away.
+narrator  N25    0.89s    5 chars  x2.99  | Wait.
+narrator  N26    1.92s   14 chars  x2.31  <-- CHECK  | She likes you?
+narrator  N27    4.82s   78 chars  x1.04  | You've heard every thought in her head… and missed the only 
+narrator  N28    3.01s   45 chars  x1.13  | She wasn't playing games. She was scared too.
+narrator  N29    3.05s   55 chars  x0.93  | And you never gave her a chance to choose the real you.
+narrator  N30    1.21s   23 chars  x0.89  | So you make a decision.
+narrator  N31    3.02s   53 chars  x0.96  | Next time you see her… you won't listen. You'll talk.
+narrator  N32    4.46s   80 chars  x0.94  | Your heart is racing. And for the first time… you don't try 
+narrator  N33    1.31s   23 chars  x0.96  | You wait for the voice.
+narrator  N34    0.56s    8 chars  x1.18  | Nothing.
+narrator  N35    0.78s   10 chars  x1.31  | It's gone.
+narrator  N36    3.13s   67 chars  x0.79  | And for the first time, you don't need to hear what she's th
+narrator  N37    1.28s   26 chars  x0.83  | Because she's telling you.
+narrator  N38    5.68s   97 chars  x0.99  | You walk home together. Her house is three doors from yours.
+narrator  N39    1.91s   41 chars  x0.78  | You still don't know what she's thinking.
+narrator  N40    2.03s   26 chars  x1.31  | And for once… that's okay.
+narrator  N41    3.74s   66 chars  x0.95  | Because sometimes, the most beautiful thing about falling in
+narrator  N42    1.68s   26 chars  x1.09  | is not knowing everything.
+narrator: 42 lines, 66 internal gaps found (used 41)
+mia       M01    0.83s   10 chars  x1.29  | Hey, Noah.
+mia       T01    5.46s   72 chars  x1.18  | Oh my God. He actually sat next to me. Don't act weird. Don'
+mia       M02    0.97s   10 chars  x1.51  | …You okay?
+mia       T02    2.30s   34 chars  x1.05  | Why is he staring at me like that?
+mia       T03    1.81s   28 chars  x1.01  | I wish he'd stop pretending.
+mia       T04    2.98s   36 chars  x1.29  | He's so awkward. …It's kind of cute.
+mia       T05    1.18s   24 chars  x0.76  | …should I have said bye?
+mia       M03    1.22s   18 chars  x1.05  | I love your shirt.
+mia       T06    3.26s   51 chars  x0.99  | It's actually really ugly… but he looks cute in it.
+mia       M04    1.69s   36 chars  x0.73  | You should come to the party Friday.
+mia       T07    3.31s   48 chars  x1.07  | Please come. I literally invited you to see you.
+mia       T08    2.13s   37 chars  x0.90  | Why didn't I ask him to walk me home?
+mia       T09    1.29s   22 chars  x0.91  | …How did he know that?
+mia       M05    2.65s   51 chars  x0.81  | Do you ever feel like people don't really know you?
+mia       T10    5.37s   86 chars  x0.97  | I wish he'd stop trying so hard to impress me. I just want t
+mia       M06    1.40s   25 chars  x0.87  | Did I do something wrong?
+mia       T11    7.34s  115 chars  x0.99  | I knew this would happen. Every time I let myself like someo
+mia       M07    1.38s   27 chars  x0.80  | What are you talking about?
+mia       M08    1.13s   22 chars  x0.80  | You know what's funny?
+mia       M09    1.37s   19 chars  x1.12  | I liked you before.
+mia       M10    7.15s  105 chars  x1.06  | Before you got all smooth. First week of school, you tripped
+mia       M11    0.87s   12 chars  x1.13  | I liked him.
+mia: 22 lines, 29 internal gaps found (used 21)
+noah      NO01  10.45s   39 chars  x3.63  <-- CHECK  | Hey, Mia. …No. Hey. Mia. …Mia! Hi. Hey.
+noah      NO02   0.57s    7 chars  x1.10  | Nobody.
+noah      NO03   3.14s   15 chars  x2.84  <-- CHECK  | I… like… lunch.
+noah      NO04   2.64s   33 chars  x1.08  | Only hers. Only when she's close.
+noah      NO05   1.18s   16 chars  x1.00  | Yeah. Sometimes.
+noah      NO06   1.56s   25 chars  x0.85  | Honestly? I hate parties.
+noah      NO07   2.01s   25 chars  x1.09  | No. I've just been… busy.
+noah      NO08   3.07s   51 chars  x0.82  | I keep saying the right things. And it's all wrong.
+noah      NO09   2.27s   39 chars  x0.79  | That's the worst story I've ever heard.
+noah      NO10   4.13s   87 chars  x0.64  | I think I've been trying too hard to be someone you'd like. 
+noah      NO11   6.00s   99 chars  x0.82  | I can't explain it. But I want you to know the real me. Even
+noah      NO12   0.48s    5 chars  x1.30  | What?
+noah      NO13   0.95s   13 chars  x0.99  | …Before what?
+noah      NO14   0.95s   13 chars  x0.99  | You saw that?
+noah      NO15   3.55s   32 chars  x1.50  | Well… he's back. He's very back.
+noah: 15 lines, 29 internal gaps found (used 14)
+mum       MU01   1.49s   11 chars  x1.34  | Who is Mia?
+mum       MU02   4.28s   39 chars  x1.08  | Nobody has a name now? …Have you eaten?
+mum       MU03   6.84s   52 chars  x1.30  | Have you eaten? …You have not eaten. It is the girl.
+mum       MU04   4.26s   42 chars  x1.00  | You rehearse everything. Like your father.
+mum       MU05   9.45s  100 chars  x0.93  | You know what he said when he asked me out? Nothing. He forg
+mum       MU06   1.16s   14 chars  x0.82  | I married him.
+mum       MU07   4.44s   45 chars  x0.97  | Stop practising, Noah. Just talk to the girl.
+mum: 7 lines, 14 internal gaps found (used 6)
+kojo      KO01   2.31s   32 chars  x0.95  | Wait. You can hear her thoughts?
+kojo      KO02   3.03s   30 chars  x1.33  | Bro. You have the cheat codes.
+kojo      KO03   4.33s   57 chars  x1.00  | You listen. She thinks it. You say it. Boom. Perfect man.
+kojo: 3 lines, 5 internal gaps found (used 2)
+kemi      KE01   5.00s   70 chars  x1.00  | He knew your coffee order. You've never told anyone your cof
+kemi      KE02   2.63s   37 chars  x1.00  | Hurt her and I'll know before you do.
+kemi: 2 lines, 2 internal gaps found (used 1)

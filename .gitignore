@@ -7,3 +7,4 @@ studio/episodes/*/preview/stills/
 studio/episodes/*/preview/plates/
 studio/episodes/*/preview/audio.wav
 studio/episodes/*/preview/*.mp4
+studio/episodes/*/voice/*.wav
