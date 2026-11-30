@@ -166,8 +166,8 @@ vo_r = rms(vo[np.abs(vo) > 0.02])
 act = (np.abs(vo) > 0.02).astype(float); act = np.convolve(act, np.ones(int(SR*0.12))/int(SR*0.12), 'same')
 env = lfilter([0.0006], [1, -0.9994], (act > 0.05).astype(float)); env = np.clip(env/ max(env.max(),1e-9) * 1.0, 0, 1)
 duck = 1 - env*(1 - 10**(-4/20))
-mus_m = mus * (vo_r*10**(-22/20)/rms(mus)) * duck
-amb_m = amb * (vo_r*10**(-32/20)/rms(amb))
+mus_m = mus * (vo_r*10**(-15/20)/rms(mus)) * duck
+amb_m = amb * (vo_r*10**(-26/20)/rms(amb))
 sfx_m = sfx / max(np.abs(sfx).max(),1e-9) * np.abs(vo).max()*0.42
 mix = vo + mus_m + amb_m + sfx_m
 mix /= np.abs(mix).max()/0.92
