@@ -13,3 +13,5 @@ studio/episodes/*/preview_edit/stills/
 studio/episodes/*/preview_edit/audio.wav
 studio/episodes/*/preview_edit/*.mp4
 studio/episodes/*/preview/voice_fast/
+studio/episodes/*/muse_test*.mp4
+studio/episodes/*/muse_test_audio.wav
